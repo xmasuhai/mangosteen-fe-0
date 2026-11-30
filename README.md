@@ -17,18 +17,18 @@
 ```bash
 npm install -g corepack@latest &&
 corepack enable &&
-corepack prepare pnpm@12.22.0 --activate
+corepack prepare pnpm@12.25.1 --activate
 # 在项目路径下执行
-corepack use pnpm@12.22.0
+corepack use pnpm@12.25.1
 ```
 
 ### 3. 包管理器 `pnpm` 后续升级
 
-- 提示有新版本的 `pnpm@12.22.0`
+- 提示有新版本的 `pnpm@12.25.1`
 - 在项目内运行以下命令
 
 ```bash
-corepack use pnpm@12.22.0
+corepack use pnpm@12.25.1
 ```
 
 ---
@@ -39,15 +39,15 @@ corepack use pnpm@12.22.0
 
 | 依赖包 | 版本 |
 |---|---|
-| vue | 3.5.45 |
-| vue-router | 5.5.1 |
+| vue | 3.5.46 |
+| vue-router | 5.5.3 |
 | pinia | 4.1.0 |
-| @vueuse/core | 15.0.0 |
+| @vueuse/core | 15.1.0 |
 | vant | 4.10.2 |
 | echarts | 6.1.0 |
 | @js-temporal/polyfill | 0.5.1 |
 | cn | 0.5.2 |
-| vite-plugin-console-banner | 0.1.4 |
+| vite-plugin-console-banner | 0.1.5 |
 
 ## 🛠️ 主要开发依赖
 
@@ -55,14 +55,23 @@ corepack use pnpm@12.22.0
 
 | 依赖包 | 版本 | 用途 |
 |---|---|---|
-| vite | 8.3.8 | 构建工具与开发服务器 |
-| vitest | 5.1.0 | 单元测试框架 |
-| cypress | 16.3.0 | 端到端测试 |
+| vite | 8.4.0 | 构建工具与开发服务器 |
+| vitest | 5.1.2 | 单元测试框架 |
+| cypress | 16.4.0 | 端到端测试 |
 | unocss | 66.13.0 | 原子化 CSS 引擎 |
 | vue-tsc | 3.3.14 | Vue 类型检查 |
-| eslint | 10.15.0 | 代码检查与格式化 |
+| eslint | 10.16.0 | 代码检查与格式化 |
 | sass-embedded | 1.108.2 | Sass 样式预处理器 |
 | start-server-and-test | 3.0.13 | E2E 测试服务器启动工具 |
+
+### 包管理器与运行时要求
+
+- **包管理器**：`pnpm >=12.25.1`（`packageManager: pnpm@12.25.1+sha512...`）
+- **Node.js**：`>=26.13.1`
+
+## 📦 依赖安装与启动
+
+配置完成后，可以直接在项目根目录下执行以下命令：
 
 ### 安装依赖
 
@@ -78,10 +87,42 @@ pnpm install
 pnpm dev
 ```
 
+### 代码检查
+
+```bash
+pnpm lint
+```
+
+### 自动修复代码检查问题
+
+```bash
+pnpm lint:fix
+```
+
 ### 项目打包
 
 ```bash
 pnpm build
+```
+
+### 预览构建产物
+
+```bash
+pnpm preview
+```
+
+### 临时部署静态页面
+
+```bash
+pnpm deploy
+```
+
+- 先将 `bin/deploy_to_github.sh` 中的 `git@github.com:xmasuhai/mangosteen-fe-0-publish.git`替换为你的仓库地址，然后在 bash 中执行：
+
+```bash
+bin/deploy_to_github.sh
+#或
+sh bin/deploy_to_github.sh
 ```
 
 ---
