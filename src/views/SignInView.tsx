@@ -36,6 +36,10 @@ export const SignInView = defineComponent({
       ])
       Object.assign(errors, newErrors)
     }
+
+    const sendValidationCode = () => {
+      console.log('1111')
+    }
     return () => (
       <MainLayout>
         {{
@@ -60,6 +64,7 @@ export const SignInView = defineComponent({
                   label="验证码"
                   type="validationCode"
                   v-model={formData.validationCode}
+                  onClick={sendValidationCode}
                   hasErrorPlaceholder
                   placeholder="请输入六位数字"
                   error={errors.validationCode?.join('，')}

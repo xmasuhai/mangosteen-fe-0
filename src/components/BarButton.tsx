@@ -40,6 +40,7 @@ export const BarButton = defineComponent<BarButtonProps>({
       <button
         {...(_props.forId ? { id: _props.forId } : {})}
         type={_props.type}
+        onClick={_props.onClick}
         class={cn(
           `bar-button ${levelHashClassHash[_props.level ?? 'primary']}`,
           'b-1 b-solid rounded-[var(--button-radius)]',

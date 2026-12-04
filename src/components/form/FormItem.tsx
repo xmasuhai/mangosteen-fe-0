@@ -68,6 +68,7 @@ export const FormItem = defineComponent<FormItemProps>({
       type: Array as PropType<{ label: string; value: string }[]>,
       default: () => [],
     },
+    onClick: { type: Function as PropType<() => void> , default: () => void 0 },
   },
   emit: ['update:modelValue', 'update:visibleValue'],
   setup(_props, _ctx) {
@@ -154,7 +155,7 @@ export const FormItem = defineComponent<FormItemProps>({
                 placeholder={_props.placeholder}
                 class={cn('w-[9.5em]')}
               />
-              <BarButton text="发送验证码" class={cn('ml-1em')} />
+              <BarButton onClick={_props.onClick} text="发送验证码" class={cn('ml-1em')} />
             </>
           )
         case undefined:
