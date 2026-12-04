@@ -7,28 +7,31 @@
 ## 🛠️ 环境准备
 
 ### 1. 检查 Node.js 版本
+
 请确保你的本地 Node.js 版本符合项目要求：
-* **要求版本**：`>=26.13.1`
-* **检查命令**：`node -v`
+
+- **要求版本**：`>=26.13.1`
+- **检查命令**：`node -v`
 
 ### 2. 开启官方 Corepack
+
 本项目利用 Node.js 自带的 Corepack 来管理包管理器版本，无需你全局手动安装 pnpm。请在终端执行以下命令开启它：
 
 ```bash
 npm install -g corepack@latest &&
 corepack enable &&
-corepack prepare pnpm@12.25.1 --activate
+corepack prepare pnpm@12.26.0 --activate
 # 在项目路径下执行
-corepack use pnpm@12.25.1
+corepack use pnpm@12.26.0
 ```
 
 ### 3. 包管理器 `pnpm` 后续升级
 
-- 提示有新版本的 `pnpm@12.25.1`
+- 提示有新版本的 `pnpm@12.26.0`
 - 在项目内运行以下命令
 
 ```bash
-corepack use pnpm@12.25.1
+corepack use pnpm@12.26.0
 ```
 
 ---
@@ -37,36 +40,37 @@ corepack use pnpm@12.25.1
 
 项目主依赖及版本如下（见 `package.json` `dependencies` 锁定）：
 
-| 依赖包 | 版本 |
-|---|---|
-| vue | 3.5.46 |
-| vue-router | 5.5.3 |
-| pinia | 4.1.0 |
-| @vueuse/core | 15.1.0 |
-| vant | 4.10.2 |
-| echarts | 6.1.0 |
-| @js-temporal/polyfill | 0.5.1 |
-| cn | 0.5.2 |
-| vite-plugin-console-banner | 0.1.5 |
+| 依赖包                | 版本   |
+| --------------------- | ------ |
+| vue                   | 3.5.47 |
+| vue-router            | 5.6.1  |
+| pinia                 | 4.1.0  |
+| @vueuse/core          | 15.1.0 |
+| vant                  | 4.10.2 |
+| echarts               | 6.1.0  |
+| @js-temporal/polyfill | 0.5.1  |
+| cn                    | 0.5.2  |
+| vh-check              | 2.0.5  |
 
 ## 🛠️ 主要开发依赖
 
 以下为常用开发依赖及版本（完整列表见 `package.json` `devDependencies`）：
 
-| 依赖包 | 版本 | 用途 |
-|---|---|---|
-| vite | 8.4.0 | 构建工具与开发服务器 |
-| vitest | 5.1.2 | 单元测试框架 |
-| cypress | 16.4.0 | 端到端测试 |
-| unocss | 66.13.0 | 原子化 CSS 引擎 |
-| vue-tsc | 3.3.14 | Vue 类型检查 |
-| eslint | 10.16.0 | 代码检查与格式化 |
-| sass-embedded | 1.108.2 | Sass 样式预处理器 |
-| start-server-and-test | 3.0.13 | E2E 测试服务器启动工具 |
+| 依赖包                     | 版本    | 用途                   |
+| -------------------------- | ------- | ---------------------- |
+| vite                       | 8.4.1   | 构建工具与开发服务器   |
+| vitest                     | 5.1.2   | 单元测试框架           |
+| cypress                    | 16.3.0  | 端到端测试             |
+| unocss                     | 66.13.0 | 原子化 CSS 引擎        |
+| vue-tsc                    | 3.3.14  | Vue 类型检查           |
+| eslint                     | 10.16.0 | 代码检查与格式化       |
+| sass-embedded              | 1.108.2 | Sass 样式预处理器      |
+| start-server-and-test      | 3.0.13  | E2E 测试服务器启动工具 |
+| vite-plugin-console-banner | 0.1.5   | 控制台横幅插件         |
 
 ### 包管理器与运行时要求
 
-- **包管理器**：`pnpm >=12.25.1`（`packageManager: pnpm@12.25.1+sha512...`）
+- **包管理器**：`pnpm >=12.22.0`（`packageManager: pnpm@12.26.0+sha512...`）
 - **Node.js**：`>=26.13.1`
 
 ## 📦 依赖安装与启动
@@ -148,6 +152,7 @@ A: 请确保你已经成功执行了 `corepack enable`。如果依然报错，�
 A: 本项目已锁定包管理器，请严格使用 `pnpm install` 提交和管理依赖。
 
 ---
+
 ---
 
 This template should help get you started developing with Vue 3 in Vite.
