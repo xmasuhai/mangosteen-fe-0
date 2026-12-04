@@ -73,12 +73,20 @@ export const FormItem = defineComponent<FormItemProps>({
   setup(_props, _ctx) {
     const extraHint = ref('')
     const getModelValue = computed({
-      get() {return _props.modelValue},
-      set(value) {_ctx.emit('update:modelValue', value)}
+      get() {
+        return _props.modelValue
+      },
+      set(value) {
+        _ctx.emit('update:modelValue', value)
+      },
     })
     const getVisibleValue = computed({
-      get() {return _props.visibleValue},
-      set(value) {_ctx.emit('update:visibleValue', value)}
+      get() {
+        return _props.visibleValue
+      },
+      set(value) {
+        _ctx.emit('update:visibleValue', value)
+      },
     })
     const getIfNeedLabelFor = computed(() =>
       ['text', 'submit', 'button', 'date', 'select'].includes(_props?.type ?? ''),
@@ -157,19 +165,18 @@ export const FormItem = defineComponent<FormItemProps>({
     return () => (
       <div class="form-item-sc">
         {/* 标签 */}
-        {_props.label && (<LabelOrDivWrapper
-          ifUseLabelTag={getIfNeedLabelFor.value}
-          labelFor={getLabelFor.value}
-          label={_props.label}
-          hasLabelColon={_props.hasLabelColon}
-          extraHint={extraHint.value}/>)}
+        {_props.label && (
+          <LabelOrDivWrapper
+            ifUseLabelTag={getIfNeedLabelFor.value}
+            labelFor={getLabelFor.value}
+            label={_props.label}
+            hasLabelColon={_props.hasLabelColon}
+            extraHint={extraHint.value}
+          />
+        )}
 
         {/* 内容 */}
-        <div
-          class={cn(
-            'form-item-content-sc',
-            'grow-1 children:grow-1',
-          )}>
+        <div class={cn('form-item-content-sc', 'grow-1 children:grow-1')}>
           {itemTypeSwitchContent.value}
         </div>
 
