@@ -40,7 +40,7 @@ export const SignInView = defineComponent({
     }
 
     const sendValidationCode = async () => {
-      const response = await axios.post('/api/v1/sendValidationCodes', { email: formData.email })
+      const response = await axios.post('/api/v1/validation_codes', { email: formData.email })
       console.log('sendValidationCode_______________________')
       console.log(response)
       console.log('_______________________sendValidationCode')

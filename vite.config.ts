@@ -99,21 +99,18 @@ export default defineConfig(({ command,}: ConfigEnv ) => ({
     }),
   ],
   server: {
-    host: true,
-    cors: true,
     proxy: {
-      '/api/v1': {
-        target: 'http://localhost:3001',
+      '^/api/v1': {
+        // 宿主机本地测试
+        // target: 'http://localhost:3001',
+        // target: 'http://127.0.0.1:3001',
+        // 容器内部本地生测试
+        // target: 'http://host.docker.internal:3001',
+        // 云服务器（已在`/etc/hosts`中映射地址 server1）
+        target: 'http://server1:3000',
         // target: 'http://182.92.225.245:3000',
         // changeOrigin: true,
-        // rewrite: (path) => path.replace(/^\/api\/v1/, ''),
-        configure: (proxy, options) => {
-          console.log('proxy_______________________')
-          console.log('proxy', proxy)
-          console.log('options', options)
-          console.log('_______________________proxy')
-        }
-
+        // rewrite: path => path,
       },
     },
   },
