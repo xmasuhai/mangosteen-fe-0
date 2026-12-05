@@ -6,6 +6,7 @@ import { FormItem } from '@/components/form/FormItem.tsx'
 import { cn } from 'cn'
 import { formValidate } from '@/shared/validator/formValidate.ts'
 import { SignInBanner } from '@/modules/sign_in/SignInBanner'
+import axios from 'axios'
 
 /**
  * @Description: 登录视图
@@ -38,9 +39,11 @@ export const SignInView = defineComponent({
       Object.assign(errors, newErrors)
     }
 
-    const sendValidationCode = () => {
-      console.log('1111')
-      // axios.post('/api/sendValidationCode')
+    const sendValidationCode = async () => {
+      const response = await axios.post('/api/v1/sendValidationCodes', { email: formData.email })
+      console.log('sendValidationCode_______________________')
+      console.log(response)
+      console.log('_______________________sendValidationCode')
     }
     return () => (
       <MainLayout>
