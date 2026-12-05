@@ -108,5 +108,7 @@
     "**/.git/**",
     "**/dist/**",
     "**/build/**"
-  ]
+  ],
+  "typescript.updateImportsOnFileMove.enabled": "never",
+  "javascript.updateImportsOnFileMove.enabled": "never"
 }
