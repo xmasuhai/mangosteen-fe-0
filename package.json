@@ -25,6 +25,7 @@
   "dependencies": {
     "@js-temporal/polyfill": "0.5.1",
     "@vueuse/core": "15.1.0",
+    "axios": "1.22.0",
     "cn": "0.5.2",
     "echarts": "6.1.0",
     "pinia": "4.1.0",
