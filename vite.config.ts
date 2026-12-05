@@ -61,7 +61,7 @@ export default defineConfig(({ command,}: ConfigEnv ) => ({
       ],
     }),
     Components({
-       dts: './src/components.d.ts',
+      dts: './src/components.d.ts',
       resolvers: [
         VantResolver(),
       ],
@@ -100,9 +100,22 @@ export default defineConfig(({ command,}: ConfigEnv ) => ({
   ],
   server: {
     host: true,
-    // proxy: {
-    //   '^/api': { target: '//192.168.0.104' },
-    // },
+    cors: true,
+    proxy: {
+      '/api/v1': {
+        target: 'http://localhost:3001',
+        // target: 'http://182.92.225.245:3000',
+        // changeOrigin: true,
+        // rewrite: (path) => path.replace(/^\/api\/v1/, ''),
+        configure: (proxy, options) => {
+          console.log('proxy_______________________')
+          console.log('proxy', proxy)
+          console.log('options', options)
+          console.log('_______________________proxy')
+        }
+
+      },
+    },
   },
   resolve: {
     // 开启 Vite 8 的原生 tsconfig 路径解析支持
