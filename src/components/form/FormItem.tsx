@@ -1,4 +1,4 @@
-import { computed, defineComponent, type PropType, ref, useId } from 'vue'
+import { computed, defineComponent, type PropType, ref, useId, useModel } from 'vue'
 import { EmojiSelector } from '@/modules/tags/EmojiSelector.tsx'
 import type { FormDataType } from '@/shared/validator/formValidate.ts'
 import { BarButton, type ButtonLevelType } from '@/components/BarButton.tsx'
@@ -73,22 +73,9 @@ export const FormItem = defineComponent<FormItemProps>({
   emit: ['update:modelValue', 'update:visibleValue'],
   setup(_props, _ctx) {
     const extraHint = ref('')
-    const getModelValue = computed({
-      get() {
-        return _props.modelValue
-      },
-      set(value) {
-        _ctx.emit('update:modelValue', value)
-      },
-    })
-    const getVisibleValue = computed({
-      get() {
-        return _props.visibleValue
-      },
-      set(value) {
-        _ctx.emit('update:visibleValue', value)
-      },
-    })
+    const modelValue = useModel(_props, 'modelValue')
+    const visibleValue = useModel(_props, 'visibleValue')
+
     const getIfNeedLabelFor = computed(() =>
       ['text', 'submit', 'button', 'date', 'select'].includes(_props?.type ?? ''),
     )
@@ -102,7 +89,7 @@ export const FormItem = defineComponent<FormItemProps>({
           return (
             <InputText
               error={_props.error}
-              v-model={getModelValue.value}
+              v-model={modelValue.value}
               placeholder={_props.placeholder}
               forId={getLabelFor.value}
             />
@@ -111,7 +98,7 @@ export const FormItem = defineComponent<FormItemProps>({
           return (
             <SelectOrigin
               forId={getLabelFor.value}
-              v-model={getModelValue.value}
+              v-model={modelValue.value}
               options={_props.options}
               error={_props.error}
               placeholder={_props.placeholder}
@@ -120,7 +107,7 @@ export const FormItem = defineComponent<FormItemProps>({
         case 'emojiSelector':
           return (
             <EmojiSelector
-              v-model={getModelValue.value}
+              v-model={modelValue.value}
               v-model:extraHint={extraHint.value}
               hasError={!!_props.error}
             />
@@ -133,15 +120,17 @@ export const FormItem = defineComponent<FormItemProps>({
               forId={getLabelFor.value}
               type={_props.type}
               text={_props.buttonConfig?.text}
+              onClick={_props.onClick}
             />
           )
         case 'date':
           return (
             <InputDatePickerPopup
+              title={_props.label}
               placeholder={_props.placeholder}
               forId={getLabelFor.value}
-              v-model={getModelValue.value}
-              v-model:visibleValue={getVisibleValue.value}
+              v-model={modelValue.value}
+              v-model:visibleValue={visibleValue.value}
               error={_props.error}
             />
           )
@@ -150,12 +139,15 @@ export const FormItem = defineComponent<FormItemProps>({
             <>
               <InputText
                 error={_props.error}
-                v-model={getModelValue.value}
+                v-model={modelValue.value}
                 forId={getLabelFor.value}
                 placeholder={_props.placeholder}
                 class={cn('w-[9.5em]')}
               />
-              <BarButton onClick={_props.onClick} text="发送验证码" class={cn('ml-1em')} />
+              <BarButton
+                onClick={_props.onClick}
+                text="发送验证码"
+                class={cn('ml-1em')} />
             </>
           )
         case undefined:

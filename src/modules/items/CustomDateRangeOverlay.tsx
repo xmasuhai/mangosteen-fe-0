@@ -1,4 +1,4 @@
-import { computed, defineComponent, type PropType, ref } from 'vue'
+import { defineComponent, type PropType, ref, useModel } from 'vue'
 import { Overlay } from 'vant'
 import { FormContainer } from '@/components/form/FormContainer.tsx'
 import { FormItem } from '@/components/form/FormItem.tsx'
@@ -22,48 +22,33 @@ export const CustomDateRangeOverlay = defineComponent({
   emits: ['update:visibleValue', 'update:customStartDate', 'update:customEndDate'],
   setup(_props, _ctx) {
     const { zIndexFloatOverlay } = cssVars
-    const getVisibleValue = computed({
-      get() {
-        return _props.visibleValue
-      },
-      set(value) {
-        _ctx.emit('update:visibleValue', value)
-      },
-    })
+    const visibleValue = useModel(_props, 'visibleValue')
     const lastStarDate = ref(_props.customStartDate)
     const lastEndDate = ref(_props.customEndDate)
-    const getCustomStartDate = computed({
-      get() {return _props.customStartDate},
-      set(value) {_ctx.emit('update:customStartDate', value)}
-    })
-    const getCustomEndDate = computed({
-      get() {return _props.customEndDate},
-      set(value) {_ctx.emit('update:customEndDate', value)}
-    })
+    const customStartDate = useModel(_props, 'customStartDate')
+    const customEndDate = useModel(_props, 'customEndDate')
     const onSubmitCustomDateRange = (e: SubmitEvent) => {
       e.preventDefault()
-      _ctx.emit('update:visibleValue', false)
-      _ctx.emit('update:customStartDate', getCustomStartDate.value)
-      _ctx.emit('update:customEndDate', getCustomEndDate.value)
-      lastStarDate.value = getCustomStartDate.value
-      lastEndDate.value = getCustomEndDate.value
+      visibleValue.value = false
+      lastStarDate.value = customStartDate.value
+      lastEndDate.value = customEndDate.value
     }
     const onCancelCustomDateRange = () => {
-      _ctx.emit('update:visibleValue', false)
-      getCustomStartDate.value = lastStarDate.value
-      getCustomEndDate.value = lastEndDate.value
+      visibleValue.value = false
+      customStartDate.value = lastStarDate.value
+      customEndDate.value = lastEndDate.value
     }
     const startDateVisibleRef = ref(false)
     const endDateVisibleRef = ref(false)
     return () => (
       <Overlay
         z-index={zIndexFloatOverlay}
-        show={getVisibleValue.value}
+        show={visibleValue.value}
         onClick={onCancelCustomDateRange}
         class="flex items-center justify-center bg-[var(--overlay-mask-bg)]">
         <div
           onClick={(e: MouseEvent) => e.stopPropagation()}
-          class="bg-[var(--overlay-bg)] w-80vw h-[clamp(340px,35vh,400px)]">
+          class="bg-[var(--overlay-bg)] w-80vw h-[clamp(320px,35vh,400px)]">
           <header class="bg-[var(--main)] text-[var(--dialog-header-text)] py-12px px-1em">
             请选择时间
           </header>
@@ -72,22 +57,24 @@ export const CustomDateRangeOverlay = defineComponent({
               <FormItem
                 type="date"
                 label="开始时间"
-                v-model={getCustomStartDate.value}
+                v-model={customStartDate.value}
                 v-model:visibleValue={startDateVisibleRef.value}
               />
               <FormItem
                 type="date"
                 label="结束时间"
-                v-model={getCustomEndDate.value}
+                v-model={customEndDate.value}
                 v-model:visibleValue={endDateVisibleRef.value}
               />
-              <footer class="flex justify-between mt-1em children:(w-[calc(50%-.25em)])">
+              <footer class="flex flex-nowrap justify-between mt-1em children:(w-[calc(50%-.5em)])">
                 <FormItem
                   type="button"
                   onClick={onCancelCustomDateRange}
                   buttonConfig={{ level: 'default', text: '取 消' }}
                 />
-                <FormItem type="submit" buttonConfig={{ level: 'primary', text: '确 认' }} />
+                <FormItem
+                  type="submit"
+                  buttonConfig={{ level: 'primary', text: '确 认' }} />
               </footer>
             </FormContainer>
           </main>
