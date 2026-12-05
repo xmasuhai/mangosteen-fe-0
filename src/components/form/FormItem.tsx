@@ -39,6 +39,7 @@ interface ButtonConfig {
 
 /**
  * @Description: 表单项组件
+ * @TODO: 使用泛型组件
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-21 17:14:39
  * @LastEditors: xmasuhai <xmasuhai@163.com>
@@ -59,7 +60,7 @@ export const FormItem = defineComponent<FormItemProps>({
     error: { type: String as PropType<string> },
     hasErrorPlaceholder: { type: Boolean as PropType<boolean>, default: false },
     placeholder: { type: String as PropType<string>, default: '' },
-    // 以下类型待使用泛型 体操动态控制
+    // TODO: 以下类型待使用泛型组件-动态控制
     buttonConfig: {
       type: Object as PropType<ButtonConfig>,
       default: () => ({ level: 'default', text: '确认' }),

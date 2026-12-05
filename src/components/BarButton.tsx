@@ -5,11 +5,11 @@ export type ButtonFeatType = 'button' | 'submit' | 'reset'
 export type ButtonLevelType = 'primary' | 'success' | 'warning' | 'danger' | 'default'
 
 interface BarButtonProps {
-  onClick?: (e: MouseEvent) => void
   type?: ButtonFeatType
   level?: ButtonLevelType
   forId?: string
   text?: string
+  onClick?: (e: MouseEvent) => void
 }
 
 /**
@@ -27,6 +27,7 @@ export const BarButton = defineComponent<BarButtonProps>({
     level: { type: String as PropType<ButtonLevelType>, default: 'primary' as const },
     text: { type: String as PropType<string>, default: undefined },
     forId: { type: String as PropType<string>, default: undefined },
+    onClick: { type: Function as PropType<(e: MouseEvent) => void>, default: () => void 0, },
   },
   setup(_props, _ctx) {
     const levelHashClassHash: Record<ButtonLevelType, string> = {
