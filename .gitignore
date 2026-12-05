@@ -42,6 +42,8 @@ __screenshots__/
 
 # ai
 .ai
-/.aicodequalityrisk/
-!/.junie/plans/*
+.agents
 .junie
+!/.junie/plans/*
+/.aicodequalityrisk/
+.aider-desk
