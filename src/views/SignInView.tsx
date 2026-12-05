@@ -5,6 +5,7 @@ import { FormContainer } from '@/components/form/FormContainer.tsx'
 import { FormItem } from '@/components/form/FormItem.tsx'
 import { cn } from 'cn'
 import { formValidate } from '@/shared/validator/formValidate.ts'
+import { SignInBanner } from '@/modules/sign_in/SignInBanner'
 
 /**
  * @Description: 登录视图
@@ -39,6 +40,7 @@ export const SignInView = defineComponent({
 
     const sendValidationCode = () => {
       console.log('1111')
+      // axios.post('/api/sendValidationCode')
     }
     return () => (
       <MainLayout>
@@ -47,10 +49,8 @@ export const SignInView = defineComponent({
           icon: () => <SvgIcon name="back-arrow" size="1.5em" onClick={() => {}} />,
           default: () => (
             <div>
-              <div class="flex flex-col justify-center items-center pt-42px">
-                <SvgIcon name="mangosteen" class="w-64px h-68px" />
-                <h1 class="text-[var(--app-name-text)] text-2em font-bold">山竹记账</h1>
-              </div>
+              <SignInBanner />
+
               <FormContainer onSubmit={onSubmit}>
                 <FormItem
                   label="邮箱地址"
@@ -69,7 +69,10 @@ export const SignInView = defineComponent({
                   placeholder="请输入六位数字"
                   error={errors.validationCode?.join('，')}
                 />
-                <FormItem type="submit" buttonConfig={{ text: '登录' }} class={cn('mt-2em')} />
+                <FormItem
+                  type="submit"
+                  buttonConfig={{ text: '登录' }}
+                  class={cn('mt-2em')} />
               </FormContainer>
             </div>
           ),
