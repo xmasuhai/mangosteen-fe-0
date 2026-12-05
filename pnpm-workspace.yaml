@@ -30,7 +30,7 @@ minimumReleaseAgeExclude:
   - '@unocss/cli@66.12.0 || 66.13.1'
   - '@unocss/config@66.12.0 || 66.13.1'
   - '@unocss/core@66.12.0 || 66.13.1'
-  - '@unocss/eslint-plugin@66.12.0'
+  - '@unocss/eslint-plugin@66.12.0 || 66.13.1'
   - '@unocss/extractor-arbitrary-variants@66.12.0 || 66.13.1'
   - '@unocss/inspector@66.12.0 || 66.13.1'
   - '@unocss/preset-attributify@66.12.0 || 66.13.1'
