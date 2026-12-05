@@ -5,12 +5,9 @@
     "vite.config.*": "jsconfig*, vitest.config.*, cypress.config.*, playwright.config.*",
     "package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .eslint*, eslint*, .oxlint*, oxlint*, .oxfmt*, .prettier*, prettier*, .editorconfig, bun.lock, nub.lock"
   },
+  "js/ts.updateImportsOnFileMove.enabled": "always",
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
-  "editor.codeActionsOnSave": {
-    "source.fixAll": "explicit"
-  },
-  "editor.formatOnSave": true,
   "editor.defaultFormatter": "oxc.oxc-vscode",
   // Disable the default formatter, use eslint instead
   "prettier.enable": false,
@@ -19,7 +16,8 @@
   // Auto fix
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
-    "source.organizeImports": "never"
+    "source.organizeImports": "never",
+    "source.fixAll": "explicit"
   },
 
   // Silent the stylistic rules in your IDE, but still auto fix them
@@ -82,5 +80,33 @@
   },
   "[typescriptreact]": {
     "editor.defaultFormatter": "vscode.typescript-language-features"
-  }
+  },
+  // linker
+  // File scanning
+  "linker.fileExtensions": [
+    "js",
+    "ts",
+    "jsx",
+    "tsx",
+    "vue",
+    "css",
+    "scss"
+  ],
+  "linker.multiLanguage.css": true,
+  "linker.multiLanguage.css.aliasSupport": true,
+  // Preview options
+  "linker.preview.diffView": true,
+  "linker.preview.layout": "side-by-side", // Formatting preferences
+  "linker.formatting.quoteStyle": "single",
+  "linker.formatting.semicolons": "never",
+  "linker.history.enabled": true,
+  "linker.history.maxEntries": 50,
+  "linker.performance.maxFilesToScan": 18000,
+  "linker.performance.maxConcurrentFiles": 18,
+  "linker.exclude": [
+    "**/node_modules/**",
+    "**/.git/**",
+    "**/dist/**",
+    "**/build/**"
+  ]
 }
