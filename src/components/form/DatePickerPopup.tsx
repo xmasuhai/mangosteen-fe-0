@@ -14,6 +14,7 @@ import { genDateStr } from '@/const/genDateStr.ts'
 export const DatePickerPopup = defineComponent({
   name: 'DatePickerPopup',
   props: {
+    title: { type: String as PropType<string>, default: '选择年月日' },
     popupVisible: { type: Boolean as PropType<boolean>, default: false },
     dateStr: { type: String as PropType<string>, default: () => genDateStr() },
     ifCloseOnClickOverlay: { type: Boolean as PropType<boolean>, default: true },
@@ -25,7 +26,7 @@ export const DatePickerPopup = defineComponent({
       new DateTime(new Date()).add(-1, 'year').getRawDate(),
       new DateTime(new Date()).add(1, 'year').getRawDate(),
     ]
-    const getPopupVisible = useModel(_props, 'popupVisible')
+    const popupVisible = useModel(_props, 'popupVisible')
     const getDateStrArrayTransfer = useModel(_props, 'dateStr', {
       // '2026-10-22' -> [2026, 10, 22]
       get: (value: string) => value.split('-'),
@@ -35,13 +36,13 @@ export const DatePickerPopup = defineComponent({
     const confirmDate = ({ selectedValues }: { selectedValues: string[] }) => {
       lastDateStrRef.value = selectedValues.join('-') // '2026-10-22'
       getDateStrArrayTransfer.value = selectedValues // [2026, 10, 22]
-      getPopupVisible.value = false
+      popupVisible.value = false
     }
     const cancelDate = (e: MouseEvent) => {
       e?.preventDefault?.()
       e?.stopPropagation?.()
       getDateStrArrayTransfer.value = lastDateStrRef.value.split('-') // [2026, 10, 22]
-      getPopupVisible.value = false
+      popupVisible.value = false
     }
     return () => (
       <Popup
@@ -49,10 +50,10 @@ export const DatePickerPopup = defineComponent({
         round
         close-on-click-overlay={_props.ifCloseOnClickOverlay}
         onClickOverlay={cancelDate}
-        v-model:show={getPopupVisible.value}
+        v-model:show={popupVisible.value}
         onClose={cancelDate}>
         <DatePicker
-          title="选择年月日"
+          title={_props.title}
           v-model={getDateStrArrayTransfer.value}
           minDate={minDate}
           maxDate={maxDate}

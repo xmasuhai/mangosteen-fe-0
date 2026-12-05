@@ -1,4 +1,4 @@
-import { computed, defineComponent, type PropType } from 'vue'
+import { defineComponent, useModel, type PropType } from 'vue'
 import { cn } from 'cn'
 import { DatePickerPopup } from '@/components/form/DatePickerPopup.tsx'
 
@@ -13,30 +13,26 @@ import { DatePickerPopup } from '@/components/form/DatePickerPopup.tsx'
 export const InputDatePickerPopup = defineComponent({
   name: 'InputDatePickerPopup',
   props: {
+    title: { type: String as PropType<string> },
     error: { type: String as PropType<string> },
     forId: { type: String as PropType<string> },
     modelValue: { type: String as PropType<string>, default: '' },
     visibleValue: { type: Boolean as PropType<boolean>, default: false },
     placeholder: { type: String as PropType<string>, default: '' },
   },
+  emits: ['update:modelValue', 'update:visibleValue'],
   setup(_props, _ctx) {
-    const getModelValue = computed({
-      get() {return _props.modelValue?.toString()},
-      set(value) {_ctx.emit('update:modelValue', value)}
-    })
-    const getVisibleValue = computed({
-      get() {return _props.visibleValue},
-      set(value) {_ctx.emit('update:visibleValue', value)}
-    })
+    const selectValue = useModel(_props, 'modelValue')
+    const visibleValue = useModel(_props, 'visibleValue')
     const toggleDatePickerPopup = () => {
-      getVisibleValue.value = !getVisibleValue.value
+      visibleValue.value = !visibleValue.value
     }
     return () => (
       <>
         <input
           type="date"
           id={_props.forId}
-          value={getModelValue.value}
+          value={selectValue.value}
           readonly={true}
           onClick={toggleDatePickerPopup}
           placeholder={_props.placeholder}
@@ -47,8 +43,9 @@ export const InputDatePickerPopup = defineComponent({
           )}
         />
         <DatePickerPopup
-          v-model:popupVisible={getVisibleValue.value}
-          v-model:dateStr={getModelValue.value}
+          title={_props.title}
+          v-model:popupVisible={visibleValue.value}
+          v-model:dateStr={selectValue.value}
         />
       </>
     )
