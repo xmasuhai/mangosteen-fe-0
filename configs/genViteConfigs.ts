@@ -20,7 +20,7 @@ import { consoleBanner } from "vite-plugin-console-banner"
 /**
 * 注意插件被导入 `vite.config.ts` 的 export default defineConfig()语句中，相对源代码根路径 `src/..`
 */
-export const genViteConfigs: ({ command, mode }: ConfigEnv) => PluginOption[] = ({ command, }: { command: 'build' | 'serve'}) => [
+export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = ({ command, }: { command: 'build' | 'serve'}) => [
   // svg精灵图标方案
   svgoStore(),
   /*

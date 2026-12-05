@@ -1,6 +1,6 @@
 import { fileURLToPath, pathToFileURL, URL } from 'node:url'
 import { type ConfigEnv, type UserConfigExport,  defineConfig } from 'vite'
-import { genViteConfigs } from './configs/genViteConfigs.ts'
+import { genVitePlugins } from './configs/genViteConfigs.ts'
 
 // https://vite.dev/config/
 export default defineConfig(({ command,}: ConfigEnv ) => ({
@@ -9,7 +9,7 @@ export default defineConfig(({ command,}: ConfigEnv ) => ({
     __IS_DEV__: command === 'serve',
   },
   plugins: [
-    ...genViteConfigs({ command, mode: process.env.NODE_ENV ?? 'development' }),
+    ...genVitePlugins({ command, mode: process.env.NODE_ENV ?? 'development' }),
   ],
   server: {
     proxy: {
