@@ -1,4 +1,4 @@
-import { defineComponent, reactive } from 'vue'
+import { defineComponent, reactive, } from 'vue'
 import { MainLayout } from '@/components/layout/MainLayout.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { FormContainer } from '@/components/form/FormContainer.tsx'
@@ -6,7 +6,6 @@ import { FormItem } from '@/components/form/FormItem.tsx'
 import { cn } from 'cn'
 import { formValidate } from '@/shared/validator/formValidate.ts'
 import { SignInBanner } from '@/modules/sign_in/SignInBanner'
-import axios from 'axios'
 
 /**
  * @Description: 登录视图
@@ -41,12 +40,6 @@ export const SignInView = defineComponent({
       Object.assign(errors, newErrors)
     }
 
-    const sendValidationCode = async () => {
-      // const response = await axios.post('/api/v1/validation_codes', { email: formData.email })
-      console.log('sendValidationCode_______________________')
-      // console.log(response)
-      console.log('_______________________sendValidationCode')
-    }
     return () => (
       <MainLayout>
         {{
@@ -68,9 +61,9 @@ export const SignInView = defineComponent({
                 />
                 <FormItem
                   label="验证码"
+                  email={formData.email}
                   type="validationCode"
                   v-model={formData.validationCode}
-                  onClick={sendValidationCode}
                   hasErrorPlaceholder
                   placeholder="请输入六位数字"
                   error={errors.validationCode?.join('，')}

@@ -1,4 +1,4 @@
-import { computed, defineComponent, type PropType, ref, useId, useModel } from 'vue'
+import { computed, defineComponent, onMounted, type PropType, ref, useId, useModel, useTemplateRef } from 'vue'
 import type { FormDataType } from '@/shared/validator/formValidate.ts'
 import { cn } from 'cn'
 import type { InputType } from './items/FormItemType.d.ts'
@@ -31,6 +31,7 @@ interface FormItemProps {
   onChange?: () => void
   placeholder?: string
   // 以下类型待使用泛型 体操动态控制
+  email?: string
   inputType?: InputType
   buttonConfig?: { level?: ButtonLevelType; text?: string }
   options?: Readonly<{ label: string; value: string }[]>
@@ -64,6 +65,7 @@ export const FormItem = defineComponent<FormItemProps>({
     hasErrorPlaceholder: { type: Boolean as PropType<boolean>, default: false },
     placeholder: { type: String as PropType<string>, default: '' },
     // TODO: 以下类型待使用泛型组件-动态控制
+    email: { type: String as PropType<string>, default: '' },
     inputType: { type: String as PropType<InputType>, default: null },
     buttonConfig: {
       type: Object as PropType<ButtonConfig>,
@@ -88,6 +90,7 @@ export const FormItem = defineComponent<FormItemProps>({
     const getLabelFor = computed(() =>
       getIfNeedLabelFor.value ? `form-item-${_props.inputType ?? _props.type}-${forId}` : '',
     )
+
     const itemTypeSwitchContent = computed(() => {
       switch (_props.type) {
         case 'text':
@@ -144,6 +147,7 @@ export const FormItem = defineComponent<FormItemProps>({
         case 'validationCode':
           return (
             <InputValidateCodeSend
+              email={_props.email}
               error={_props.error}
               v-model={modelValue.value}
               forId={getLabelFor.value}
