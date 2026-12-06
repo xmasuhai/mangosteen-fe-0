@@ -23,14 +23,16 @@ export const SignInView = defineComponent({
     const genOriginErrors = () => ({ email: [], validationCode: [] })
     const errors = reactive(genOriginErrors())
     const onSubmit = (e: SubmitEvent) => {
+      console.log('onSubmit_______________________')
+      console.log('_______________________onSubmit')
       e.preventDefault()
       Object.assign(errors, genOriginErrors())
       const newErrors = formValidate(formData, [
         { key: 'email', type: 'required', required: true, message: '必填' },
-        // /.+@.+/
         {
           key: 'email',
           type: 'pattern',
+          // /.+@.+/
           regexp: /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/,
           message: '邮箱格式错误',
         },
@@ -58,6 +60,7 @@ export const SignInView = defineComponent({
                 <FormItem
                   label="邮箱地址"
                   type="text"
+                  inputType="email"
                   v-model={formData.email}
                   hasErrorPlaceholder
                   placeholder="请输入邮箱，然后点击发送验证码"

@@ -7,6 +7,7 @@ import { InputText } from '@/components/form/items/InputText.tsx'
 import { InputDatePickerPopup } from '@/components/form/items/InputDatePickerPopup.tsx'
 import { cn } from 'cn'
 import { SelectOrigin } from '@/components/form/SelectOrigin.tsx'
+import type { InputType } from './items/FormItemType.d.ts'
 
 export type FormItemType =
   | 'text'
@@ -29,6 +30,7 @@ interface FormItemProps {
   onChange?: () => void
   placeholder?: string
   // 以下类型待使用泛型 体操动态控制
+  inputType?: InputType
   buttonConfig?: { level?: ButtonLevelType; text?: string }
   options?: Readonly<{ label: string; value: string }[]>
 }
@@ -61,6 +63,7 @@ export const FormItem = defineComponent<FormItemProps>({
     hasErrorPlaceholder: { type: Boolean as PropType<boolean>, default: false },
     placeholder: { type: String as PropType<string>, default: '' },
     // TODO: 以下类型待使用泛型组件-动态控制
+    inputType: { type: String as PropType<InputType>, default: null },
     buttonConfig: {
       type: Object as PropType<ButtonConfig>,
       default: () => ({ level: 'default', text: '确认' }),
@@ -82,13 +85,15 @@ export const FormItem = defineComponent<FormItemProps>({
     )
     const forId = useId()
     const getLabelFor = computed(() =>
-      getIfNeedLabelFor.value ? `form-item-${_props.type}-${forId}` : '',
+      getIfNeedLabelFor.value ? `form-item-${_props.inputType ?? _props.type}-${forId}` : '',
     )
     const itemTypeSwitchContent = computed(() => {
       switch (_props.type) {
         case 'text':
           return (
             <InputText
+              type={_props.inputType}
+              autocomplete={_props.inputType}
               error={_props.error}
               v-model={modelValue.value}
               placeholder={_props.placeholder}

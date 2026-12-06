@@ -1,5 +1,6 @@
 import { computed, defineComponent, type PropType } from 'vue'
 import { cn } from 'cn'
+import type { InputType } from './FormItemType'
 
 /**
  * @Description: 文本输入框
@@ -12,6 +13,8 @@ import { cn } from 'cn'
 export const InputText = defineComponent({
   name: 'InputText',
   props: {
+    type: { type: String as PropType<InputType>, default: 'text', },
+    autocomplete: { type: [String, Boolean] as PropType<InputType | boolean>, default: null, },
     error: { type: String as PropType<string> },
     forId: { type: String as PropType<string> },
     modelValue: { type: String as PropType<string>, default: '' },
@@ -29,6 +32,8 @@ export const InputText = defineComponent({
     return () => (
       <input
         id={_props.forId}
+        type={_props.type}
+        autocomplete={_props.type}
         v-model={getModelValue.value}
         placeholder={_props.placeholder}
         class={cn(

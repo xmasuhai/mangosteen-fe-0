@@ -2,7 +2,7 @@ import { defineComponent } from 'vue'
 import { WelcomeHeader } from '@/modules/welcome/WelcomeHeader.tsx'
 import { WelcomeSkipper } from '@/modules/welcome/WelcomeSkipper.tsx'
 import { MainSwiper } from '@/modules/welcome/MainSwiper.tsx'
-import s from '@/views/WelcomeView.module.scss'
+import s from './WelcomeView.module.scss'
 
 /**
  * @Description: 欢迎页面
