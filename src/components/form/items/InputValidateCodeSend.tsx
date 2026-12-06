@@ -3,7 +3,7 @@ import { InputText } from './InputText'
 import type { FormDataType } from '@/shared/validator/formValidate'
 import { BarButton } from '@/components/BarButton'
 import { cn } from 'cn'
-import axios from 'axios'
+import { defaultHttpClient as request } from '@/shared/HttpClient'
 
 interface FormItemProps {
   forId: string | number
@@ -55,22 +55,11 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
         }
       }, 1000)
 
-    /*
-    const onClick = () => {
-    if (timer.value) { return }
-    _props?.onClick?.()
-    startCountdown()
-    }
-    */
-
     const sendValidationCode = async () => {
+      if (!_props.email) { return }
       _props?.onClick?.()
-      const response = await axios.post('/api/v1/validation_codes', { email: _props.email })
-        .catch((e) => {
-          console.log('catch_______________________')
-          console.log(e)
-          console.log('_______________________catch')
-        })
+      const response = await request.post('validation_codes', { email: _props.email })
+        .catch((/* e */) => {/* 失败 */})
       console.log('sendValidationCode_______________________')
       console.log(response)
       console.log('_______________________sendValidationCode')
