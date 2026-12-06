@@ -18,7 +18,7 @@ import { SignInBanner } from '@/modules/sign_in/SignInBanner'
 export const SignInView = defineComponent({
   name: 'SignInView',
   setup(/* _props, _ctx */) {
-    const formData = reactive({ email: '', validationCode: '' })
+    const formData = reactive({ email: 'xmasuhai@163.com', validationCode: '' })
     const genOriginErrors = () => ({ email: [], validationCode: [] })
     const errors = reactive(genOriginErrors())
     const onSubmit = (e: SubmitEvent) => {
@@ -36,6 +36,7 @@ export const SignInView = defineComponent({
           message: '邮箱格式错误',
         },
         { key: 'validationCode', type: 'required', required: true, message: '必填' },
+        { key: 'validationCode', type: 'length', min: 6, max: 6, message: '请输入六位验证码' },
       ])
       Object.assign(errors, newErrors)
     }
