@@ -18,9 +18,9 @@ export default defineConfig(({ command,}: ConfigEnv ) => ({
         // target: 'http://localhost:3001',
         // target: 'http://127.0.0.1:3001',
         // 容器内部本地生测试
-        // target: 'http://host.docker.internal:3001',
+        target: 'http://host.docker.internal:3001',
         // 云服务器（已在`/etc/hosts`中映射地址 server1）
-        target: 'http://server1:3000',
+        // target: 'http://server1:3000',
         // target: 'http://182.92.225.245:3000',
         // changeOrigin: true,
         // rewrite: path => path,
@@ -36,6 +36,7 @@ export default defineConfig(({ command,}: ConfigEnv ) => ({
     },
   },
   css: {
+    // 仅负责编译解析，跳转还需要IDE或插件智能支持
     preprocessorOptions: {
       scss: {
         // 自定义 importers 解析 @/ 别名
