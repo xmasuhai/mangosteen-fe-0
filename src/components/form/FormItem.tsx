@@ -1,13 +1,14 @@
 import { computed, defineComponent, type PropType, ref, useId, useModel } from 'vue'
-import { EmojiSelector } from '@/modules/tags/EmojiSelector.tsx'
 import type { FormDataType } from '@/shared/validator/formValidate.ts'
-import { BarButton, type ButtonLevelType } from '@/components/BarButton.tsx'
+import { cn } from 'cn'
+import type { InputType } from './items/FormItemType.d.ts'
 import { LabelOrDivWrapper } from '@/components/form/items/LabelOrDivWrapper.tsx'
+import { BarButton, type ButtonLevelType } from '@/components/BarButton.tsx'
 import { InputText } from '@/components/form/items/InputText.tsx'
 import { InputDatePickerPopup } from '@/components/form/items/InputDatePickerPopup.tsx'
-import { cn } from 'cn'
 import { SelectOrigin } from '@/components/form/SelectOrigin.tsx'
-import type { InputType } from './items/FormItemType.d.ts'
+import { EmojiSelector } from '@/modules/tags/EmojiSelector.tsx'
+import { InputValidateCodeSend } from './items/InputValidateCodeSend'
 
 export type FormItemType =
   | 'text'
@@ -142,19 +143,13 @@ export const FormItem = defineComponent<FormItemProps>({
           )
         case 'validationCode':
           return (
-            <>
-              <InputText
-                error={_props.error}
-                v-model={modelValue.value}
-                forId={getLabelFor.value}
-                placeholder={_props.placeholder}
-                class={cn('w-[9.5em]')}
-              />
-              <BarButton
-                onClick={_props.onClick}
-                text="发送验证码"
-                class={cn('ml-1em')} />
-            </>
+            <InputValidateCodeSend
+              error={_props.error}
+              v-model={modelValue.value}
+              forId={getLabelFor.value}
+              countDown={3}
+              placeholder={_props.placeholder}
+              onClick={_props.onClick} />
           )
         case undefined:
           return _ctx.slots.default?.()

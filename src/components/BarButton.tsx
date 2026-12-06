@@ -6,6 +6,7 @@ export type ButtonLevelType = 'primary' | 'success' | 'warning' | 'danger' | 'de
 
 interface BarButtonProps {
   type?: ButtonFeatType
+  disabled?: boolean
   level?: ButtonLevelType
   forId?: string
   text?: string
@@ -24,6 +25,7 @@ export const BarButton = defineComponent<BarButtonProps>({
   name: 'BarButton',
   props: {
     type: { type: String as PropType<ButtonFeatType>, default: 'button' as const },
+    disabled: { type: Boolean as PropType<boolean>, default: false, },
     level: { type: String as PropType<ButtonLevelType>, default: 'primary' as const },
     text: { type: String as PropType<string>, default: undefined },
     forId: { type: String as PropType<string>, default: undefined },
@@ -41,12 +43,14 @@ export const BarButton = defineComponent<BarButtonProps>({
       <button
         {...(_props.forId ? { id: _props.forId } : {})}
         type={_props.type}
+        disabled={_props.disabled}
         onClick={_props.onClick}
         class={cn(
           `bar-button ${levelHashClassHash[_props.level ?? 'primary']}`,
           'b-1 b-solid rounded-[var(--button-radius)]',
           'text-[var(--button-text-color)] font-size-[var(--button-text-size)]',
           'where:(w-[100%] h-[var(--button-height)] p-x-1em p-y-[0.5em])',
+          _props.disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
         )}>
         {_props.text ?? _ctx.slots.default?.()}
       </button>
