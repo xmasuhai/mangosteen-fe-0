@@ -1,5 +1,5 @@
 import type { JSONValue } from "@/global"
-import type { AxiosInstance, AxiosRequestConfig } from "axios"
+import type { AxiosError, AxiosInstance, AxiosRequestConfig } from "axios"
 import axios from "axios"
 
 export class HttpClient {
@@ -64,7 +64,6 @@ export class HttpClient {
       params: query,
     })
   }
-
 }
 
 export const createHttpClient = (baseURL: string) => new HttpClient(baseURL)
@@ -74,10 +73,31 @@ export const defaultHttpClient = createHttpClient('/api/v1')
 export const requestApiV1 = defaultHttpClient
 
 defaultHttpClient.instance.interceptors.request.use(
-  (config) => config,
-  (/* err */) => { }
+  config => config,
+  (err: AxiosError) => {
+    // throw err
+    return Promise.reject(err)
+  }
 )
 defaultHttpClient.instance.interceptors.response.use(
-  (config) => config,
-  (/* err */) => { }
+  response => {
+    console.log('interceptors.response_______________________')
+    console.log(response)
+    console.log('_______________________interceptors.response')
+    return response
+  },
+  (err) => {
+    if (err.response) {
+      const axiosError = err as AxiosError
+      if (axiosError.response?.status === 429) {
+        alert('429 Too Many Requests')
+      }
+      console.log('AxiosError_______________________')
+      console.log(axiosError)
+      console.log('_______________________AxiosError')
+    }
+
+    // throw err
+    return Promise.reject(err)
+  }
 )

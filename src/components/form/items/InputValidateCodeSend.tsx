@@ -53,13 +53,15 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
           timer.value = void 0
           countDown.value = _props.countDown
         }
-      }, 1000)
+    }, 1000)
 
+    const onError = (/* e */) => { /* 失败 */ }
     const sendValidationCode = async () => {
       if (!_props.email) { return }
       _props?.onClick?.()
-      const response = await requestApiV1.post('validation_codes', { email: _props.email })
-        .catch((/* e */) => {/* 失败 */})
+      const response = await requestApiV1
+        .post('validation_codes', { email: _props.email })
+        .catch(onError)
       console.log('sendValidationCode_______________________')
       console.log(response)
       console.log('_______________________sendValidationCode')
