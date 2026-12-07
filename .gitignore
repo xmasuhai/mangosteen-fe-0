@@ -47,3 +47,7 @@ __screenshots__/
 !/.junie/plans/*
 /.aicodequalityrisk/
 .aider-desk
+
+# From EnvUi
+.env
+workspace.xml
