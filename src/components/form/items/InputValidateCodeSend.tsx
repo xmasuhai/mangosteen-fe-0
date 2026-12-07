@@ -36,16 +36,19 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
     countDown: { type: Number as PropType<number>, default: 60 },
   },
   emits: ['update:modelValue'],
-  setup: (_props, { expose}) => {
+  setup: (_props, { expose }) => {
     const getLabelFor = computed(() => `form-item-validate-code-${_props.forId}`)
     const modelValue = useModel(_props, 'modelValue')
 
     const timer = ref<number>()
     const countDown = ref<number>(_props.countDown)
     const isCounting = computed(() => !!timer.value)
-    const buttonText = computed(() => (isCounting.value ? `${countDown.value}s后可重新发送` : '发送验证码'))
+    const buttonText = computed(() =>
+      isCounting.value ? `${countDown.value}s后可重新发送` : '发送验证码',
+    )
 
-    const startCountdown = () => timer.value = window.setInterval(() => {
+    const startCountdown = () =>
+      (timer.value = window.setInterval(() => {
         if (countDown.value > 0) {
           countDown.value--
         } else {
@@ -53,11 +56,21 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
           timer.value = void 0
           countDown.value = _props.countDown
         }
-    }, 1000)
+      }, 1000))
 
-    const onError = (/* e */) => { /* 失败 */ }
+    const onError = (error: unknown) => {
+      console.log('onError_______________________')
+      console.log('%c 1 --> error: ', 'color:#f0f;', error)
+      console.log('_______________________onError')
+      if (error?.response?.status === 422) {
+        Object.assign(errors, error?.response?.data?.errors)
+      }
+      throw error
+    }
     const sendValidationCode = async () => {
-      if (!_props.email) { return }
+      if (!_props.email) {
+        return
+      }
       _props?.onClick?.()
       const response = await requestApiV1
         .post('validation_codes', { email: _props.email })
@@ -85,8 +98,9 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
           onClick={sendValidationCode}
           disabled={isCounting.value}
           text={buttonText.value}
-          class={cn('ml-1em')} />
+          class={cn('ml-1em')}
+        />
       </>
     )
-  }
+  },
 })

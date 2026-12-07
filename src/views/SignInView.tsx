@@ -1,4 +1,4 @@
-import { defineComponent, reactive, } from 'vue'
+import { defineComponent, reactive } from 'vue'
 import { MainLayout } from '@/components/layout/MainLayout.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { FormContainer } from '@/components/form/FormContainer.tsx'
@@ -7,12 +7,24 @@ import { cn } from 'cn'
 import { formValidate } from '@/shared/validator/formValidate.ts'
 import { SignInBanner } from '@/modules/sign_in/SignInBanner'
 
+const formRules = [
+  { key: 'email', type: 'required', required: true, message: '必填' },
+  {
+    key: 'email',
+    type: 'pattern',
+    regexp: /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/,
+    message: '邮箱格式错误',
+  },
+  { key: 'validationCode', type: 'required', required: true, message: '必填' },
+  { key: 'validationCode', type: 'length', min: 6, max: 6, message: '请输入六位验证码' },
+]
+
 /**
  * @Description: 登录视图
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-10-23 22:29:21
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-07 23:36:48
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
@@ -21,24 +33,24 @@ export const SignInView = defineComponent({
     const formData = reactive({ email: 'xmasuhai@163.com', validationCode: '' })
     const genOriginErrors = () => ({ email: [], validationCode: [] })
     const errors = reactive(genOriginErrors())
+
+    const revalidateFormItems = (formData, formRules, lastError = {}) => {
+      Object.assign(lastError, genOriginErrors())
+      const newErrors = formValidate(formData, formRules)
+      Object.assign(lastError, newErrors)
+    }
+
+    const validateEmail = () => {
+      revalidateFormItems(
+        { email: formData.email },
+        formRules.filter((item) => item.key === 'email'),
+        errors,
+      )
+    }
+
     const onSubmit = (e: SubmitEvent) => {
-      console.log('onSubmit_______________________')
-      console.log('_______________________onSubmit')
       e.preventDefault()
-      Object.assign(errors, genOriginErrors())
-      const newErrors = formValidate(formData, [
-        { key: 'email', type: 'required', required: true, message: '必填' },
-        {
-          key: 'email',
-          type: 'pattern',
-          // /.+@.+/
-          regexp: /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/,
-          message: '邮箱格式错误',
-        },
-        { key: 'validationCode', type: 'required', required: true, message: '必填' },
-        { key: 'validationCode', type: 'length', min: 6, max: 6, message: '请输入六位验证码' },
-      ])
-      Object.assign(errors, newErrors)
+      revalidateFormItems(formData, formRules, errors)
     }
 
     return () => (
@@ -67,12 +79,10 @@ export const SignInView = defineComponent({
                   v-model={formData.validationCode}
                   hasErrorPlaceholder
                   placeholder="请输入六位数字"
+                  onClick={validateEmail}
                   error={errors.validationCode?.join('，')}
                 />
-                <FormItem
-                  type="submit"
-                  buttonConfig={{ text: '登录' }}
-                  class={cn('mt-2em')} />
+                <FormItem type="submit" buttonConfig={{ text: '登录' }} class={cn('mt-2em')} />
               </FormContainer>
             </div>
           ),
