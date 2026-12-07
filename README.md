@@ -2,7 +2,8 @@
 
 > 网页预览：http://xmasuhai.github.io/mangosteen-fe-0-publish/
 
-为了确保团队环境的一致性，本项目通过 **Corepack** 严格锁定了 Node.js 版本和包管理器（`pnpm`）。请在开发前按照以下步骤配置你的本地环境。
+- 为了确保团队环境的一致性，本项目通过 `.nvmrc` 和 `.node-version` 严格指定开发用的 Node.js 版本
+- 通过 **Corepack** 管理 `pnpm` 版本。请在开发前按照以下步骤配置你的本地环境。
 
 ## 🛠️ 环境准备
 
@@ -10,12 +11,12 @@
 
 请确保你的本地 Node.js 版本符合项目要求：
 
-- **要求版本**：`>=26.13.1`
+- **要求版本**：`>=26.14.0`（`.nvmrc` 和 `.node-version` 均指定 `26.14.0`）
 - **检查命令**：`node -v`
 
 ### 2. 开启官方 Corepack
 
-本项目利用 Node.js 自带的 Corepack 来管理包管理器版本，无需你全局手动安装 pnpm。请在终端执行以下命令开启它：
+请在终端执行以下命令安装并启用 `Corepack`，无需全局手动安装 `pnpm`：
 
 ```bash
 npm install -g corepack@latest &&
@@ -46,6 +47,7 @@ corepack use pnpm@12.27.0
 | vue-router            | 5.6.1  |
 | pinia                 | 4.1.0  |
 | @vueuse/core          | 15.1.0 |
+| axios                 | 1.22.0 |
 | vant                  | 4.10.2 |
 | echarts               | 6.1.0  |
 | @js-temporal/polyfill | 0.5.1  |
@@ -61,8 +63,8 @@ corepack use pnpm@12.27.0
 | vite                       | 8.4.1   | 构建工具与开发服务器   |
 | vitest                     | 5.1.2   | 单元测试框架           |
 | cypress                    | 16.3.0  | 端到端测试             |
-| unocss                     | 66.13.0 | 原子化 CSS 引擎        |
-| vue-tsc                    | 3.3.14  | Vue 类型检查           |
+| unocss                     | 66.14.0 | 原子化 CSS 引擎        |
+| vue-tsc                    | 3.4.0   | Vue 类型检查           |
 | eslint                     | 10.16.0 | 代码检查与格式化       |
 | sass-embedded              | 1.108.2 | Sass 样式预处理器      |
 | start-server-and-test      | 3.0.13  | E2E 测试服务器启动工具 |
@@ -70,8 +72,8 @@ corepack use pnpm@12.27.0
 
 ### 包管理器与运行时要求
 
-- **包管理器**：`pnpm >=12.22.0`（`packageManager: pnpm@12.26.0+sha512...`）
-- **Node.js**：`>=26.13.1`
+- **包管理器**：`pnpm >=12.26.0`（`packageManager` 锁定为 `pnpm@12.27.0`）
+- **Node.js**：`>=26.14.0`
 
 ## 📦 依赖安装与启动
 
