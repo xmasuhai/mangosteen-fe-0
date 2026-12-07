@@ -71,6 +71,7 @@ export const createHttpClient = (baseURL: string) => new HttpClient(baseURL)
 
 // export const testHttpClient = createHttpClient('/api/v1')
 export const defaultHttpClient = createHttpClient('/api/v1')
+export const requestApiV1 = defaultHttpClient
 
 defaultHttpClient.instance.interceptors.request.use(
   (config) => config,

@@ -3,7 +3,7 @@ import { InputText } from './InputText'
 import type { FormDataType } from '@/shared/validator/formValidate'
 import { BarButton } from '@/components/BarButton'
 import { cn } from 'cn'
-import { defaultHttpClient as request } from '@/shared/HttpClient'
+import { requestApiV1 } from '@/shared/HttpClient'
 
 interface FormItemProps {
   forId: string | number
@@ -58,7 +58,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
     const sendValidationCode = async () => {
       if (!_props.email) { return }
       _props?.onClick?.()
-      const response = await request.post('validation_codes', { email: _props.email })
+      const response = await requestApiV1.post('validation_codes', { email: _props.email })
         .catch((/* e */) => {/* 失败 */})
       console.log('sendValidationCode_______________________')
       console.log(response)
