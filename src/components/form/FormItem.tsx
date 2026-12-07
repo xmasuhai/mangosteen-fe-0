@@ -46,8 +46,8 @@ interface ButtonConfig {
  * @TODO: 使用泛型组件
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-21 17:14:39
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-10-26 15:00:10
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-07 20:09:18
  * @FilePath: src/components/form/FormItem.tsx
  */
 export const FormItem = defineComponent<FormItemProps>({
@@ -75,7 +75,7 @@ export const FormItem = defineComponent<FormItemProps>({
       type: Array as PropType<{ label: string; value: string }[]>,
       default: () => [],
     },
-    onClick: { type: Function as PropType<() => void> , default: () => void 0 },
+    onClick: { type: Function as PropType<() => void>, default: () => void 0 },
   },
   emit: ['update:modelValue', 'update:visibleValue'],
   setup(_props, _ctx) {
@@ -153,7 +153,8 @@ export const FormItem = defineComponent<FormItemProps>({
               forId={getLabelFor.value}
               countDown={3}
               placeholder={_props.placeholder}
-              onClick={_props.onClick} />
+              onClick={_props.onClick}
+            />
           )
         case undefined:
           return _ctx.slots.default?.()

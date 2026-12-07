@@ -12,15 +12,15 @@ type TagFormMode = 'create' | 'edit'
  * @Description: 提交逻辑抛出事件；
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-17 15:55:38
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-10-26 14:40:58
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-07 20:43:01
  * @FilePath: src/modules/tags/TagForm.tsx
  */
 export const TagForm = defineComponent({
   name: 'TagForm',
   props: {
     /* 仅当编辑tag时，有表单默认数据，通过 props 传入；暂时占位 */
-    mode: { type: String as PropType<TagFormMode> , default: 'edit'}
+    mode: { type: String as PropType<TagFormMode>, default: 'edit' },
   },
   setup(/* _props, _ctx */) {
     const formData = reactive<FormDataType>({
@@ -57,9 +57,7 @@ export const TagForm = defineComponent({
           error={errors.sign?.join(', ')}
         />
         <FormItem>
-          <p class="flex justify-center items-center">
-            记账时长按即可进行编辑
-          </p>
+          <p class="flex justify-center items-center">记账时长按即可进行编辑</p>
         </FormItem>
         <FormItem type="submit" buttonConfig={{ level: 'primary', text: '保存' }} />
         <FormItem type="button" buttonConfig={{ level: 'danger', text: '删除标签' }} />
