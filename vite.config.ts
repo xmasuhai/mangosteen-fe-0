@@ -1,5 +1,5 @@
 import { type ConfigEnv, type UserConfigExport, defineConfig, loadEnv } from 'vite'
-import { genVitePlugins } from './configs/genViteConfigs.ts'
+import { genVitePlugins } from './configs/genVitePlugins.ts'
 import { genViteCssConfig } from './configs/genViteCssConfig.ts'
 import { genViteResolveConfig } from './configs/genViteResolveConfig.ts'
 

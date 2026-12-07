@@ -15,12 +15,22 @@ import { VantResolver } from 'unplugin-vue-components/resolvers'
 import { svgoStore } from '../src/plugins/svgoStore.ts'
 // import { createSvgIconsPlugin } from 'vite-plugin-svg-icons-ng'
 /* 控制台水印 */
-import { consoleBanner } from "vite-plugin-console-banner"
+import { consoleBanner } from 'vite-plugin-console-banner'
 
 /**
-* 注意插件被导入 `vite.config.ts` 的 export default defineConfig()语句中，相对源代码根路径 `src/..`
-*/
-export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = ({ command, }: { command: 'build' | 'serve'}) => [
+ * @Description: vite 插件配置列表
+ * @Description: 注意插件被导入 `vite.config.ts` 的 export default defineConfig()语句中，相对源代码根路径 `src/..`
+ * @Author: xmasuhai
+ * @Date: 2026-12-07 16:42:54
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-07 16:45:12
+ * @FilePath: configs/genVitePlugins.ts
+ */
+export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = ({
+  command,
+}: {
+  command: 'build' | 'serve'
+}) => [
   // svg精灵图标方案
   svgoStore(),
   /*
@@ -57,15 +67,11 @@ export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = 
   }),
   AutoImport({
     dts: 'src/auto-imports.d.ts',
-    resolvers: [
-      VantResolver(),
-    ],
+    resolvers: [VantResolver()],
   }),
   Components({
     dts: 'src/components.d.ts',
-    resolvers: [
-      VantResolver(),
-    ],
+    resolvers: [VantResolver()],
   }),
   vueDevTools({
     launchEditor: 'webstorm',
@@ -89,13 +95,13 @@ export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = 
 
   consoleBanner({
     enable: command === 'build',
-    text: "xmasuhai.xyz",
-    font: "big",
-    color: "#476EE3",
+    text: 'xmasuhai.xyz',
+    font: 'big',
+    color: '#476EE3',
     badges: [
-      { label: "山竹记账-vue版", url: "http://xmasuhai.github.io/mangosteen-fe-0-publish/" },
-      { label: "徐帅的博客", url: "https://xmasuhai.xyz" },
-      { label: "徐帅${year}简历", url: "https://xmasuhai.xyz/my-latest-resume/" },
+      { label: '山竹记账-vue版', url: 'https://xmasuhai.github.io/mangosteen-fe-0-publish/' },
+      { label: '徐帅的博客', url: 'https://xmasuhai.xyz' },
+      { label: '徐帅${year}简历', url: 'https://xmasuhai.xyz/my-latest-resume/' },
     ],
   }),
 ]
