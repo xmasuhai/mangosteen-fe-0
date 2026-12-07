@@ -1,0 +1,26 @@
+/**
+ * @Description: 获取以 VITE_ 为前缀的用户自定义环境变量的 TypeScript 智能提示
+ * @Author: xmasuhai
+ * @Date: 2026-12-07 15:25:00
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-07 15:36:51
+ * @FilePath: src/vite-env.d.ts
+ */
+
+interface ViteTypeOptions {
+  // 添加这行代码，你就可以将 ImportMetaEnv 的类型设为严格模式，
+  // 这样就不允许有未知的键值了。
+  strictImportMetaEnv: unknown
+}
+
+interface ImportMetaEnv {
+  readonly VITE_APP_TITLE: string
+  readonly VITE_PROXY_TARGET: string
+  // 更多环境变量...
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv
+}
+
+export { ImportMeta, ImportMetaEnv, ViteTypeOptions }
