@@ -6,8 +6,7 @@ export type FormRule<T> = {
   key: keyof T
   message: string
 } & (
-  | ({ type: 'required'; required: boolean }
-  | { type: 'pattern'; regexp: RegExp })
+  | ({ type: 'required'; required: boolean } | { type: 'pattern'; regexp: RegExp })
   | { type: 'length'; min?: number; max?: number }
 )
 export type FormRules<T> = FormRule<T>[]
@@ -18,7 +17,7 @@ export type FormErrorsType<T extends FormDataType> = { [k in keyof T]?: string[]
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-18 22:02:08
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-07 23:40:28
+ * @LastEditTime: 2026-12-07 23:44:00
  * @FilePath: src/shared/validator/formValidate.ts
  */
 export const formValidate = <T extends FormDataType>(
