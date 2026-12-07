@@ -23,13 +23,12 @@ import { consoleBanner } from 'vite-plugin-console-banner'
  * @Author: xmasuhai
  * @Date: 2026-12-07 16:42:54
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-07 16:45:12
+ * @LastEditTime: 2026-12-07 17:12:15
  * @FilePath: configs/genVitePlugins.ts
  */
 export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = ({
   command,
-}: {
-  command: 'build' | 'serve'
+  mode,
 }) => [
   // svg精灵图标方案
   svgoStore(),
@@ -94,7 +93,7 @@ export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = 
   */
 
   consoleBanner({
-    enable: command === 'build',
+    enable: command === 'build' || mode === 'production',
     text: 'xmasuhai.xyz',
     font: 'big',
     color: '#476EE3',
