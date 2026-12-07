@@ -17,8 +17,8 @@ export type FormErrorsType<T extends FormDataType> = { [k in keyof T]?: string[]
  * @Description: 验证表单
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-18 22:02:08
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-11-03 18:29:00
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-07 23:40:28
  * @FilePath: src/shared/validator/formValidate.ts
  */
 export const formValidate = <T extends FormDataType>(
@@ -49,10 +49,10 @@ export const formValidate = <T extends FormDataType>(
         if (isEmpty(value)) {
           break
         }
-        if (rule.min !== undefined && value!.toString().length < rule.min) {
+        if (rule.min !== undefined && (value as string | number)?.toString().length < rule.min) {
           pushMsgToErrorHash()
         }
-        if (rule.max !== undefined && value!.toString().length > rule.max) {
+        if (rule.max !== undefined && (value as string | number)?.toString().length > rule.max) {
           pushMsgToErrorHash()
         }
         break
