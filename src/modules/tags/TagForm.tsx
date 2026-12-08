@@ -3,6 +3,7 @@ import { FormContainer } from '@/components/form/FormContainer.tsx'
 import { FormItem } from '@/components/form/FormItem.tsx'
 import type { FormRules } from '@/shared/validator/formValidateTypes.ts'
 import { useTagCreateStore } from '@/stores/useTagCreateStore.ts'
+import { useTagEditStore } from '@/stores/useTagEditStore.ts'
 
 type TagFormMode = 'create' | 'edit'
 
@@ -14,7 +15,7 @@ type TagFormMode = 'create' | 'edit'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-17 15:55:38
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-08 21:24:52
+ * @LastEditTime: 2026-12-08 22:06:22
  * @FilePath: src/modules/tags/TagForm.tsx
  */
 export const TagForm = defineComponent({
@@ -30,7 +31,11 @@ export const TagForm = defineComponent({
       { key: 'name', type: 'pattern', regexp: /^.{1,4}$/, message: '只能填1到4个字符' },
       { key: 'sign', type: 'required', required: true, message: '必填' },
     ] satisfies FormRules<typeof formData>
-    const { formData, errorHash: errors, revalidateFormItems } = useTagCreateStore()
+    const {
+      formData,
+      errorHash: errors,
+      revalidateFormItems,
+    } = ifEditMode.value ? useTagEditStore() : useTagCreateStore()
 
     const onSubmit = (e: SubmitEvent) => {
       e.preventDefault()
