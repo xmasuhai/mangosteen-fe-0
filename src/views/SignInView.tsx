@@ -6,6 +6,7 @@ import { FormItem } from '@/components/form/FormItem.tsx'
 import { cn } from 'cn'
 import { formValidate } from '@/shared/validator/formValidate.ts'
 import { SignInBanner } from '@/modules/sign_in/SignInBanner'
+import type { FormRules, FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
 
 const formRules = [
   { key: 'email', type: 'required', required: true, message: '必填' },
@@ -17,14 +18,14 @@ const formRules = [
   },
   { key: 'validationCode', type: 'required', required: true, message: '必填' },
   { key: 'validationCode', type: 'length', min: 6, max: 6, message: '请输入六位验证码' },
-]
+] satisfies FormRules<FormValidatingData>
 
 /**
  * @Description: 登录视图
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-07 23:36:48
+ * @LastEditTime: 2026-12-08 18:06:20
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
@@ -34,18 +35,21 @@ export const SignInView = defineComponent({
     const genOriginErrors = () => ({ email: [], validationCode: [] })
     const errors = reactive(genOriginErrors())
 
-    const revalidateFormItems = (formData, formRules, lastError = {}) => {
+    const revalidateFormItems = (
+      formData: Partial<FormValidatingData>,
+      formRules: FormRules<FormValidatingData>,
+      lastError = {},
+    ) => {
       Object.assign(lastError, genOriginErrors())
       const newErrors = formValidate(formData, formRules)
       Object.assign(lastError, newErrors)
     }
 
     const validateEmail = () => {
-      revalidateFormItems(
-        { email: formData.email },
-        formRules.filter((item) => item.key === 'email'),
-        errors,
-      )
+      const rules = formRules.filter(
+        (item) => item.key === 'email',
+      ) as FormRules<FormValidatingData>
+      revalidateFormItems({ email: formData.email }, rules, errors)
     }
 
     const onSubmit = (e: SubmitEvent) => {

@@ -1,13 +1,13 @@
 import { computed, defineComponent, ref, useModel, type PropType } from 'vue'
 import { InputText } from './InputText'
-import type { FormDataType } from '@/shared/validator/formValidate'
 import { BarButton } from '@/components/BarButton'
 import { cn } from 'cn'
 import { requestApiV1 } from '@/shared/HttpClient'
+import type { FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
 
 interface FormItemProps {
   forId: string | number
-  modelValue?: FormDataType[string]
+  modelValue?: FormValidatingData[string]
   visibleValue?: boolean
   error?: string
   hasErrorPlaceholder?: boolean
@@ -27,7 +27,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
     forId: { type: [String, Number] as PropType<string | number>, default: '' },
     label: { type: String as PropType<string>, default: '' },
     modelValue: {
-      type: [String, Number, null, undefined] as PropType<FormDataType[string]>,
+      type: [String, Number, null, undefined] as PropType<FormValidatingData[string]>,
       default: '',
     },
     error: { type: String as PropType<string> },
@@ -62,9 +62,9 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
       console.log('onError_______________________')
       console.log('%c 1 --> error: ', 'color:#f0f;', error)
       console.log('_______________________onError')
-      if (error?.response?.status === 422) {
-        // Object.assign(errors, error?.response?.data?.errors)
-      }
+      // if (error?.response?.status === 422) {
+      //   // Object.assign(errors, error?.response?.data?.errors)
+      // }
       throw error
     }
     const sendValidationCode = async () => {

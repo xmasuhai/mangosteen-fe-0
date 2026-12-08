@@ -1,7 +1,8 @@
 import { defineComponent, reactive, toRaw, type PropType } from 'vue'
-import { type FormDataType, type FormRules, formValidate } from '@/shared/validator/formValidate.ts'
 import { FormContainer } from '@/components/form/FormContainer.tsx'
 import { FormItem } from '@/components/form/FormItem.tsx'
+import { formValidate } from '@/shared/validator/formValidate.ts'
+import type { FormRules, FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
 
 type TagFormMode = 'create' | 'edit'
 
@@ -13,7 +14,7 @@ type TagFormMode = 'create' | 'edit'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-17 15:55:38
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-07 20:43:01
+ * @LastEditTime: 2026-12-08 18:09:22
  * @FilePath: src/modules/tags/TagForm.tsx
  */
 export const TagForm = defineComponent({
@@ -23,11 +24,11 @@ export const TagForm = defineComponent({
     mode: { type: String as PropType<TagFormMode>, default: 'edit' },
   },
   setup(/* _props, _ctx */) {
-    const formData = reactive<FormDataType>({
+    const formData = reactive<FormValidatingData>({
       name: '',
       sign: '',
     })
-    const errors = reactive<{ [k in keyof FormDataType]?: string[] }>({})
+    const errors = reactive<{ [k in keyof FormValidatingData]?: string[] }>({})
     const onSubmit = (e: SubmitEvent) => {
       e.preventDefault()
       const rules = [

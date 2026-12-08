@@ -1,5 +1,4 @@
 import { computed, defineComponent, type PropType, ref, useId, useModel } from 'vue'
-import type { FormDataType } from '@/shared/validator/formValidate.ts'
 import { cn } from 'cn'
 import type { InputType } from './items/FormItemType.d.ts'
 import { LabelOrDivWrapper } from '@/components/form/items/LabelOrDivWrapper.tsx'
@@ -9,6 +8,7 @@ import { InputDatePickerPopup } from '@/components/form/items/InputDatePickerPop
 import { SelectOrigin } from '@/components/form/SelectOrigin.tsx'
 import { EmojiSelector } from '@/modules/tags/EmojiSelector.tsx'
 import { InputValidateCodeSend } from './items/InputValidateCodeSend'
+import type { FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
 
 export type FormItemType =
   | 'text'
@@ -21,7 +21,7 @@ export type FormItemType =
 
 interface FormItemProps {
   type?: FormItemType
-  modelValue?: FormDataType[string]
+  modelValue?: FormValidatingData[string]
   visibleValue?: boolean
   error?: string
   hasErrorPlaceholder?: boolean
@@ -47,7 +47,7 @@ interface ButtonConfig {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-21 17:14:39
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-07 20:09:18
+ * @LastEditTime: 2026-12-08 17:52:00
  * @FilePath: src/components/form/FormItem.tsx
  */
 export const FormItem = defineComponent<FormItemProps>({
@@ -57,7 +57,7 @@ export const FormItem = defineComponent<FormItemProps>({
     label: { type: String as PropType<string>, default: '' },
     hasLabelColon: { type: Boolean as PropType<boolean>, default: true },
     modelValue: {
-      type: [String, Number, null, undefined] as PropType<FormDataType[string]>,
+      type: [String, Number, null, undefined] as PropType<FormValidatingData[string]>,
       default: '',
     },
     visibleValue: { type: Boolean as PropType<boolean>, default: false },
