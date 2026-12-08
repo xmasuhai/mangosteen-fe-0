@@ -1,4 +1,5 @@
 import type { JSONValue } from '@/global'
+import type { FormErrorsType, FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
 
 export function isEmpty(value: JSONValue) {
   if (typeof value === 'object' && value !== null) {
@@ -7,7 +8,7 @@ export function isEmpty(value: JSONValue) {
   return [null, undefined, ''].includes((value as string | number)?.toString())
 }
 
-export function hasError(errors: Record<string, string[]>) {
+export function hasError<T extends FormValidatingData>(errors: FormErrorsType<T>) {
   // return Object.values(errors)
   // .reduce((result, value) => result + value.length, 0) > 0
   if (!errors || Object.keys(errors).length === 0) {
