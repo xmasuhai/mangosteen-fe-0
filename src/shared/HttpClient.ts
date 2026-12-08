@@ -1,6 +1,6 @@
-import type { JSONValue } from "@/global"
-import type { AxiosError, AxiosInstance, AxiosRequestConfig } from "axios"
-import axios from "axios"
+import type { JSONValue } from '@/global'
+import type { AxiosError, AxiosInstance, AxiosRequestConfig } from 'axios'
+import axios from 'axios'
 
 export class HttpClient {
   #baseURL: string
@@ -8,7 +8,7 @@ export class HttpClient {
   constructor(baseURL: string = '') {
     this.#baseURL = baseURL
     this.instance = axios.create({
-      baseURL: this.#baseURL
+      baseURL: this.#baseURL,
     })
   }
 
@@ -16,7 +16,7 @@ export class HttpClient {
   get<R = unknown>(
     url: string,
     query?: Record<string, string>,
-    config?: Omit<AxiosRequestConfig, 'url' | 'method' | 'params'>
+    config?: Omit<AxiosRequestConfig, 'url' | 'method' | 'params'>,
   ) {
     return this.instance.request<R>({
       ...config,
@@ -29,7 +29,7 @@ export class HttpClient {
   post<R = unknown>(
     url: string,
     data?: Record<string, JSONValue>,
-    config?: Omit<AxiosRequestConfig, 'url' | 'method' | 'data'>
+    config?: Omit<AxiosRequestConfig, 'url' | 'method' | 'data'>,
   ) {
     return this.instance.request<R>({
       ...config,
@@ -42,7 +42,7 @@ export class HttpClient {
   patch<R = unknown>(
     url: string,
     data?: Record<string, JSONValue>,
-    config?: Omit<AxiosRequestConfig, 'url' | 'method' | 'data'>
+    config?: Omit<AxiosRequestConfig, 'url' | 'method' | 'data'>,
   ) {
     return this.instance.request<R>({
       ...config,
@@ -55,7 +55,7 @@ export class HttpClient {
   delete<R = unknown>(
     url: string,
     query?: Record<string, string>,
-    config?: Omit<AxiosRequestConfig, 'url' | 'method' | 'params'>
+    config?: Omit<AxiosRequestConfig, 'url' | 'method' | 'params'>,
   ) {
     return this.instance.request<R>({
       ...config,
@@ -73,14 +73,12 @@ export const defaultHttpClient = createHttpClient('/api/v1')
 export const requestApiV1 = defaultHttpClient
 
 defaultHttpClient.instance.interceptors.request.use(
-  config => config,
-  (err: AxiosError) => {
-    // throw err
-    return Promise.reject(err)
-  }
+  (config) => config,
+  // throw err
+  (err: AxiosError) => Promise.reject(err),
 )
 defaultHttpClient.instance.interceptors.response.use(
-  response => {
+  (response) => {
     console.log('interceptors.response_______________________')
     console.log(response)
     console.log('_______________________interceptors.response')
@@ -92,12 +90,13 @@ defaultHttpClient.instance.interceptors.response.use(
       if (axiosError.response?.status === 429) {
         alert('429 Too Many Requests')
       }
-      console.log('AxiosError_______________________')
-      console.log(axiosError)
-      console.log('_______________________AxiosError')
     }
 
+    console.log('AxiosErrorQwe_______________________')
+    console.log(err)
+    console.log(err.response)
+    console.log('_______________________AxiosErrorQwe')
     // throw err
     return Promise.reject(err)
-  }
+  },
 )
