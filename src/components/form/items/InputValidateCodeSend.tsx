@@ -3,7 +3,10 @@ import { InputText } from './InputText'
 import { BarButton } from '@/components/BarButton'
 import { cn } from 'cn'
 import { requestApiV1 } from '@/shared/HttpClient'
-import type { FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
+import type { FormErrorsType, FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
+import { useSignInStore } from '@/stores/useSignInStore.ts'
+import type { AxiosError } from 'axios'
+import { hasError } from '@/shared/validator/formValidateTools.ts'
 
 interface FormItemProps {
   forId: string | number
@@ -47,6 +50,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
       isCounting.value ? `${countDown.value}s后可重新发送` : '发送验证码',
     )
 
+    const { errorHash, setError } = useSignInStore()
     const startCountdown = () =>
       (timer.value = window.setInterval(() => {
         if (countDown.value > 0) {
@@ -58,13 +62,20 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
         }
       }, 1000))
 
-    const onError = (error: unknown) => {
-      console.log('onError_______________________')
-      console.log('%c 1 --> error: ', 'color:#f0f;', error)
-      console.log('_______________________onError')
-      // if (error?.response?.status === 422) {
-      //   // Object.assign(errors, error?.response?.data?.errors)
-      // }
+    const onError = (error: AxiosError) => {
+      if (error?.response) {
+        const axiosError = error as AxiosError<FormValidatingData>
+        const errors = axiosError?.response?.data?.errors as Partial<
+          FormErrorsType<FormValidatingData>
+        >
+        if (error?.response?.status === 422 && errors) {
+          setError(errors)
+        }
+        console.log('onError_______________________')
+        console.log('%c 1 --> error: ', 'color:#f0f;', axiosError)
+        console.log('%c 1 --> error?.errors: ', 'color:#f0f;', axiosError?.response)
+        console.log('_______________________onError')
+      }
       throw error
     }
     const sendValidationCode = async () => {
@@ -72,9 +83,14 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
         return
       }
       _props?.onClick?.()
+      if (hasError(errorHash)) {
+        return
+      }
+
       const response = await requestApiV1
         .post('validation_codes', { email: _props.email })
         .catch(onError)
+      // TODO: 事件总线发布提醒事件
       console.log('sendValidationCode_______________________')
       console.log(response)
       console.log('_______________________sendValidationCode')

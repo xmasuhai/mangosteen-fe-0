@@ -1,12 +1,13 @@
-import { defineComponent, reactive } from 'vue'
+import { defineComponent } from 'vue'
 import { MainLayout } from '@/components/layout/MainLayout.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { FormContainer } from '@/components/form/FormContainer.tsx'
 import { FormItem } from '@/components/form/FormItem.tsx'
 import { cn } from 'cn'
-import { formValidate } from '@/shared/validator/formValidate.ts'
 import { SignInBanner } from '@/modules/sign_in/SignInBanner'
 import type { FormRules, FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
+import { useSignInStore } from '@/stores/useSignInStore.ts'
+import { hasError } from '@/shared/validator/formValidateTools.ts'
 
 const formRules = [
   { key: 'email', type: 'required', required: true, message: '必填' },
@@ -25,25 +26,13 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-08 18:06:20
+ * @LastEditTime: 2026-12-08 21:02:15
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
   name: 'SignInView',
   setup(/* _props, _ctx */) {
-    const formData = reactive({ email: 'xmasuhai@163.com', validationCode: '' })
-    const genOriginErrors = () => ({ email: [], validationCode: [] })
-    const errors = reactive(genOriginErrors())
-
-    const revalidateFormItems = (
-      formData: Partial<FormValidatingData>,
-      formRules: FormRules<FormValidatingData>,
-      lastError = {},
-    ) => {
-      Object.assign(lastError, genOriginErrors())
-      const newErrors = formValidate(formData, formRules)
-      Object.assign(lastError, newErrors)
-    }
+    const { formData, errorHash: errors, revalidateFormItems } = useSignInStore()
 
     const validateEmail = () => {
       const rules = formRules.filter(
@@ -55,6 +44,10 @@ export const SignInView = defineComponent({
     const onSubmit = (e: SubmitEvent) => {
       e.preventDefault()
       revalidateFormItems(formData, formRules, errors)
+      if (hasError(errors)) {
+        return
+      }
+      // TODO: 请求提交表单
     }
 
     return () => (
