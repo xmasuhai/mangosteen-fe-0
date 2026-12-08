@@ -63,7 +63,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
       console.log('%c 1 --> error: ', 'color:#f0f;', error)
       console.log('_______________________onError')
       if (error?.response?.status === 422) {
-        Object.assign(errors, error?.response?.data?.errors)
+        // Object.assign(errors, error?.response?.data?.errors)
       }
       throw error
     }
