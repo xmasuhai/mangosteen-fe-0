@@ -1,4 +1,4 @@
-import { computed, defineComponent, ref, useModel, type PropType } from 'vue'
+import { computed, defineComponent, ref, useModel, type PropType, onBeforeUnmount } from 'vue'
 import { InputText } from './InputText'
 import { BarButton } from '@/components/BarButton'
 import { cn } from 'cn'
@@ -7,6 +7,10 @@ import type { FormErrorsType, FormValidatingData } from '@/shared/validator/form
 import { useSignInStore } from '@/stores/useSignInStore.ts'
 import type { AxiosError } from 'axios'
 import { hasError } from '@/shared/validator/formValidateTools.ts'
+import { useBoolean } from '@/hooks/useBoolean.ts'
+import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
+import { validationCodeListener } from '@/components/form/items/events/validationCodeListener.ts'
+import { numberLimitListener } from '@/modules/items/itemEvents.ts'
 
 interface FormItemProps {
   forId: string | number
@@ -44,7 +48,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
   setup: (_props, { expose }) => {
     const getLabelFor = computed(() => `form-item-validate-code-${_props.forId}`)
     const modelValue = useModel(_props, 'modelValue')
-    const disabled = ref(false)
+    const { boolRef: disabled, setTrue, setFalse } = useBoolean(false)
     const timer = ref<number>()
     const countDown = ref<number>(_props.countDown)
     const isCounting = computed(() => !!timer.value)
@@ -64,6 +68,12 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
         }
       }, 1000))
 
+    // const { emit, on, off } = useGlobalHintsBus()
+    // const unsubscribe = on(validationCodeListener)
+    // onBeforeUnmount(() => {
+    //   off(numberLimitListener)
+    //   unsubscribe()
+    // })
     const onError = (error: AxiosError) => {
       if (error?.response) {
         const axiosError = error as AxiosError<FormValidatingData>
@@ -77,7 +87,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
       throw error
     }
     const sendValidationCode = async () => {
-      disabled.value = true
+      setTrue()
       if (!_props.email) {
         return
       }
@@ -86,16 +96,11 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
         return
       }
 
-      const response = await requestApiV1
+      /* const response = */ await requestApiV1
         .post('validation_codes', { email: _props.email })
         .catch(onError)
-        .finally(() => {
-          disabled.value = false
-        })
-      // TODO: 事件总线发布提醒事件
-      console.log('sendValidationCode_______________________')
-      console.log(response)
-      console.log('_______________________sendValidationCode')
+        .finally(setFalse)
+      // emit({ type: 'success', position: 'top', message: '邮件发送成功，请查收' })
       startCountdown()
     }
 

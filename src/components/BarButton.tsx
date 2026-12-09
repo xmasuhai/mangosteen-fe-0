@@ -1,5 +1,6 @@
-import { computed, defineComponent, type PropType, ref } from 'vue'
+import { computed, defineComponent, type PropType } from 'vue'
 import { cn } from 'cn'
+import { useBoolean } from '@/hooks/useBoolean.ts'
 
 export type ButtonFeatType = 'button' | 'submit' | 'reset'
 export type ButtonLevelType = 'primary' | 'success' | 'warning' | 'danger' | 'default'
@@ -18,7 +19,7 @@ interface BarButtonProps {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-13 11:44:28
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-09 17:09:01
+ * @LastEditTime: 2026-12-09 17:44:56
  * @FilePath: src/components/BarButton.tsx
  */
 export const BarButton = defineComponent<BarButtonProps>({
@@ -39,7 +40,7 @@ export const BarButton = defineComponent<BarButtonProps>({
       danger: cn('bg-[var(--button-bg-danger)] b-[var(--button-bg-danger)]'),
       default: cn('bg-[var(--button-bg-default)] b-[var(--button-bg-default)]'),
     }
-    const selfDisabled = ref(false)
+    const { boolRef: selfDisabled, setTrue, setFalse } = useBoolean(false)
     const getDisbabled = computed(() => {
       if (selfDisabled.value) {
         return true
@@ -48,10 +49,8 @@ export const BarButton = defineComponent<BarButtonProps>({
     })
     const onClick = () => {
       _props?.onClick?.()
-      selfDisabled.value = true
-      setTimeout(() => {
-        selfDisabled.value = false
-      }, 1000)
+      setTrue()
+      setTimeout(setFalse, 1000)
     }
     return () => (
       <button
