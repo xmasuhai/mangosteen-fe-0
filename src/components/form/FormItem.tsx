@@ -31,6 +31,7 @@ interface FormItemProps {
   onChange?: () => void
   placeholder?: string
   // 以下类型待使用泛型 体操动态控制
+  disabled?: boolean
   email?: string
   inputType?: InputType
   buttonConfig?: { level?: ButtonLevelType; text?: string }
@@ -47,7 +48,7 @@ interface ButtonConfig {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-21 17:14:39
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-08 17:52:00
+ * @LastEditTime: 2026-12-09 17:20:25
  * @FilePath: src/components/form/FormItem.tsx
  */
 export const FormItem = defineComponent<FormItemProps>({
@@ -65,6 +66,7 @@ export const FormItem = defineComponent<FormItemProps>({
     hasErrorPlaceholder: { type: Boolean as PropType<boolean>, default: false },
     placeholder: { type: String as PropType<string>, default: '' },
     // TODO: 以下类型待使用泛型组件-动态控制
+    disabled: { type: Boolean, default: false },
     email: { type: String as PropType<string>, default: '' },
     inputType: { type: String as PropType<InputType>, default: null },
     buttonConfig: {

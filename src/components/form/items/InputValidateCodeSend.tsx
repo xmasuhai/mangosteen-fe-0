@@ -20,12 +20,14 @@ interface FormItemProps {
   onChange?: () => void
   placeholder?: string
   // 以下类型待使用泛型 体操动态控制
+  disabled?: boolean
   email?: string
   countDown: number
 }
 
 export const InputValidateCodeSend = defineComponent<FormItemProps>({
   props: {
+    disabled: { type: Boolean as PropType<boolean>, default: false },
     email: { type: String as PropType<string>, default: '' },
     forId: { type: [String, Number] as PropType<string | number>, default: '' },
     label: { type: String as PropType<string>, default: '' },
@@ -42,7 +44,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
   setup: (_props, { expose }) => {
     const getLabelFor = computed(() => `form-item-validate-code-${_props.forId}`)
     const modelValue = useModel(_props, 'modelValue')
-
+    const disabled = ref(false)
     const timer = ref<number>()
     const countDown = ref<number>(_props.countDown)
     const isCounting = computed(() => !!timer.value)
@@ -71,14 +73,11 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
         if (error?.response?.status === 422 && errors) {
           setError(errors)
         }
-        console.log('onError_______________________')
-        console.log('%c 1 --> error: ', 'color:#f0f;', axiosError)
-        console.log('%c 1 --> error?.errors: ', 'color:#f0f;', axiosError?.response)
-        console.log('_______________________onError')
       }
       throw error
     }
     const sendValidationCode = async () => {
+      disabled.value = true
       if (!_props.email) {
         return
       }
@@ -90,12 +89,22 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
       const response = await requestApiV1
         .post('validation_codes', { email: _props.email })
         .catch(onError)
+        .finally(() => {
+          disabled.value = false
+        })
       // TODO: 事件总线发布提醒事件
       console.log('sendValidationCode_______________________')
       console.log(response)
       console.log('_______________________sendValidationCode')
       startCountdown()
     }
+
+    const getDisabled = computed(() => {
+      if (_props.disabled) {
+        return _props.disabled
+      }
+      return isCounting.value || disabled.value
+    })
 
     expose({
       startCountdown,
@@ -112,7 +121,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
         />
         <BarButton
           onClick={sendValidationCode}
-          disabled={isCounting.value}
+          disabled={getDisabled.value}
           text={buttonText.value}
           class={cn('ml-1em')}
         />
