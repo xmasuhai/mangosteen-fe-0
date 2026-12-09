@@ -15,7 +15,7 @@ const formRules = [
     key: 'email',
     type: 'pattern',
     regexp: /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/,
-    message: '邮箱格式错误',
+    message: '邮件地址格式不正确',
   },
   { key: 'validationCode', type: 'required', required: true, message: '必填' },
   { key: 'validationCode', type: 'length', min: 6, max: 6, message: '请输入六位验证码' },
@@ -26,7 +26,7 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-08 21:02:15
+ * @LastEditTime: 2026-12-09 16:55:52
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
