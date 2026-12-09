@@ -103,7 +103,6 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
           enableBtn()
           startCountdown()
         })
-      startCountdown()
       emit({ type: 'success', position: 'top', message: '邮件发送成功，请查收' })
     }
 
