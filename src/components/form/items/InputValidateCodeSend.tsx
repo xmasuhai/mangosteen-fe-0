@@ -3,7 +3,7 @@ import { InputText } from './InputText'
 import { BarButton } from '@/components/BarButton'
 import { cn } from 'cn'
 import { requestApiV1 } from '@/shared/HttpClient'
-import type { FormErrorsType, FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
+import type { FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
 import { useSignInStore } from '@/stores/useSignInStore.ts'
 import type { AxiosError } from 'axios'
 import { hasError } from '@/shared/validator/formValidateTools.ts'
@@ -11,6 +11,7 @@ import { useBoolean } from '@/hooks/useBoolean.ts'
 import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
 import { validationCodeListener } from '@/components/form/items/events/validationCodeListener.ts'
 import { numberLimitListener } from '@/modules/items/itemEvents.ts'
+import { responseErrorHandler } from '@/shared/responseErrorHandler.ts'
 
 interface FormItemProps {
   forId: string | number
@@ -74,18 +75,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
       off(numberLimitListener)
       unsubscribe()
     })
-    const onError = (error: AxiosError) => {
-      if (error?.response) {
-        const axiosError = error as AxiosError<FormValidatingData>
-        const errors = axiosError?.response?.data?.errors as Partial<
-          FormErrorsType<FormValidatingData>
-        >
-        if (error?.response?.status === 422 && errors) {
-          setError(errors)
-        }
-      }
-      throw error
-    }
+    const onError = (error: AxiosError) => responseErrorHandler({ error, setError })
     const sendValidationCode = async () => {
       if (!_props.email) {
         return

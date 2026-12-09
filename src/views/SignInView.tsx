@@ -5,11 +5,7 @@ import { FormContainer } from '@/components/form/FormContainer.tsx'
 import { FormItem } from '@/components/form/FormItem.tsx'
 import { cn } from 'cn'
 import { SignInBanner } from '@/modules/sign_in/SignInBanner'
-import type {
-  FormErrorsType,
-  FormRules,
-  FormValidatingData,
-} from '@/shared/validator/formValidateTypes.ts'
+import type { FormRules, FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
 import { useSignInStore } from '@/stores/useSignInStore.ts'
 import { hasError } from '@/shared/validator/formValidateTools.ts'
 import { requestApiV1 } from '@/shared/HttpClient.ts'
@@ -18,6 +14,7 @@ import { validationCodeListener } from '@/components/form/items/events/validatio
 import { numberLimitListener } from '@/modules/items/itemEvents.ts'
 import { useRouter } from 'vue-router'
 import type { AxiosError } from 'axios'
+import { responseErrorHandler } from '@/shared/responseErrorHandler.ts'
 
 const formRules = [
   { key: 'email', type: 'required', required: true, message: '必填' },
@@ -36,7 +33,7 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-09 22:26:29
+ * @LastEditTime: 2026-12-09 22:46:11
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
@@ -59,18 +56,7 @@ export const SignInView = defineComponent({
     }
 
     const { setError } = useSignInStore()
-    const onSubmitError = (error: AxiosError) => {
-      if (error?.response) {
-        const axiosError = error as AxiosError<FormValidatingData>
-        const errors = axiosError?.response?.data?.errors as Partial<
-          FormErrorsType<FormValidatingData>
-        >
-        if (error?.response?.status === 422 && errors) {
-          setError(errors)
-        }
-      }
-      throw error
-    }
+    const onSubmitError = (error: AxiosError) => responseErrorHandler({ error, setError })
     const onSubmit = async (e: SubmitEvent) => {
       e.preventDefault()
       revalidateFormItems(formData, formRules, errors)
