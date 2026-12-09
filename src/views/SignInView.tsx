@@ -1,4 +1,4 @@
-import { defineComponent } from 'vue'
+import { defineComponent, onBeforeUnmount, toRaw } from 'vue'
 import { MainLayout } from '@/components/layout/MainLayout.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { FormContainer } from '@/components/form/FormContainer.tsx'
@@ -8,6 +8,10 @@ import { SignInBanner } from '@/modules/sign_in/SignInBanner'
 import type { FormRules, FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
 import { useSignInStore } from '@/stores/useSignInStore.ts'
 import { hasError } from '@/shared/validator/formValidateTools.ts'
+import { requestApiV1 } from '@/shared/HttpClient.ts'
+import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
+import { validationCodeListener } from '@/components/form/items/events/validationCodeListener.ts'
+import { numberLimitListener } from '@/modules/items/itemEvents.ts'
 
 const formRules = [
   { key: 'email', type: 'required', required: true, message: '必填' },
@@ -17,8 +21,8 @@ const formRules = [
     regexp: /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/,
     message: '邮件地址格式不正确',
   },
-  { key: 'validationCode', type: 'required', required: true, message: '必填' },
-  { key: 'validationCode', type: 'length', min: 6, max: 6, message: '请输入六位验证码' },
+  { key: 'code', type: 'required', required: true, message: '必填' },
+  { key: 'code', type: 'length', min: 6, max: 6, message: '请输入六位验证码' },
 ] satisfies FormRules<FormValidatingData>
 
 /**
@@ -26,13 +30,19 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-09 16:55:52
+ * @LastEditTime: 2026-12-09 21:23:32
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
   name: 'SignInView',
   setup(/* _props, _ctx */) {
     const { formData, errorHash: errors, revalidateFormItems } = useSignInStore()
+    const { emit, on, off } = useGlobalHintsBus()
+    const unsubscribe = on(validationCodeListener)
+    onBeforeUnmount(() => {
+      off(numberLimitListener)
+      unsubscribe()
+    })
 
     const validateEmail = () => {
       const rules = formRules.filter(
@@ -41,13 +51,18 @@ export const SignInView = defineComponent({
       revalidateFormItems({ email: formData.email }, rules, errors)
     }
 
-    const onSubmit = (e: SubmitEvent) => {
+    const onSubmit = async (e: SubmitEvent) => {
       e.preventDefault()
       revalidateFormItems(formData, formRules, errors)
       if (hasError(errors)) {
         return
       }
-      // TODO: 请求提交表单
+      const response = await requestApiV1.post('/session', toRaw(formData))
+      emit({ type: 'success', message: '登录成功' })
+      // TODO: 登录成功后跳转到首页
+      console.log('onSubmit_______________________')
+      console.log('%c 1 --> response: ', 'color:#f0f;', response)
+      console.log('_______________________onSubmit')
     }
 
     return () => (
@@ -73,11 +88,11 @@ export const SignInView = defineComponent({
                   label="验证码"
                   email={formData.email}
                   type="validationCode"
-                  v-model={formData.validationCode}
+                  v-model={formData.code}
                   hasErrorPlaceholder
                   placeholder="请输入六位数字"
                   onClick={validateEmail}
-                  error={errors.validationCode?.join('，')}
+                  error={errors.code?.join('，')}
                 />
                 <FormItem type="submit" buttonConfig={{ text: '登录' }} class={cn('mt-2em')} />
               </FormContainer>
