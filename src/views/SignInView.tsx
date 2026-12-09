@@ -5,13 +5,19 @@ import { FormContainer } from '@/components/form/FormContainer.tsx'
 import { FormItem } from '@/components/form/FormItem.tsx'
 import { cn } from 'cn'
 import { SignInBanner } from '@/modules/sign_in/SignInBanner'
-import type { FormRules, FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
+import type {
+  FormErrorsType,
+  FormRules,
+  FormValidatingData,
+} from '@/shared/validator/formValidateTypes.ts'
 import { useSignInStore } from '@/stores/useSignInStore.ts'
 import { hasError } from '@/shared/validator/formValidateTools.ts'
 import { requestApiV1 } from '@/shared/HttpClient.ts'
 import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
 import { validationCodeListener } from '@/components/form/items/events/validationCodeListener.ts'
 import { numberLimitListener } from '@/modules/items/itemEvents.ts'
+import { useRouter } from 'vue-router'
+import type { AxiosError } from 'axios'
 
 const formRules = [
   { key: 'email', type: 'required', required: true, message: '必填' },
@@ -30,12 +36,13 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-09 21:23:32
+ * @LastEditTime: 2026-12-09 22:26:29
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
   name: 'SignInView',
   setup(/* _props, _ctx */) {
+    const router = useRouter()
     const { formData, errorHash: errors, revalidateFormItems } = useSignInStore()
     const { emit, on, off } = useGlobalHintsBus()
     const unsubscribe = on(validationCodeListener)
@@ -51,17 +58,34 @@ export const SignInView = defineComponent({
       revalidateFormItems({ email: formData.email }, rules, errors)
     }
 
+    const { setError } = useSignInStore()
+    const onSubmitError = (error: AxiosError) => {
+      if (error?.response) {
+        const axiosError = error as AxiosError<FormValidatingData>
+        const errors = axiosError?.response?.data?.errors as Partial<
+          FormErrorsType<FormValidatingData>
+        >
+        if (error?.response?.status === 422 && errors) {
+          setError(errors)
+        }
+      }
+      throw error
+    }
     const onSubmit = async (e: SubmitEvent) => {
       e.preventDefault()
       revalidateFormItems(formData, formRules, errors)
       if (hasError(errors)) {
         return
       }
-      const response = await requestApiV1.post('/session', toRaw(formData))
+      const response = await requestApiV1
+        .post<{ jwt: string }>('/session', toRaw(formData))
+        .catch(onSubmitError)
       emit({ type: 'success', message: '登录成功' })
-      // TODO: 登录成功后跳转到首页
+      window.localStorage.setItem('jwt', response.data.jwt)
+      await router.replace('/')
+      // TODO: 跳转支持 `?return_url` 参数，实现可跳转回之前页面
       console.log('onSubmit_______________________')
-      console.log('%c 1 --> response: ', 'color:#f0f;', response)
+      console.log('%c 1 --> response: ', 'color:#f0f;', response.data.jwt)
       console.log('_______________________onSubmit')
     }
 
