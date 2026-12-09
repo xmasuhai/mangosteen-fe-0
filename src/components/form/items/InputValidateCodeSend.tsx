@@ -48,7 +48,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
   setup: (_props, { expose }) => {
     const getLabelFor = computed(() => `form-item-validate-code-${_props.forId}`)
     const modelValue = useModel(_props, 'modelValue')
-    const { boolRef: disabled, setTrue, setFalse } = useBoolean(false)
+    const { boolRef: disabledRef, setTrue: diableBtn, setFalse: enableBtn } = useBoolean(false)
     const timer = ref<number>()
     const countDown = ref<number>(_props.countDown)
     const isCounting = computed(() => !!timer.value)
@@ -87,10 +87,10 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
       throw error
     }
     const sendValidationCode = async () => {
-      setTrue()
       if (!_props.email) {
         return
       }
+      diableBtn()
       _props?.onClick?.()
       if (hasError(errorHash)) {
         return
@@ -100,7 +100,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
         .post('validation_codes', { email: _props.email })
         .catch(onError)
         .finally(() => {
-          setFalse()
+          enableBtn()
           startCountdown()
         })
       startCountdown()
@@ -111,12 +111,10 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
       if (_props.disabled) {
         return _props.disabled
       }
-      return isCounting.value || disabled.value
+      return isCounting.value || disabledRef.value
     })
 
-    expose({
-      startCountdown,
-    })
+    expose({ startCountdown })
 
     return () => (
       <>

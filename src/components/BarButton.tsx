@@ -20,7 +20,7 @@ interface BarButtonProps {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-13 11:44:28
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-09 18:11:40
+ * @LastEditTime: 2026-12-09 18:31:10
  * @FilePath: src/components/BarButton.tsx
  */
 export const BarButton = defineComponent<BarButtonProps>({
@@ -42,20 +42,20 @@ export const BarButton = defineComponent<BarButtonProps>({
       danger: cn('bg-[var(--button-bg-danger)] b-[var(--button-bg-danger)]'),
       default: cn('bg-[var(--button-bg-default)] b-[var(--button-bg-default)]'),
     }
-    const { boolRef: selfDisabled, setTrue, setFalse } = useBoolean(false)
+    const { boolRef: selfDisabledRef, setTrue: diableBtn, setFalse: enableBtn } = useBoolean(false)
     const getDisbabled = computed(() => {
       if (!_props.autoSelfDisabled) {
         return _props.disabled
       }
-      if (selfDisabled.value) {
+      if (selfDisabledRef.value) {
         return true
       }
       return _props.disabled
     })
     const onClick = () => {
       _props?.onClick?.()
-      setTrue()
-      setTimeout(setFalse, 1000)
+      diableBtn()
+      setTimeout(enableBtn, 1000)
     }
     return () => (
       <button
