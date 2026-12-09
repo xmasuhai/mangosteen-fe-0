@@ -8,6 +8,7 @@ export type ButtonLevelType = 'primary' | 'success' | 'warning' | 'danger' | 'de
 interface BarButtonProps {
   type?: ButtonFeatType
   disabled?: boolean
+  autoSelfDisabled?: boolean
   level?: ButtonLevelType
   forId?: string
   text?: string
@@ -19,7 +20,7 @@ interface BarButtonProps {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-13 11:44:28
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-09 17:44:56
+ * @LastEditTime: 2026-12-09 18:11:40
  * @FilePath: src/components/BarButton.tsx
  */
 export const BarButton = defineComponent<BarButtonProps>({
@@ -31,6 +32,7 @@ export const BarButton = defineComponent<BarButtonProps>({
     text: { type: String as PropType<string>, default: undefined },
     forId: { type: String as PropType<string>, default: undefined },
     onClick: { type: Function as PropType<(e: MouseEvent) => void>, default: () => void 0 },
+    autoSelfDisabled: { type: Boolean as PropType<boolean>, default: false },
   },
   setup(_props, _ctx) {
     const levelHashClassHash: Record<ButtonLevelType, string> = {
@@ -42,6 +44,9 @@ export const BarButton = defineComponent<BarButtonProps>({
     }
     const { boolRef: selfDisabled, setTrue, setFalse } = useBoolean(false)
     const getDisbabled = computed(() => {
+      if (!_props.autoSelfDisabled) {
+        return _props.disabled
+      }
       if (selfDisabled.value) {
         return true
       }

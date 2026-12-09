@@ -99,9 +99,12 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
       /* const response = */ await requestApiV1
         .post('validation_codes', { email: _props.email })
         .catch(onError)
-        .finally(setFalse)
-      emit({ type: 'success', position: 'top', message: '邮件发送成功，请查收' })
+        .finally(() => {
+          setFalse()
+          startCountdown()
+        })
       startCountdown()
+      emit({ type: 'success', position: 'top', message: '邮件发送成功，请查收' })
     }
 
     const getDisabled = computed(() => {
@@ -127,6 +130,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
         <BarButton
           onClick={sendValidationCode}
           disabled={getDisabled.value}
+          autoSelfDisabled={true}
           text={buttonText.value}
           class={cn('ml-1em')}
         />
