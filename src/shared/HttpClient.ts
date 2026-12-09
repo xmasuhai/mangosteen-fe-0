@@ -1,7 +1,9 @@
 import type { JSONValue } from '@/global'
 import type { AxiosError, AxiosInstance, AxiosRequestConfig } from 'axios'
 import axios from 'axios'
+import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
 
+const { emit } = useGlobalHintsBus()
 export class HttpClient {
   #baseURL: string
   instance: AxiosInstance
@@ -88,7 +90,7 @@ defaultHttpClient.instance.interceptors.response.use(
     if (err.response) {
       const axiosError = err as AxiosError
       if (axiosError.response?.status === 429) {
-        alert('429 Too Many Requests')
+        emit({ type: 'danger', position: 'top', message: axiosError.response?.statusText })
       }
     }
 

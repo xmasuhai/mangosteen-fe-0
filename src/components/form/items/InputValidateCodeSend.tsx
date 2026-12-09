@@ -68,12 +68,12 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
         }
       }, 1000))
 
-    // const { emit, on, off } = useGlobalHintsBus()
-    // const unsubscribe = on(validationCodeListener)
-    // onBeforeUnmount(() => {
-    //   off(numberLimitListener)
-    //   unsubscribe()
-    // })
+    const { emit, on, off } = useGlobalHintsBus()
+    const unsubscribe = on(validationCodeListener)
+    onBeforeUnmount(() => {
+      off(numberLimitListener)
+      unsubscribe()
+    })
     const onError = (error: AxiosError) => {
       if (error?.response) {
         const axiosError = error as AxiosError<FormValidatingData>
@@ -100,7 +100,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
         .post('validation_codes', { email: _props.email })
         .catch(onError)
         .finally(setFalse)
-      // emit({ type: 'success', position: 'top', message: '邮件发送成功，请查收' })
+      emit({ type: 'success', position: 'top', message: '邮件发送成功，请查收' })
       startCountdown()
     }
 
