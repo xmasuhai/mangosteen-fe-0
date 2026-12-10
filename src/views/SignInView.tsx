@@ -12,7 +12,7 @@ import { requestApiV1 } from '@/shared/HttpClient.ts'
 import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
 import { validationCodeListener } from '@/components/form/items/events/validationCodeListener.ts'
 import { numberLimitListener } from '@/modules/items/itemEvents.ts'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import type { AxiosError } from 'axios'
 import { responseErrorHandler } from '@/shared/responseErrorHandler.ts'
 
@@ -33,12 +33,13 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-09 22:46:11
+ * @LastEditTime: 2026-12-10 12:53:16
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
   name: 'SignInView',
   setup(/* _props, _ctx */) {
+    const route = useRoute()
     const router = useRouter()
     const { formData, errorHash: errors, revalidateFormItems } = useSignInStore()
     const { emit, on, off } = useGlobalHintsBus()
@@ -68,11 +69,14 @@ export const SignInView = defineComponent({
         .catch(onSubmitError)
       emit({ type: 'success', message: '登录成功' })
       window.localStorage.setItem('jwt', response.data.jwt)
-      await router.replace('/')
-      // TODO: 跳转支持 `?return_url` 参数，实现可跳转回之前页面
-      console.log('onSubmit_______________________')
-      console.log('%c 1 --> response: ', 'color:#f0f;', response.data.jwt)
-      console.log('_______________________onSubmit')
+      const return_to = route.query.return_to?.toString() ?? '/'
+      await router.replace(return_to)
+      // router.push(`sign_in?return_to=${encodeURIComponent(route.fullPath)}`)
+
+      // 使用 sessionStorage 实现可跳转回之前页面
+      // const returnTo = window.sessionStorage.getItem('returnTo') ?? '/'
+      // await router.replace(returnTo)
+      // window.sessionStorage.setItem('returnTo', encodeURIComponent(route.fullPath))
     }
 
     return () => (
