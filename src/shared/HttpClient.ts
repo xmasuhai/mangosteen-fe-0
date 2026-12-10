@@ -75,7 +75,13 @@ export const defaultHttpClient = createHttpClient('/api/v1')
 export const requestApiV1 = defaultHttpClient
 
 defaultHttpClient.instance.interceptors.request.use(
-  (config) => config,
+  (config) => {
+    const jwt = window.localStorage.getItem('jwt')
+    if (jwt) {
+      config.headers.Authorization = `Bearer ${jwt}`
+    }
+    return config
+  },
   // throw err
   (err: AxiosError) => Promise.reject(err),
 )

@@ -7,8 +7,8 @@ import { NavBar } from '@/components/NavBar.tsx'
  * @Description: 接受 title、icon、default 三个插槽
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 16:07:09
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-11-04 21:03:23
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-10 14:11:33
  * @FilePath: src/components/layout/MainLayout.tsx
  */
 export const MainLayout = defineComponent({
@@ -29,10 +29,11 @@ export const MainLayout = defineComponent({
           }}
         </NavBar>
 
-        <main class={cn(
-          'grow-1 shrink-1 flex flex-col children:(grow-1 shrink-1)',
-          'h-[calc(var(--main-vh)-var(--navbar-min-height))]',
-        )}>
+        <main
+          class={cn(
+            'grow-1 shrink-1 flex flex-col children:(grow-1 shrink-1)',
+            'h-[calc(var(--main-vh)-var(--navbar-min-height))]',
+          )}>
           {_ctx.slots?.default?.()}
         </main>
       </div>
