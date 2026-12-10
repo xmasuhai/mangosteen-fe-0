@@ -15,6 +15,7 @@ import { numberLimitListener } from '@/modules/items/itemEvents.ts'
 import { useRoute, useRouter } from 'vue-router'
 import type { AxiosError } from 'axios'
 import { responseErrorHandler } from '@/shared/responseErrorHandler.ts'
+import { refreshMe } from '@/apis/me.ts'
 
 const formRules = [
   { key: 'email', type: 'required', required: true, message: '必填' },
@@ -33,7 +34,7 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-10 12:53:16
+ * @LastEditTime: 2026-12-10 23:45:18
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
@@ -70,7 +71,12 @@ export const SignInView = defineComponent({
       emit({ type: 'success', message: '登录成功' })
       window.localStorage.setItem('jwt', response.data.jwt)
       const return_to = route.query.return_to?.toString() ?? '/'
-      await router.replace(return_to)
+      // 成功登录后，再请求获取用户信息，验证 jwt 是否有效；有效则跳转回return_to；无效则提示登录失败
+      await refreshMe().then(
+        () => router.replace(return_to),
+        () => emit({ type: 'danger', message: '登录失败' }),
+      )
+
       // router.push(`sign_in?return_to=${encodeURIComponent(route.fullPath)}`)
 
       // 使用 sessionStorage 实现可跳转回之前页面
