@@ -1,9 +1,4 @@
 import type { RouteRecordRaw } from 'vue-router'
-import { WelcomeView } from '@/views/WelcomeView.tsx'
-import { Welcome1stPage } from '@/modules/welcome/Welcome1stPage.tsx'
-import { Welcome2ndPage } from '@/modules/welcome/Welcome2ndPage.tsx'
-import { Welcome3rdPage } from '@/modules/welcome/Welcome3rdPage.tsx'
-import { Welcome4thPage } from '@/modules/welcome/Welcome4thPage.tsx'
 import { StartAccountsView } from '@/views/StartAccountsView.tsx'
 import { ItemsView } from '@/views/ItemsView.tsx'
 import { ItemListView } from '@/views/ItemListView.tsx'
@@ -16,13 +11,14 @@ import { StatisticsView } from '@/views/StatisticsView.tsx'
 import { ExportView } from '@/views/ExportView.tsx'
 import { NotifyView } from '@/views/NotifyView.tsx'
 import { TechStackView } from '@/views/TechStackView.tsx'
+import { welcomeRouter } from '@/router/welcomeRouter.ts'
 
 /**
  * @Description: 路由表
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-09-22 20:47:37
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-10-23 22:45:41
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-10 13:41:28
  * @FilePath: src/router/routes.ts
  */
 export const routes: RouteRecordRaw[] = [
@@ -30,19 +26,7 @@ export const routes: RouteRecordRaw[] = [
     path: '/',
     redirect: '/welcome/1',
   },
-  {
-    path: '/welcome',
-    name: 'welcome',
-    component: WelcomeView,
-    children: [
-      // { path: '', name: 'default', component: WelCome1stPage },
-      { path: '', name: 'welcomeDefault', redirect: '/welcome/1' },
-      { path: '1', name: 'welcomePig', components: { main: Welcome1stPage } },
-      { path: '2', name: 'welcomeClock', components: { main: Welcome2ndPage } },
-      { path: '3', name: 'welcomeChart', components: { main: Welcome3rdPage } },
-      { path: '4', name: 'welcomeCloud', components: { main: Welcome4thPage } },
-    ],
-  },
+  welcomeRouter,
   { path: '/sign_in', name: 'signIn', component: SignInView },
   { path: '/start', name: 'startAccounts', component: StartAccountsView },
   { path: '/statistics', name: 'statistics', component: StatisticsView },
