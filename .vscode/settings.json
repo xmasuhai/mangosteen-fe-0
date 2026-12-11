@@ -59,7 +59,7 @@
     "pcss",
     "postcss"
   ],
-  "js/ts.experimental.useTsgo": false,
+  "js/ts.experimental.useTsgo": true,
 
   // SCSS 路径别名跳转（VS Code 扩展）
   "scssAliasJump.aliases": {
@@ -77,7 +77,7 @@
     "tsgolint"
   ],
   "[typescript]": {
-    "editor.defaultFormatter": "vscode.typescript-language-features"
+    "editor.defaultFormatter": "alphatr.oxc-vscode-enhance"
   },
   "[typescriptreact]": {
     "editor.defaultFormatter": "vscode.typescript-language-features"
