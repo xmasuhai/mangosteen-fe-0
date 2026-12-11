@@ -34,7 +34,7 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-11 16:48:06
+ * @LastEditTime: 2026-12-11 17:25:48
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
@@ -70,9 +70,12 @@ export const SignInView = defineComponent({
         .catch(onSubmitError)
       emit({ type: 'success', message: '登录成功' })
       window.localStorage.setItem('jwt', response.data.jwt)
-      const return_to = route.query.return_to?.toString() ?? '/'
+      const return_to = route.query.return_to?.toString() ?? 'void /'
       // 成功登录后，再请求获取用户信息，验证 jwt 是否有效；
       // 有效则跳转回return_to；无效则仅提示登录失败
+      void refreshMe()
+      void router.replace(return_to)
+      /*
       await refreshMe().then(
         () => router.replace(return_to),
         async (error) => {
@@ -81,6 +84,7 @@ export const SignInView = defineComponent({
           await responseErrorHandler({ error, errorHandler })
         },
       )
+      */
       // router.push(`sign_in?return_to=${encodeURIComponent(route.fullPath)}`)
 
       // 使用 sessionStorage 实现可跳转回之前页面
