@@ -21,18 +21,18 @@
 ```bash
 npm install -g corepack@latest &&
 corepack enable &&
-corepack prepare pnpm@12.27.0 --activate
+corepack prepare pnpm@12.29.0 --activate
 # 在项目路径下执行
-corepack use pnpm@12.27.0
+corepack use pnpm@12.29.0
 ```
 
 ### 3. 包管理器 `pnpm` 后续升级
 
-- 提示有新版本的 `pnpm@12.27.0`
+- 提示有新版本的 `pnpm@12.29.0`
 - 在项目内运行以下命令
 
 ```bash
-corepack use pnpm@12.27.0
+corepack use pnpm@12.29.0
 ```
 
 ---
@@ -44,7 +44,7 @@ corepack use pnpm@12.27.0
 | 依赖包                | 版本   |
 | --------------------- | ------ |
 | vue                   | 3.5.47 |
-| vue-router            | 5.6.1  |
+| vue-router            | 5.7.0  |
 | pinia                 | 4.1.0  |
 | @vueuse/core          | 15.1.0 |
 | axios                 | 1.22.0 |
@@ -60,19 +60,19 @@ corepack use pnpm@12.27.0
 
 | 依赖包                     | 版本    | 用途                   |
 | -------------------------- | ------- | ---------------------- |
-| vite                       | 8.4.1   | 构建工具与开发服务器   |
+| vite                       | 8.4.2   | 构建工具与开发服务器   |
 | vitest                     | 5.1.2   | 单元测试框架           |
 | cypress                    | 16.3.0  | 端到端测试             |
 | unocss                     | 66.14.0 | 原子化 CSS 引擎        |
-| vue-tsc                    | 3.4.0   | Vue 类型检查           |
+| vue-tsc                    | 3.4.1   | Vue 类型检查           |
 | eslint                     | 10.16.0 | 代码检查与格式化       |
-| sass-embedded              | 1.108.2 | Sass 样式预处理器      |
+| sass-embedded              | 1.109.0 | Sass 样式预处理器      |
 | start-server-and-test      | 3.0.13  | E2E 测试服务器启动工具 |
 | vite-plugin-console-banner | 0.1.5   | 控制台横幅插件         |
 
 ### 包管理器与运行时要求
 
-- **包管理器**：`pnpm >=12.26.0`（`packageManager` 锁定为 `pnpm@12.27.0`）
+- **包管理器**：`pnpm >=12.29.0`（`packageManager` 锁定为 `pnpm@12.29.0`）
 - **Node.js**：`>=26.14.0`
 
 ## 📦 依赖安装与启动
