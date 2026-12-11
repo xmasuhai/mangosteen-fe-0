@@ -15,7 +15,7 @@ import { numberLimitListener } from '@/modules/items/itemEvents.ts'
 import { useRoute, useRouter } from 'vue-router'
 import type { AxiosError } from 'axios'
 import { responseErrorHandler } from '@/shared/responseErrorHandler.ts'
-import { refreshMe } from '@/apis/me.ts'
+import { refreshMe } from '@/apis/v1/me.ts'
 
 const formRules = [
   { key: 'email', type: 'required', required: true, message: '必填' },
@@ -34,7 +34,7 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-10 23:45:18
+ * @LastEditTime: 2026-12-11 11:14:12
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({

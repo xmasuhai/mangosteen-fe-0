@@ -1,7 +1,7 @@
 import { createRouter } from 'vue-router'
 import { routes } from '@/router/routes.ts'
 import { routerHistory } from '@/router/routerHistory.ts'
-import { refreshMe, requestMePromise } from '@/apis/me.ts'
+import { refreshMe, requestMePromise } from '@/apis/v1/me.ts'
 
 const router = createRouter({
   history: routerHistory,
