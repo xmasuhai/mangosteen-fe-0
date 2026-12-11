@@ -2,8 +2,10 @@ import type { JSONValue } from '@/global'
 import type { AxiosError, AxiosInstance, AxiosRequestConfig } from 'axios'
 import axios from 'axios'
 import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
+import { responseErrorHandler } from '@/shared/responseErrorHandler.ts'
 
 const { emit } = useGlobalHintsBus()
+
 export class HttpClient {
   #baseURL: string
   instance: AxiosInstance
@@ -92,19 +94,17 @@ defaultHttpClient.instance.interceptors.response.use(
     console.log('_______________________interceptors.response')
     return response
   },
-  (err) => {
-    if (err.response) {
-      const axiosError = err as AxiosError
-      if (axiosError.response?.status === 429) {
-        emit({ type: 'danger', position: 'top', message: axiosError.response?.statusText })
-      }
-    }
+  (error) => {
+    const axiosError = error as AxiosError
+    const errorHandler = () =>
+      emit({
+        type: 'danger',
+        position: 'top',
+        message: axiosError.response?.statusText,
+      })
+    responseErrorHandler({ error, errorHandler })
 
-    console.log('AxiosErrorQwe_______________________')
-    console.log(err)
-    console.log(err.response)
-    console.log('_______________________AxiosErrorQwe')
-    // throw err
-    return Promise.reject(err)
+    // throw error
+    return Promise.reject(error)
   },
 )
