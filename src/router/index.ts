@@ -25,7 +25,7 @@ router.beforeEach(async (to, _from) => {
     return await requestMePromise!.then(
       () => true,
       // 鉴权失败，无需再次拦截请求错误，直接返回守卫路由，会在登录页再次请求鉴权，由响应拦截器统一处理请求错误
-      async () => `/sign_in?return_to=${to.path}`,
+      () => `/sign_in?return_to=${to.path}`,
     )
   }
 })
