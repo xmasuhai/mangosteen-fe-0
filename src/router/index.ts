@@ -8,8 +8,9 @@ const router = createRouter({
   routes,
 })
 
-// 引入即执行复制并获取用户信息
+// 引入即执行请求并获取用户信息，并覆盖 requestMePromise
 void refreshMe()
+
 // 全局前置守卫
 router.beforeEach(async (to, _from) => {
   if (
@@ -20,10 +21,11 @@ router.beforeEach(async (to, _from) => {
   ) {
     return true
   } else {
-    // 断言已有值
+    // 断言已有值，成功登录后，已经执行过 refreshMe，requestMePromise 状态已被覆盖，不再重新请求
     return await requestMePromise!.then(
       () => true,
-      () => `/sign_in?return_to=${to.path}`,
+      // 鉴权失败，无需再次拦截请求错误，直接返回守卫路由，会在登录页再次请求鉴权，由响应拦截器统一处理请求错误
+      async () => `/sign_in?return_to=${to.path}`,
     )
   }
 })

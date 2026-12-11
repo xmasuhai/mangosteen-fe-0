@@ -94,7 +94,7 @@ defaultHttpClient.instance.interceptors.response.use(
     console.log('_______________________interceptors.response')
     return response
   },
-  (error) => {
+  async (error) => {
     const axiosError = error as AxiosError
     const errorHandler = () =>
       emit({
@@ -102,8 +102,7 @@ defaultHttpClient.instance.interceptors.response.use(
         position: 'top',
         message: axiosError.response?.statusText,
       })
-    responseErrorHandler({ error, errorHandler })
-
+    await responseErrorHandler({ error, errorHandler })
     // throw error
     return Promise.reject(error)
   },

@@ -34,7 +34,7 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-11 11:14:12
+ * @LastEditTime: 2026-12-11 15:30:01
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
@@ -71,10 +71,15 @@ export const SignInView = defineComponent({
       emit({ type: 'success', message: '登录成功' })
       window.localStorage.setItem('jwt', response.data.jwt)
       const return_to = route.query.return_to?.toString() ?? '/'
-      // 成功登录后，再请求获取用户信息，验证 jwt 是否有效；有效则跳转回return_to；无效则提示登录失败
+      // 成功登录后，再请求获取用户信息，验证 jwt 是否有效；
+      // 有效则跳转回return_to；无效则仅提示登录失败
       await refreshMe().then(
         () => router.replace(return_to),
-        () => emit({ type: 'danger', message: '登录失败' }),
+        (error) => {
+          const errorHandler = (errors?: AxiosError<FormValidatingData>) =>
+            emit({ type: 'danger', message: errors?.response?.statusText ?? '登录失败' })
+          responseErrorHandler({ error, errorHandler })
+        },
       )
 
       // router.push(`sign_in?return_to=${encodeURIComponent(route.fullPath)}`)

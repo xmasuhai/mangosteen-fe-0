@@ -4,7 +4,7 @@ import type { FormErrorsType, FormValidatingData } from '@/shared/validator/form
 type ErrorHandlerOptions = {
   error: AxiosError
   setError?: (errors: FormErrorsType<FormValidatingData>) => void
-  errorHandler?: () => void
+  errorHandler?: (errors?: AxiosError<FormValidatingData>) => void
 }
 
 /**
@@ -12,19 +12,23 @@ type ErrorHandlerOptions = {
  * @Author: xmasuhai
  * @Date: 2026-12-09 22:17:00
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-11 12:59:27
+ * @LastEditTime: 2026-12-11 15:47:05
  * @FilePath: src/shared/responseErrorHandler.ts
  */
-export const responseErrorHandler = ({ error, setError, errorHandler }: ErrorHandlerOptions) => {
+export const responseErrorHandler = async ({
+  error,
+  setError,
+  errorHandler,
+}: ErrorHandlerOptions) => {
   if (error?.response) {
     const axiosError = error as AxiosError<FormValidatingData>
     const errors = axiosError?.response?.data?.errors as Partial<FormErrorsType<FormValidatingData>>
     if (error?.response?.status === 422 && errors) {
       setError?.(errors)
-      errorHandler?.()
+      errorHandler?.(axiosError)
     }
-    if (axiosError.response?.status === 429) {
-      errorHandler?.()
+    if ([429, 401].includes(axiosError.response?.status as number)) {
+      errorHandler?.(axiosError)
     }
   }
 
@@ -32,5 +36,6 @@ export const responseErrorHandler = ({ error, setError, errorHandler }: ErrorHan
   // console.log(error)
   // console.log(error.response)
   // console.log('_______________________responseErrorHandler AxiosError')
-  throw error
+  // throw error
+  return Promise.reject(error)
 }

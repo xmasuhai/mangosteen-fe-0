@@ -12,14 +12,13 @@ import { ExportView } from '@/views/ExportView.tsx'
 import { NotifyView } from '@/views/NotifyView.tsx'
 import { TechStackView } from '@/views/TechStackView.tsx'
 import { welcomeRouter } from '@/router/welcomeRouter.ts'
-// import { requestApiV1 } from '@/shared/HttpClient.ts'
 
 /**
  * @Description: 路由表
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-09-22 20:47:37
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-10 23:21:35
+ * @LastEditTime: 2026-12-11 13:10:57
  * @FilePath: src/router/routes.ts
  */
 export const routes: RouteRecordRaw[] = [
@@ -39,12 +38,6 @@ export const routes: RouteRecordRaw[] = [
     path: '/items',
     name: 'items',
     component: ItemsView,
-    // beforeEnter: async (to, _from, next) => {
-    //   await requestApiV1.get('/me').catch(() => {
-    //     next(`/sign_in?return_to=${to.path}`)
-    //   })
-    //   next()
-    // },
     children: [
       {
         path: '',
