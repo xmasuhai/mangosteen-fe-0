@@ -111,7 +111,7 @@ minimumReleaseAgeExclude:
   - '@vue/runtime-dom@3.5.45'
   - '@vue/server-renderer@3.5.45'
   - '@vue/shared@3.5.45'
-  - jsdom@31.0.0 || 31.2.0
+  - jsdom@31.0.0 || 31.2.0 || 31.3.0
   - oxlint-tsgolint@7.0.2006 || 7.0.2008
   - vue@3.5.45
   - eslint-plugin-oxlint@1.92.0 || 1.97.0
@@ -142,5 +142,6 @@ minimumReleaseAgeExclude:
   - '@vue/language-core@3.4.0'
   - vue-tsc@3.4.0
   - '@types/node@26.6.12'
+  - whatwg-url@17.3.2
 overrides:
   typescript: npm:typescript-native-bridge@6.0.3-bridge.18.tsgo.7.0.2
