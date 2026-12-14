@@ -91,6 +91,8 @@ pnpm install
 
 ```bash
 pnpm dev
+pnpm dev --mode mock
+pnpm dev --mode staging
 ```
 
 ### 代码检查
