@@ -3,9 +3,12 @@
  * @Author: xmasuhai
  * @Date: 2026-12-07 15:25:00
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-07 15:36:51
+ * @LastEditTime: 2026-12-14 11:22:20
  * @FilePath: src/vite-env.d.ts
  */
+
+// vite-env.d.ts
+declare const __IS_DEV__: boolean
 
 interface ViteTypeOptions {
   // 添加这行代码，你就可以将 ImportMetaEnv 的类型设为严格模式，
