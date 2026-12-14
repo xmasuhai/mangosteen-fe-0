@@ -2,7 +2,7 @@ import { computed, defineComponent, ref, useModel, type PropType, onBeforeUnmoun
 import { InputText } from './InputText'
 import { BarButton } from '@/components/BarButton'
 import { cn } from 'cn'
-import { requestApiV1 } from '@/shared/HttpClient'
+import { requestApiV1 } from '@/shared/request/HttpClient.ts'
 import type { FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
 import { useSignInStore } from '@/stores/useSignInStore.ts'
 import type { AxiosError } from 'axios'
@@ -11,7 +11,7 @@ import { useBoolean } from '@/hooks/useBoolean.ts'
 import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
 import { validationCodeListener } from '@/components/form/items/events/validationCodeListener.ts'
 import { numberLimitListener } from '@/modules/items/itemEvents.ts'
-import { responseErrorHandler } from '@/shared/responseErrorHandler.ts'
+import { responseErrorHandler } from '@/shared/request/responseErrorHandler.ts'
 
 interface FormItemProps {
   forId: string | number

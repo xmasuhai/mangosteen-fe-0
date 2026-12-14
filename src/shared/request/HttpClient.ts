@@ -2,7 +2,7 @@ import type { JSONValue } from '@/global'
 import type { AxiosError, AxiosInstance, AxiosRequestConfig } from 'axios'
 import axios from 'axios'
 import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
-import { responseErrorHandler } from '@/shared/responseErrorHandler.ts'
+import { responseErrorHandler } from '@/shared/request/responseErrorHandler.ts'
 
 const { emit } = useGlobalHintsBus()
 
@@ -78,7 +78,8 @@ export const requestApiV1 = defaultHttpClient
 
 defaultHttpClient.instance.interceptors.request.use(
   (config) => {
-    const jwt = window.localStorage.getItem('jwt')
+    const jwt = window.localStorage.getItem('jwt') ?? ''
+    config.headers = config.headers ?? {}
     if (jwt) {
       config.headers.Authorization = `Bearer ${jwt}`
     }

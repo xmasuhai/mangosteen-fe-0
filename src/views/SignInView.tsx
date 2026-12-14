@@ -8,13 +8,13 @@ import { SignInBanner } from '@/modules/sign_in/SignInBanner'
 import type { FormRules, FormValidatingData } from '@/shared/validator/formValidateTypes.ts'
 import { useSignInStore } from '@/stores/useSignInStore.ts'
 import { hasError } from '@/shared/validator/formValidateTools.ts'
-import { requestApiV1 } from '@/shared/HttpClient.ts'
+import { requestApiV1 } from '@/shared/request/HttpClient.ts'
 import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
 import { validationCodeListener } from '@/components/form/items/events/validationCodeListener.ts'
 import { numberLimitListener } from '@/modules/items/itemEvents.ts'
 import { useRoute, useRouter } from 'vue-router'
 import type { AxiosError } from 'axios'
-import { responseErrorHandler } from '@/shared/responseErrorHandler.ts'
+import { responseErrorHandler } from '@/shared/request/responseErrorHandler.ts'
 import { refreshMe } from '@/apis/v1/me.ts'
 
 const formRules = [
@@ -34,7 +34,7 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-11 17:25:48
+ * @LastEditTime: 2026-12-14 12:04:15
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
