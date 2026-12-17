@@ -29,11 +29,11 @@
     "axios": "1.22.0",
     "cn": "0.5.2",
     "echarts": "6.1.0",
-    "pinia": "4.1.0",
+    "pinia": "4.1.1",
     "vant": "4.10.2",
     "vh-check": "2.0.5",
     "vue": "3.5.47",
-    "vue-router": "5.7.1"
+    "vue-router": "5.7.2"
   },
   "devDependencies": {
     "@10coding/vite-plugin-jsx-scoped": "0.6.0",
@@ -65,7 +65,7 @@
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
-    "sass-embedded": "1.109.0",
+    "sass-embedded": "2.1.0",
     "start-server-and-test": "3.0.13",
     "svgo": "4.1.0",
     "svgstore": "3.0.1",
@@ -89,5 +89,5 @@
     "node": ">=26.14.0",
     "pnpm": ">=12.29.0"
   },
-  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
+  "packageManager": "pnpm@12.30.0+sha512.a77d874c2d3622d4e852421af867fa7ef109383c24bf9616310218e8937d62c520d6aa1c20bd74c5b102d90fb0d0e5d3aefabab765aa5ec95376aee5cba0216c"
 }
