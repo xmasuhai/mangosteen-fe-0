@@ -3,11 +3,17 @@ import type { AxiosError, AxiosInstance, AxiosRequestConfig } from 'axios'
 import axios from 'axios'
 import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
 import { responseErrorHandler } from '@/shared/request/responseErrorHandler.ts'
+import { mock } from '@/mock/mock.ts'
+
+type GetConfig = Omit<AxiosRequestConfig, 'url' | 'method' | 'params'>
+type PostConfig = Omit<AxiosRequestConfig, 'url' | 'method' | 'data'>
+type PatchConfig = Omit<AxiosRequestConfig, 'url' | 'method' | 'data'>
+type DeleteConfig = Omit<AxiosRequestConfig, 'url' | 'method' | 'params'>
 
 const { emit } = useGlobalHintsBus()
 
 export class HttpClient {
-  #baseURL: string
+  readonly #baseURL: string
   instance: AxiosInstance
   constructor(baseURL: string = '') {
     this.#baseURL = baseURL
@@ -17,11 +23,7 @@ export class HttpClient {
   }
 
   // retrieve // const {data}: {data: User[]} = await get<User[]>('/api/v1/users')
-  get<R = unknown>(
-    url: string,
-    query?: Record<string, string>,
-    config?: Omit<AxiosRequestConfig, 'url' | 'method' | 'params'>,
-  ) {
+  get<R = unknown>(url: string, query?: Record<string, string>, config?: GetConfig) {
     return this.instance.request<R>({
       ...config,
       url,
@@ -30,11 +32,7 @@ export class HttpClient {
     })
   }
   // create
-  post<R = unknown>(
-    url: string,
-    data?: Record<string, JSONValue>,
-    config?: Omit<AxiosRequestConfig, 'url' | 'method' | 'data'>,
-  ) {
+  post<R = unknown>(url: string, data?: Record<string, JSONValue>, config?: PostConfig) {
     return this.instance.request<R>({
       ...config,
       url,
@@ -43,11 +41,7 @@ export class HttpClient {
     })
   }
   // update
-  patch<R = unknown>(
-    url: string,
-    data?: Record<string, JSONValue>,
-    config?: Omit<AxiosRequestConfig, 'url' | 'method' | 'data'>,
-  ) {
+  patch<R = unknown>(url: string, data?: Record<string, JSONValue>, config?: PatchConfig) {
     return this.instance.request<R>({
       ...config,
       url,
@@ -56,11 +50,7 @@ export class HttpClient {
     })
   }
   // destroy
-  delete<R = unknown>(
-    url: string,
-    query?: Record<string, string>,
-    config?: Omit<AxiosRequestConfig, 'url' | 'method' | 'params'>,
-  ) {
+  delete<R = unknown>(url: string, query?: Record<string, string>, config?: DeleteConfig) {
     return this.instance.request<R>({
       ...config,
       url,
@@ -88,6 +78,22 @@ defaultHttpClient.instance.interceptors.request.use(
   // throw err
   (err: AxiosError) => Promise.reject(err),
 )
+
+// mock
+defaultHttpClient.instance.interceptors.response.use(
+  (response) => {
+    mock(response)
+    return response
+  },
+  (error) => {
+    if (mock(error.response)) {
+      return error.response
+    } else {
+      throw error
+    }
+  },
+)
+
 defaultHttpClient.instance.interceptors.response.use(
   (response) => {
     console.log('interceptors.response_______________________')
