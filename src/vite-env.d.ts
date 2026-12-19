@@ -3,7 +3,7 @@
  * @Author: xmasuhai
  * @Date: 2026-12-07 15:25:00
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-19 19:53:24
+ * @LastEditTime: 2026-12-19 20:21:53
  * @FilePath: src/vite-env.d.ts
  */
 
@@ -21,7 +21,7 @@ interface ImportMetaEnv {
   readonly VITE_PROXY_TARGET: string
   readonly NODE_ENV: string
   readonly VITE_API_PROXY_TARGET: string
-  readonly VITE_API_PREFIX: string
+  readonly VITE_API_BASE_URL: string
   readonly VITE_DEMO_VALIDATION_CODE: string
   readonly VITE_ALLOW_MOCK_HOSTS: string
   // 更多环境变量...

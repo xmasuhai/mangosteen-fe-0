@@ -22,7 +22,7 @@ export class HttpClient {
     })
   }
 
-  // retrieve // const {data}: {data: User[]} = await get<User[]>('/api/v1/users')
+  // retrieve // const {data}: {data: User[]} = await get<User[]>('/me')
   get<R = unknown>(url: string, query?: Record<string, string>, config?: GetConfig) {
     return this.instance.request<R>({
       ...config,
@@ -63,7 +63,7 @@ export class HttpClient {
 export const createHttpClient = (baseURL: string) => new HttpClient(baseURL)
 
 // export const testHttpClient = createHttpClient('/api/v1')
-export const defaultHttpClient = createHttpClient('/api/v1')
+export const defaultHttpClient = createHttpClient(import.meta.env.VITE_API_BASE_URL ?? '/api/v1')
 export const requestApiV1 = defaultHttpClient
 
 // 添加鉴权头部信息
