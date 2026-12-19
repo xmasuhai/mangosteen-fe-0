@@ -10,7 +10,7 @@ import { mockItemIndex } from '@/mock/mockItemIndex.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-18 19:50:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-18 20:03:51
+ * @LastEditTime: 2026-12-19 11:40:08
  * @FilePath: src/mock/mock.ts
  */
 export const mock = (response: AxiosResponse) => {
@@ -40,5 +40,3 @@ export const mock = (response: AxiosResponse) => {
 }
 
 export type ApiMock = (config: AxiosRequestConfig) => [number, unknown]
-
-// fake.setLocale('zh_CN')

@@ -66,6 +66,7 @@ export const createHttpClient = (baseURL: string) => new HttpClient(baseURL)
 export const defaultHttpClient = createHttpClient('/api/v1')
 export const requestApiV1 = defaultHttpClient
 
+// 添加鉴权头部信息
 defaultHttpClient.instance.interceptors.request.use(
   (config) => {
     const jwt = window.localStorage.getItem('jwt') ?? ''
@@ -94,6 +95,7 @@ defaultHttpClient.instance.interceptors.response.use(
   },
 )
 
+// 错误处理
 defaultHttpClient.instance.interceptors.response.use(
   (response) => {
     console.log('interceptors.response_______________________')

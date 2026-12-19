@@ -11,8 +11,8 @@ import { cn } from 'cn'
  * @Description: 记一笔
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 16:00:26
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-11-04 21:09:18
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-18 20:36:48
  * @FilePath: src/views/ItemCreate.tsx
  */
 export const ItemCreate = defineComponent({
@@ -76,9 +76,7 @@ export const ItemCreate = defineComponent({
           icon: () => <SvgIcon name="back-arrow" class="w-2em h-2em" />,
           default: () => (
             <div class="h-full flex flex-col">
-              <SwitchTabs
-                v-model:selectedTabId={kindRef.value}
-                class={cn('grow-1 shrink-1')}>
+              <SwitchTabs v-model:selectedTabId={kindRef.value} class={cn('grow-1 shrink-1')}>
                 {itemTabList.value.map((itemTab) => (
                   <ItemTab
                     key={itemTab.tabId}
