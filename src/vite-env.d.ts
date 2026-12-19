@@ -3,7 +3,7 @@
  * @Author: xmasuhai
  * @Date: 2026-12-07 15:25:00
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-14 11:22:20
+ * @LastEditTime: 2026-12-19 18:49:46
  * @FilePath: src/vite-env.d.ts
  */
 
@@ -19,6 +19,7 @@ interface ViteTypeOptions {
 interface ImportMetaEnv {
   readonly VITE_APP_TITLE: string
   readonly VITE_PROXY_TARGET: string
+  readonly VITE_ALLOWED_HOSTS: string
   // 更多环境变量...
 }
 
@@ -26,4 +27,5 @@ interface ImportMeta {
   readonly env: ImportMetaEnv
 }
 
-export { ImportMeta, ImportMetaEnv, ViteTypeOptions }
+// 不用导出，直接使用，已在 tsconfig.json 中配置
+// export { ImportMeta, ImportMetaEnv, ViteTypeOptions }

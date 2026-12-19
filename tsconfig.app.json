@@ -1,21 +1,11 @@
 {
   "extends": "@vue/tsconfig/tsconfig.dom.json",
-  "include": [
-    "src/**/*",
-    "src/**/*.vue",
-    "src/**/*.ts",
-    "src/**/*.tsx"
-  ],
-  "exclude": [
-    "src/**/__tests__/*",
-  ],
+  "include": ["src/**/*", "src/**/*.vue", "src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts"],
+  "exclude": ["src/**/__tests__/*"],
   "compilerOptions": {
     "composite": true,
     "target": "es2025",
-    "lib": [
-      "ES2025",
-      "DOM"
-    ],
+    "lib": ["ES2025", "DOM"],
     "module": "esnext",
     "skipLibCheck": true,
     /* mode */
