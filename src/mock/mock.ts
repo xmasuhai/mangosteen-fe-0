@@ -5,13 +5,14 @@ import { mockTagCreate } from '@/mock/mockTagCreate.ts'
 import { mockItemCreate } from '@/mock/mockItemCreate.ts'
 import { mockItemIndex } from '@/mock/mockItemIndex.ts'
 import { mockTagIndexExpenses } from '@/mock/mockTagIndexExpenses.ts'
+import { mockTagIndexIncomes } from '@/mock/mockTagIndexIncomes.ts'
 
 /**
  * @Description: 篡改 response 和 error.response
  * @Author: xmasuhai
  * @Date: 2026-12-18 19:50:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-19 23:28:12
+ * @LastEditTime: 2026-12-19 23:49:07
  * @FilePath: src/mock/mock.ts
  */
 export const mock = (response: AxiosResponse) => {
@@ -25,6 +26,9 @@ export const mock = (response: AxiosResponse) => {
       return true
     case 'tagIndex':
       ;[response.status, response.data] = mockTagIndex(response.config)
+      return true
+    case 'tagIndexIncomes':
+      ;[response.status, response.data] = mockTagIndexIncomes(response.config)
       return true
     case 'tagIndexExpenses':
       ;[response.status, response.data] = mockTagIndexExpenses(response.config)
