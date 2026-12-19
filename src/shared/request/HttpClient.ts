@@ -87,7 +87,9 @@ defaultHttpClient.instance.interceptors.response.use(
     return response
   },
   (error) => {
+    // 拦截错误
     if (mock(error.response)) {
+      // 成功返回
       return error.response
     } else {
       throw error
