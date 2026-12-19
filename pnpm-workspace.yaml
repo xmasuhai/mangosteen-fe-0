@@ -133,7 +133,7 @@ minimumReleaseAgeExclude:
   - '@rolldown/binding-win32-x64-msvc@1.2.18'
   - rolldown@1.2.18
   - cypress@16.3.0 || 16.6.0
-  - vue-router@5.5.0 || 5.7.0 || 5.7.2 || 5.7.5
+  - vue-router@5.5.0 || 5.7.0 || 5.7.2 || 5.7.5 || 5.7.6
   - '@tsconfig/node24@24.0.6'
   - '@volar/language-core@2.4.32 || 2.4.34'
   - '@volar/language-service@2.4.32 || 2.4.34'
