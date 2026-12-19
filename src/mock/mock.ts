@@ -6,16 +6,16 @@ import { mockItemCreate } from '@/mock/mockItemCreate.ts'
 import { mockItemIndex } from '@/mock/mockItemIndex.ts'
 
 /**
- * @Description: 篡改 response
+ * @Description: 篡改 response 和 error.response
  * @Author: xmasuhai
  * @Date: 2026-12-18 19:50:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-19 11:40:08
+ * @LastEditTime: 2026-12-19 18:50:21
  * @FilePath: src/mock/mock.ts
  */
 export const mock = (response: AxiosResponse) => {
-  const localUrlList = ['localhost', '127.0.0.1', '192.168.31.137', '192.168.31.247']
-  if (localUrlList.includes(location.hostname)) {
+  const localhostList: string[] = JSON.parse(import.meta.env.VITE_ALLOWED_HOSTS) ?? []
+  if (localhostList.includes(location.hostname)) {
     return false
   }
   switch (response.config?.params?._mock) {
