@@ -16,6 +16,7 @@ import { useRoute, useRouter } from 'vue-router'
 import type { AxiosError } from 'axios'
 import { responseErrorHandler } from '@/shared/request/responseErrorHandler.ts'
 import { refreshMe } from '@/apis/v1/me.ts'
+import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
 
 const formRules = [
   { key: 'email', type: 'required', required: true, message: '必填' },
@@ -34,7 +35,7 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-19 21:29:48
+ * @LastEditTime: 2026-12-19 21:44:12
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
@@ -67,7 +68,7 @@ export const SignInView = defineComponent({
       }
       const response = await requestApiV1
         .post<{ jwt: string }>('/session', toRaw(formData), {
-          params: { _mock: 'session' },
+          params: genGetMockApiSearchParams({ _mock: 'session' }),
         })
         .catch(onSubmitError)
 
