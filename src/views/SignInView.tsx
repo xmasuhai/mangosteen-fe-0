@@ -35,7 +35,7 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-19 21:44:12
+ * @LastEditTime: 2026-12-19 23:24:13
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
@@ -68,7 +68,7 @@ export const SignInView = defineComponent({
       }
       const response = await requestApiV1
         .post<{ jwt: string }>('/session', toRaw(formData), {
-          params: genGetMockApiSearchParams({ _mock: 'session' }),
+          params: genGetMockApiSearchParams({ _mock: 'session' }, true),
         })
         .catch(onSubmitError)
 

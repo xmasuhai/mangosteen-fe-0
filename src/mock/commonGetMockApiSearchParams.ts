@@ -3,7 +3,7 @@
  * @Author: xmasuhai
  * @Date: 2026-12-17 20:59:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-19 21:43:21
+ * @LastEditTime: 2026-12-19 23:25:40
  * @FilePath: src/mock/commonGetMockApiSearchParams.ts
  */
 export const commonGetMockApiSearchParams: Record<string, unknown> =
@@ -15,12 +15,16 @@ export const commonGetMockApiSearchParams: Record<string, unknown> =
       }
     : {}
 
-export const genGetMockApiSearchParams = (mockParams: Record<string, unknown>) =>
-  import.meta.env.MODE === 'mock'
+/**
+ * isMocked 为 true 时，不添加查询参数
+ */
+export const genGetMockApiSearchParams = (
+  mockParams: Record<string, unknown>,
+  isMocked: boolean = false,
+) =>
+  import.meta.env.MODE === 'mock' && isMocked
     ? {
+        ...commonGetMockApiSearchParams,
         ...mockParams,
-        // no_data: true,
-        // scene: 'verify',
-        // unauthorized: true,
       }
     : {}
