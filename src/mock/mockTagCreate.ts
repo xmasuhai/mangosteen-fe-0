@@ -1,11 +1,11 @@
-import type { ApiMock } from '@/mock/mock.ts'
+import type { ApiMock } from '@/mock/mockType'
 
 /**
  * @Description:
  * @Author: xmasuhai
  * @Date: 2026-12-18 19:49:13
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-18 20:39:05
+ * @LastEditTime: 2026-12-19 20:05:01
  * @FilePath: src/mock/mockTagCreate.ts
  */
 export const mockTagCreate: ApiMock = (config) => {

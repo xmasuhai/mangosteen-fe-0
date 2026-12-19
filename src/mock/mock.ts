@@ -1,4 +1,4 @@
-import type { AxiosRequestConfig, AxiosResponse } from 'axios'
+import type { AxiosResponse } from 'axios'
 import { mockSession } from '@/mock/mockSession.ts'
 import { mockTagIndex } from '@/mock/mockTagIndex.ts'
 import { mockTagCreate } from '@/mock/mockTagCreate.ts'
@@ -10,12 +10,12 @@ import { mockItemIndex } from '@/mock/mockItemIndex.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-18 19:50:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-19 18:50:21
+ * @LastEditTime: 2026-12-19 20:04:25
  * @FilePath: src/mock/mock.ts
  */
 export const mock = (response: AxiosResponse) => {
-  const localhostList: string[] = JSON.parse(import.meta.env.VITE_ALLOWED_HOSTS) ?? []
-  if (localhostList.includes(location.hostname)) {
+  const localhostList: string[] = JSON.parse(import.meta.env.VITE_ALLOW_MOCK_HOSTS) ?? []
+  if (!localhostList.includes(location.hostname)) {
     return false
   }
   switch (response.config?.params?._mock) {
@@ -38,5 +38,3 @@ export const mock = (response: AxiosResponse) => {
       return false
   }
 }
-
-export type ApiMock = (config: AxiosRequestConfig) => [number, unknown]
