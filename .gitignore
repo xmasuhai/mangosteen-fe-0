@@ -52,3 +52,5 @@ __screenshots__/
 # From EnvUi
 .env
 workspace.xml
+/.claude/skills/.gitignore
+/.github/skills/.gitignore
