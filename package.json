@@ -9,6 +9,7 @@
     "preinstall": "npx only-allow pnpm",
     "dev": "vite --host",
     "dev:docker": "vite --host --mode docker",
+    "dev:mock": "vite --host --mode mock",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview --host",
     "test:unit": "vitest",

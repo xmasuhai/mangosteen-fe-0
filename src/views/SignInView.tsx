@@ -34,7 +34,7 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-14 12:04:15
+ * @LastEditTime: 2026-12-19 19:58:39
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
@@ -66,7 +66,9 @@ export const SignInView = defineComponent({
         return
       }
       const response = await requestApiV1
-        .post<{ jwt: string }>('/session', toRaw(formData))
+        .post<{ jwt: string }>('/session', toRaw(formData), {
+          params: { _mock: 'session' },
+        })
         .catch(onSubmitError)
       emit({ type: 'success', message: '登录成功' })
       window.localStorage.setItem('jwt', response.data.jwt)
