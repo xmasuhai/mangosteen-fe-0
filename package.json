@@ -54,7 +54,7 @@
     "@vue/eslint-config-typescript": "14.9.0",
     "@vue/test-utils": "2.6.0",
     "@vue/tsconfig": "0.9.1",
-    "cypress": "16.3.0",
+    "cypress": "16.2.1",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-cypress": "7.3.0",
@@ -66,8 +66,8 @@
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.1.2000",
-    "sass": "2.1.0",
-    "sass-embedded": "2.1.0",
+    "sass": "2.2.0",
+    "sass-embedded": "2.2.0",
     "start-server-and-test": "3.0.13",
     "svgo": "4.1.0",
     "svgstore": "3.0.1",
@@ -88,7 +88,7 @@
     "typescript": "$typescript"
   },
   "engines": {
-    "node": ">=26.15.1",
+    "node": ">=24.24.0",
     "pnpm": ">=12.30.1"
   },
   "packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9"
