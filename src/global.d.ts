@@ -43,16 +43,17 @@ export type TabKind = Item['kind'] // 'incomes' | 'expenses'
 
 export type Tag = {
   id: number
-  user_id: string | number
+  user_id: number
   kind: TabKind
   name: string
   sign: string
-  sign_id: string
+  sign_id: number
   created_at: ISOString
   updated_at: ISOString
   deleted_at?: ISOString
 }
-export type PickedTag = Pick<Tag, 'name' | 'sign'>
+type TagBasic = 'id' | 'name' | 'sign' | 'kind' | 'user_id'
+export type PickedTag = Pick<Tag, TagBasic>
 
 export interface ResponseData<T> {
   code: number
