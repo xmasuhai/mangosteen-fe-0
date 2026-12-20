@@ -79,6 +79,7 @@
     "vite": "8.4.4",
     "vite-plugin-console-banner": "0.1.5",
     "vite-plugin-mkcert": "2.1.0",
+    "vite-plugin-mock-dev-server": "2.7.2",
     "vite-plugin-svg-icons-ng": "1.10.0",
     "vite-plugin-vue-devtools": "8.2.1",
     "vitest": "5.1.2",
