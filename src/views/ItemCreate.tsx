@@ -1,4 +1,4 @@
-import { computed, defineComponent, onMounted, ref } from 'vue'
+import { computed, defineComponent, onMounted, ref, watchEffect } from 'vue'
 import { MainLayout } from '@/components/layout/MainLayout.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { SwitchTabs } from '@/components/tab/SwitchTabs.tsx'
@@ -15,13 +15,25 @@ import type { PickedTag } from '@/global'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 16:00:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 12:35:08
+ * @LastEditTime: 2026-12-20 13:43:44
  * @FilePath: src/views/ItemCreate.tsx
  */
 export const ItemCreate = defineComponent({
   name: 'ItemCreate',
   setup(/* _props, _ctx */) {
     const kindRef = ref('expenses')
+    const currentSelectedTagId = ref<number>()
+    const selectTag = (tagId: number) => {
+      currentSelectedTagId.value = tagId
+    }
+
+    const refExpensesTags = ref<PickedTag[]>([])
+    const refIncomeTags = ref<PickedTag[]>([])
+
+    const itemTabList = computed(() => [
+      { tabId: 'expenses', tabName: '支出', tagList: refExpensesTags.value },
+      { tabId: 'incomes', tabName: '收入', tagList: refIncomeTags.value },
+    ])
 
     onMounted(async () => {
       const response = await requestApiV1.get<{ resources: PickedTag[] }>('/tags', {
@@ -47,13 +59,15 @@ export const ItemCreate = defineComponent({
       console.log('%c 2 --> response.data.resources: ', 'color:#0f0;', response.data.resources)
       console.log('_______________________ItemCreate incomes')
     })
+    watchEffect(() => {
+      if (kindRef.value === 'expenses') {
+        currentSelectedTagId.value = refExpensesTags.value?.[0]?.id
+      }
+      if (kindRef.value === 'incomes') {
+        currentSelectedTagId.value = refIncomeTags.value?.[0]?.id
+      }
+    })
 
-    const refExpensesTags = ref<PickedTag[]>([])
-    const refIncomeTags = ref<PickedTag[]>([])
-    const itemTabList = computed(() => [
-      { tabId: 'expenses', tabName: '支出', tagList: refExpensesTags.value },
-      { tabId: 'incomes', tabName: '收入', tagList: refIncomeTags.value },
-    ])
     return () => (
       <MainLayout>
         {{
@@ -72,15 +86,17 @@ export const ItemCreate = defineComponent({
                       'grid place-items-center justify-center grid-cols-[repeat(auto-fill,3em)]',
                       'py-1em px-.5em gap-x-[2em] gap-y-[1em]',
                     )}>
-                    <IconTag tagKey="add" tagName="新增">
+                    <IconTag tagId="add" tagName="新增">
                       <SvgIcon name="add" class="size-[24px] fill-[var(--main)]" />
                     </IconTag>
                     {itemTab.tagList.map((tag, index) => (
                       <IconTag
-                        key={`${tag.name}_${index}`}
-                        tagKey={`${tag.sign}`}
+                        key={`${tag.name}_${tag.id}_${index}`}
+                        selectedTagId={currentSelectedTagId.value}
+                        tagId={tag.id}
                         tagName={tag.name}
                         tagSign={tag.sign}
+                        onClick={() => selectTag(tag.id)}
                       />
                     ))}
                   </ItemTab>
