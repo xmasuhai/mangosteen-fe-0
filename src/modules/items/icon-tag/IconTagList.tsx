@@ -1,5 +1,5 @@
 import { defineComponent, type ComputedRef, type PropType } from 'vue'
-import { IconTag } from '@/modules/items/IconTag.tsx'
+import { IconTag } from '@/modules/items/icon-tag/IconTag.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { cn } from 'cn'
 import type { Item, PickedTag } from '@/global'
@@ -17,8 +17,8 @@ export type ItemTabTag = {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-20 22:18:42
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 22:43:36
- * @FilePath: src/modules/items/IconTagList.tsx
+ * @LastEditTime: 2026-12-20 22:50:40
+ * @FilePath: src/modules/items/icon-tag/IconTagList.tsx
  */
 export const IconTagList = defineComponent({
   name: 'IconTagList',

@@ -8,16 +8,16 @@ import { cn } from 'cn'
 import { requestApiV1 } from '@/shared/request/HttpClient.ts'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
 import type { PickedTag, Resources } from '@/global'
-import { BarButton } from '@/components/BarButton.tsx'
 import { useTags } from '@/modules/items/useTags.ts'
-import { IconTagList, type ItemTabTag } from '@/modules/items/IconTagList.tsx'
+import { type ItemTabTag } from '@/modules/items/icon-tag/IconTagList.tsx'
+import { IconTagTabContent } from '@/modules/items/icon-tag/IconTagTabContent.tsx'
 
 /**
  * @Description: 记一笔
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 16:00:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 22:43:03
+ * @LastEditTime: 2026-12-20 23:01:57
  * @FilePath: src/views/ItemCreate.tsx
  */
 export const ItemCreate = defineComponent({
@@ -69,7 +69,6 @@ export const ItemCreate = defineComponent({
           },
         ] satisfies ItemTabTag[],
     )
-
     watchEffect(() => {
       if (kindRef.value === 'expenses') {
         currentSelectedTagId.value = expensesTags.value?.[0]?.id
@@ -89,18 +88,10 @@ export const ItemCreate = defineComponent({
               <SwitchTabs v-model:selectedTabId={kindRef.value} class={cn('shrink-1 grow-1')}>
                 {itemTabList.value.map((itemTab) => (
                   <ItemTab key={itemTab.tabId} tabId={itemTab.tabId} tabName={itemTab.tabName}>
-                    <IconTagList
+                    <IconTagTabContent
                       v-model:selectedTagId={currentSelectedTagId.value}
                       itemTab={itemTab}
                     />
-                    <div class="m-t-[.5em] m-b-[1.5em] flex max-w-[100%] justify-center">
-                      <BarButton
-                        text={itemTab.ifHasMore.value ? '加载更多' : '没有更多'}
-                        disabled={!itemTab.ifHasMore.value}
-                        onClick={itemTab.fetcher}
-                        class="m-x-[2em] w-[8em]"
-                      />
-                    </div>
                   </ItemTab>
                 ))}
               </SwitchTabs>
