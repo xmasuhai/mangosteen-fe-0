@@ -28,8 +28,33 @@ const createMockTag = (kind: TabKind = 'incomes', attrs?: Partial<PickedTag>): P
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 14:16:00
+ * @LastEditTime: 2026-12-20 15:40:19
  * @FilePath: src/mock/fake/tagFaker.ts
  */
-export const tagFaker = ({ n, kind, attrs }: { n: number; kind: TabKind; attrs?: PickedTag }) =>
-  Array.from({ length: n }, () => createMockTag(kind, attrs))
+export const tagFaker = ({
+  n,
+  kind,
+  attrs,
+}: {
+  n: number
+  kind: TabKind
+  attrs?: Partial<PickedTag>
+}) => Array.from({ length: n }, () => createMockTag(kind, attrs))
+
+export const createItemsMockResponse = (
+  { perPage = 10, page = 1, count = 10 },
+  kind: TabKind = 'incomes',
+  attrs?: Partial<PickedTag>,
+) => {
+  const sentCount = (page - 1) * perPage
+  const rest = count - sentCount
+  return {
+    mock: true,
+    resources: rest > 0 ? tagFaker({ n: Math.min(rest, perPage), kind, attrs }) : [],
+    pager: {
+      page,
+      per_page: perPage,
+      count,
+    },
+  }
+}
