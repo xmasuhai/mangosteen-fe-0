@@ -2,15 +2,18 @@
  * @Description: 全局变量
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-09-25 15:53:59
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-10-26 12:02:19
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-20 12:09:14
  * @FilePath: src/assets/styles/vars.scss
  */
 
 /* color palette from <https://github.com/vuejs/theme> */
 :root {
   --main-vh: min(100svh, 100dvh, 100vh);
-  --safe-screen-height: calc(var(--main-vh, 100vh) - var(--vh-offset, 0px) - env(safe-area-inset-bottom) - env(safe-area-inset-top));
+  --safe-screen-height: calc(
+    var(--main-vh, 100vh) - var(--vh-offset, 0px) - env(safe-area-inset-bottom) -
+      env(safe-area-inset-top)
+  );
   --main: #5c33be;
   --main-text: #555;
   --main-light-bg: white;
@@ -69,6 +72,9 @@
   --emoji-nav-text-selected: var(--main);
   // tag
   --tag-bg: #efefef;
+  // item-tag
+  --item-tag-bg: #efefef;
+  --item-tag-text-color: #666;
   // item
   --list-tag-text: #333;
   --list-amount-text: var(--amount-text-color);

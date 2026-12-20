@@ -15,7 +15,7 @@ import type { PickedTag } from '@/global'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 16:00:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-19 23:50:31
+ * @LastEditTime: 2026-12-20 12:35:08
  * @FilePath: src/views/ItemCreate.tsx
  */
 export const ItemCreate = defineComponent({
@@ -64,15 +64,24 @@ export const ItemCreate = defineComponent({
               <SwitchTabs v-model:selectedTabId={kindRef.value} class={cn('shrink-1 grow-1')}>
                 {itemTabList.value.map((itemTab) => (
                   <ItemTab
+                    is="ul"
                     key={itemTab.tabId}
                     tabId={itemTab.tabId}
                     tabName={itemTab.tabName}
-                    class="pt-1em flex flex-wrap">
-                    <IconTag tagName="新增">
-                      <SvgIcon name="add" class="fill-[var(--main)]" />
+                    class={cn(
+                      'grid place-items-center justify-center grid-cols-[repeat(auto-fill,3em)]',
+                      'py-1em px-.5em gap-x-[2em] gap-y-[1em]',
+                    )}>
+                    <IconTag tagKey="add" tagName="新增">
+                      <SvgIcon name="add" class="size-[24px] fill-[var(--main)]" />
                     </IconTag>
-                    {itemTab.tagList.map((tag) => (
-                      <IconTag tagName={tag.name} tagSign={tag.sign} />
+                    {itemTab.tagList.map((tag, index) => (
+                      <IconTag
+                        key={`${tag.name}_${index}`}
+                        tagKey={`${tag.sign}`}
+                        tagName={tag.name}
+                        tagSign={tag.sign}
+                      />
                     ))}
                   </ItemTab>
                 ))}
