@@ -1,92 +1,82 @@
-import { computed, defineComponent, onMounted, ref, watchEffect } from 'vue'
+import { computed, defineComponent, ref, watchEffect } from 'vue'
 import { MainLayout } from '@/components/layout/MainLayout.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { SwitchTabs } from '@/components/tab/SwitchTabs.tsx'
 import { ItemTab } from '@/components/tab/ItemTab.tsx'
 import { InputPad } from '@/modules/items/InputPad.tsx'
-import { IconTag } from '@/modules/tags/IconTag.tsx'
+import { IconTag } from '@/modules/items/IconTag.tsx'
 import { cn } from 'cn'
 import { requestApiV1 } from '@/shared/request/HttpClient.ts'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
 import type { PickedTag, Resources } from '@/global'
 import { BarButton } from '@/components/BarButton.tsx'
+import { useTags } from '@/modules/items/useTags.ts'
 
 /**
  * @Description: 记一笔
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 16:00:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 21:04:58
+ * @LastEditTime: 2026-12-20 22:03:06
  * @FilePath: src/views/ItemCreate.tsx
  */
 export const ItemCreate = defineComponent({
   name: 'ItemCreate',
   setup(/* _props, _ctx */) {
     const kindRef = ref('expenses')
-    const pageRef = ref(0)
-    const perPageRef = ref(0)
-    const countRef = ref(0)
 
     const currentSelectedTagId = ref<number>()
     const selectTag = (tagId: number) => {
       currentSelectedTagId.value = tagId
     }
 
-    const refExpensesTags = ref<PickedTag[]>([])
-    const refIncomeTags = ref<PickedTag[]>([])
+    const {
+      tags: expensesTags,
+      fetchTag: fetchExpensesTag,
+      ifHasMore: ifHasMoreExpensesTag,
+    } = useTags((page) =>
+      requestApiV1.get<Resources<PickedTag>>('/tags', {
+        kind: 'expenses',
+        page: page + 1,
+        ...genGetMockApiSearchParams({ _mock: 'tagIndexExpenses' }, false),
+      }),
+    )
+
+    const {
+      tags: incomesTags,
+      fetchTag: fetchIncomesTag,
+      ifHasMore: ifHasMoreIncomesTag,
+    } = useTags((page) =>
+      requestApiV1.get<Resources<PickedTag>>('/tags', {
+        kind: 'incomes',
+        page: page + 1,
+        ...genGetMockApiSearchParams({ _mock: 'tagIndexIncomes' }, false),
+      }),
+    )
 
     const itemTabList = computed(() => [
-      { tabId: 'expenses', tabName: '支出', tagList: refExpensesTags.value },
-      { tabId: 'incomes', tabName: '收入', tagList: refIncomeTags.value },
+      {
+        tabId: 'expenses',
+        tabName: '支出',
+        tagList: expensesTags.value,
+        fetcher: fetchExpensesTag,
+        ifHasMore: ifHasMoreExpensesTag,
+      },
+      {
+        tabId: 'incomes',
+        tabName: '收入',
+        tagList: incomesTags.value,
+        fetcher: fetchIncomesTag,
+        ifHasMore: ifHasMoreIncomesTag,
+      },
     ])
 
-    const ifHasMore = computed(
-      () => (pageRef.value - 1) * perPageRef.value + refExpensesTags.value.length < countRef.value,
-    )
-    const onLoadMore = async () => {
-      const response = await requestApiV1.get<Resources<PickedTag>>('/tags', {
-        kind: 'expenses',
-        page: pageRef.value + 1,
-        ...genGetMockApiSearchParams({ _mock: 'tagIndexExpenses' }, false),
-      })
-      const { resources, pager } = response.data
-      refExpensesTags.value.push(...resources)
-      pageRef.value += 1
-      perPageRef.value = pager.per_page
-      countRef.value = pager.count
-      console.log('onLoadMore_______________________')
-      console.log('%c 2 --> ifHasMore: ', 'color:#0f0;', ifHasMore.value)
-      console.log('_______________________onLoadMore')
-    }
-
-    onMounted(async () => {
-      const response = await requestApiV1.get<Resources<PickedTag>>('/tags', {
-        kind: 'expenses',
-        page: 1,
-        ...genGetMockApiSearchParams({ _mock: 'tagIndexExpenses' }, false),
-      })
-      const { resources, pager } = response.data
-      refExpensesTags.value = resources
-      pageRef.value = pager.page
-      perPageRef.value = pager.per_page
-      countRef.value = pager.count
-      console.log('onMounted_______________________')
-      console.log('%c 2 --> ifHasMore: ', 'color:#0f0;', ifHasMore.value)
-      console.log('_______________________onMounted')
-    })
-    onMounted(async () => {
-      const response = await requestApiV1.get<{ resources: PickedTag[] }>('/tags', {
-        kind: 'incomes',
-        ...genGetMockApiSearchParams({ _mock: 'tagIndexIncomes' }, false),
-      })
-      refIncomeTags.value = response.data.resources
-    })
     watchEffect(() => {
       if (kindRef.value === 'expenses') {
-        currentSelectedTagId.value = refExpensesTags.value?.[0]?.id
+        currentSelectedTagId.value = expensesTags.value?.[0]?.id
       }
       if (kindRef.value === 'incomes') {
-        currentSelectedTagId.value = refIncomeTags.value?.[0]?.id
+        currentSelectedTagId.value = incomesTags.value?.[0]?.id
       }
     })
 
@@ -94,7 +84,7 @@ export const ItemCreate = defineComponent({
       <MainLayout>
         {{
           title: () => '记一笔',
-          icon: () => <SvgIcon name="back-arrow" class="size-[24px] flip-360" />,
+          icon: () => <SvgIcon name="back-arrow" class="flip-360 size-[24px]" />,
           default: () => (
             <div class="flex h-full flex-col">
               <SwitchTabs v-model:selectedTabId={kindRef.value} class={cn('shrink-1 grow-1')}>
@@ -102,7 +92,7 @@ export const ItemCreate = defineComponent({
                   <ItemTab key={itemTab.tabId} tabId={itemTab.tabId} tabName={itemTab.tabName}>
                     <ul
                       class={cn(
-                        'grid place-items-center justify-center grid-cols-[repeat(auto-fill,3em)]',
+                        'grid grid-cols-[repeat(auto-fill,3em)] place-items-center justify-center',
                         'py-1em px-.5em gap-x-[2em] gap-y-[1em]',
                       )}>
                       <IconTag tagId="add" tagName="新增">
@@ -119,11 +109,11 @@ export const ItemCreate = defineComponent({
                         />
                       ))}
                     </ul>
-                    <div class="max-w-[100%] m-t-[.5em] m-b-[1.5em] flex justify-center">
+                    <div class="m-t-[.5em] m-b-[1.5em] flex max-w-[100%] justify-center">
                       <BarButton
-                        text={ifHasMore.value ? '加载更多' : '没有更多'}
-                        disabled={!ifHasMore.value}
-                        onClick={onLoadMore}
+                        text={itemTab.ifHasMore.value ? '加载更多' : '没有更多'}
+                        disabled={!itemTab.ifHasMore.value}
+                        onClick={itemTab.fetcher}
                         class="m-x-[2em] w-[8em]"
                       />
                     </div>
