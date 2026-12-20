@@ -288,32 +288,31 @@ function watchIconDirectory(
 
 /** 返回 SVGO 配置；用户提供配置时完全沿用，否则应用插件的默认优化规则。 */
 function getSvgoConfig(options: SvgoStoreOptions): SvgoConfig {
-  return options.svgoConfig ?? {
-    plugins: [
-      'cleanupAttrs',
-      'removeDoctype',
-      'removeComments',
-      'removeTitle',
-      'removeDesc',
-      'removeEmptyAttrs',
-      {
-        name: 'removeAttrs',
-        params: {
-          attrs: '(data-name|data-xxx)',
+  return (
+    options.svgoConfig ?? {
+      plugins: [
+        'cleanupAttrs',
+        'removeDoctype',
+        'removeComments',
+        'removeTitle',
+        'removeDesc',
+        'removeEmptyAttrs',
+        {
+          name: 'removeAttrs',
+          params: {
+            attrs: '(data-name|data-xxx)',
+          },
         },
-      },
-    ],
-  }
+      ],
+    }
+  )
 }
 
 /**
  * 在 Node.js 的插件执行阶段读取、合并并优化 SVG 文件，返回最终的 sprite 标记。
  * 这一步不是浏览器中的操作；浏览器端插入 DOM 的 JavaScript 会在下方另行生成。
  */
-function createOptimizedSprite(
-  options: ResolvedSvgoStoreOptions,
-  icons: SvgIconInfo[],
-): string {
+function createOptimizedSprite(options: ResolvedSvgoStoreOptions, icons: SvgIconInfo[]): string {
   const sprites = svgstore(options.sourceOptions)
 
   for (const icon of icons) {
@@ -333,11 +332,7 @@ function createOptimizedSprite(
  * 此函数在构建工具的 Node.js 进程中运行，但返回的字符串稍后才会在页面中执行，
  * 因此字符串里的 document、DOM 节点和事件监听器属于浏览器端，而非插件端。
  */
-function generateBrowserModule(
-  svgCode: string,
-  icons: SvgIconInfo[],
-  enumName: string,
-): string {
+function generateBrowserModule(svgCode: string, icons: SvgIconInfo[], enumName: string): string {
   const names = icons.map((item) => item.name)
   const ids = icons.map((item) => item.id)
   const enumEntries = icons
@@ -418,8 +413,8 @@ function createVirtualModuleLoaders(
  * @Description: 类似 vite-plugin-svg-icon
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-08 18:04:16
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-10-13 15:44:35
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-20 11:33:18
  * @FilePath: src/plugins/svgoStore.ts
  */
 export const svgoStore = (options: SvgoStoreOptions = {}): Plugin => {

@@ -7,7 +7,7 @@ import type { PickedTag } from '@/global'
  * @Author: xmasuhai
  * @Date: 2026-12-18 19:49:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 00:22:30
+ * @LastEditTime: 2026-12-20 12:30:02
  * @FilePath: src/mock/mockTagIndexExpenses.ts
  */
 export const mockTagIndexExpenses: ApiMock<{ resources: PickedTag[]; mock: boolean }> = (
@@ -18,7 +18,7 @@ export const mockTagIndexExpenses: ApiMock<{ resources: PickedTag[]; mock: boole
     200,
     {
       mock: true,
-      resources: tagFaker({ n: 10, kind: config?.params?.kind }),
+      resources: tagFaker({ n: 21, kind: config?.params?.kind }),
     },
   ]
 }

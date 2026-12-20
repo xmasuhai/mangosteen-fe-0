@@ -83,6 +83,9 @@ defaultHttpClient.instance.interceptors.request.use(
 // mock
 defaultHttpClient.instance.interceptors.response.use(
   (response) => {
+    console.log('interceptors.response mock_______________________')
+    console.log(response)
+    console.log('_______________________interceptors.response mock')
     mock(response)
     return response
   },
@@ -99,12 +102,7 @@ defaultHttpClient.instance.interceptors.response.use(
 
 // 错误处理
 defaultHttpClient.instance.interceptors.response.use(
-  (response) => {
-    console.log('interceptors.response_______________________')
-    console.log(response)
-    console.log('_______________________interceptors.response')
-    return response
-  },
+  (response) => response,
   async (error) => {
     const axiosError = error as AxiosError
     const errorHandler = () =>
