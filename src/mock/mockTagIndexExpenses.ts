@@ -1,13 +1,13 @@
 import type { ApiMock } from '@/mock/mockType'
-import { tagFaker } from '@/mock/fake/tagFaker.ts'
 import type { PickedTag } from '@/global'
+import { tagFaker } from '@/mock/fake/tagFaker.ts'
 
 /**
  * @Description: 查询支出标签
  * @Author: xmasuhai
  * @Date: 2026-12-18 19:49:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 12:30:02
+ * @LastEditTime: 2026-12-20 13:47:30
  * @FilePath: src/mock/mockTagIndexExpenses.ts
  */
 export const mockTagIndexExpenses: ApiMock<{ resources: PickedTag[]; mock: boolean }> = (
