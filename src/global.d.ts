@@ -52,7 +52,7 @@ export type Tag = {
   updated_at: ISOString
   deleted_at?: ISOString
 }
-type TagBasic = 'id' | 'name' | 'sign' | 'kind' | 'user_id'
+type TagBasic = 'id' | 'name' | 'sign' | 'sign_id' | 'kind' | 'user_id'
 export type PickedTag = Pick<Tag, TagBasic>
 
 export interface ResponseData<T> {

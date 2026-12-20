@@ -12,6 +12,7 @@ const createMockTag = (kind: TabKind = 'incomes', attrs?: Partial<PickedTag>): P
   id: createId(),
   name: customFaker.food.fruit(),
   sign: customFaker.internet.emoji({ types: ['food', 'nature'] }),
+  sign_id: createId(),
   user_id: 1,
   kind,
   ...attrs,
@@ -22,7 +23,7 @@ const createMockTag = (kind: TabKind = 'incomes', attrs?: Partial<PickedTag>): P
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 00:22:25
+ * @LastEditTime: 2026-12-20 12:33:35
  * @FilePath: src/mock/fake/tagFaker.ts
  */
 export const tagFaker = ({ n, kind, attrs }: { n: number; kind: TabKind; attrs?: PickedTag }) =>
