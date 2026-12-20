@@ -16,7 +16,7 @@ import { BarButton } from '@/components/BarButton.tsx'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 16:00:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 20:11:22
+ * @LastEditTime: 2026-12-20 21:04:58
  * @FilePath: src/views/ItemCreate.tsx
  */
 export const ItemCreate = defineComponent({
@@ -43,12 +43,27 @@ export const ItemCreate = defineComponent({
     const ifHasMore = computed(
       () => (pageRef.value - 1) * perPageRef.value + refExpensesTags.value.length < countRef.value,
     )
+    const onLoadMore = async () => {
+      const response = await requestApiV1.get<Resources<PickedTag>>('/tags', {
+        kind: 'expenses',
+        page: pageRef.value + 1,
+        ...genGetMockApiSearchParams({ _mock: 'tagIndexExpenses' }, false),
+      })
+      const { resources, pager } = response.data
+      refExpensesTags.value.push(...resources)
+      pageRef.value += 1
+      perPageRef.value = pager.per_page
+      countRef.value = pager.count
+      console.log('onLoadMore_______________________')
+      console.log('%c 2 --> ifHasMore: ', 'color:#0f0;', ifHasMore.value)
+      console.log('_______________________onLoadMore')
+    }
 
     onMounted(async () => {
       const response = await requestApiV1.get<Resources<PickedTag>>('/tags', {
         kind: 'expenses',
         page: 1,
-        ...genGetMockApiSearchParams({ _mock: 'tagIndexExpenses' }, true),
+        ...genGetMockApiSearchParams({ _mock: 'tagIndexExpenses' }, false),
       })
       const { resources, pager } = response.data
       refExpensesTags.value = resources
@@ -79,7 +94,7 @@ export const ItemCreate = defineComponent({
       <MainLayout>
         {{
           title: () => '记一笔',
-          icon: () => <SvgIcon name="back-arrow" class="w-2em h-2em" />,
+          icon: () => <SvgIcon name="back-arrow" class="size-[24px] flip-360" />,
           default: () => (
             <div class="flex h-full flex-col">
               <SwitchTabs v-model:selectedTabId={kindRef.value} class={cn('shrink-1 grow-1')}>
@@ -108,6 +123,7 @@ export const ItemCreate = defineComponent({
                       <BarButton
                         text={ifHasMore.value ? '加载更多' : '没有更多'}
                         disabled={!ifHasMore.value}
+                        onClick={onLoadMore}
                         class="m-x-[2em] w-[8em]"
                       />
                     </div>
