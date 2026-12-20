@@ -1,0 +1,57 @@
+import { defineComponent, type ComputedRef, type PropType } from 'vue'
+import { IconTag } from '@/modules/items/IconTag.tsx'
+import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
+import { cn } from 'cn'
+import type { Item, PickedTag } from '@/global'
+
+export type ItemTabTag = {
+  tabId: Item['kind']
+  tabName: string
+  tagList: PickedTag[]
+  fetcher: () => Promise<void>
+  ifHasMore: ComputedRef<boolean>
+}
+
+/**
+ * @Description: 记账图标标签列表
+ * @Author: xmasuhai <xmasuhai@163.com>
+ * @Date: 2026-12-20 22:18:42
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-20 22:43:36
+ * @FilePath: src/modules/items/IconTagList.tsx
+ */
+export const IconTagList = defineComponent({
+  name: 'IconTagList',
+  props: {
+    selectedTagId: { type: Number as PropType<number> },
+    itemTab: { type: Object as PropType<ItemTabTag>, default: () => ({}) },
+  },
+  emits: ['update:selectedTagId'],
+  setup(_props, _ctx) {
+    const selectTag = (tagId: number) => {
+      _ctx.emit('update:selectedTagId', tagId)
+    }
+
+    return () => (
+      <ul
+        class={cn(
+          'grid grid-cols-[repeat(auto-fill,3em)] place-items-center justify-center',
+          'py-1em px-.5em gap-x-[2em] gap-y-[1em]',
+        )}>
+        <IconTag tagId="add" tagName="新增">
+          <SvgIcon name="add" class="size-[24px] fill-[var(--main)]" />
+        </IconTag>
+        {_props.itemTab.tagList.map((tag, index) => (
+          <IconTag
+            key={`${tag.name}_${tag.id}_${index}`}
+            selectedTagId={_props.selectedTagId}
+            tagId={tag.id}
+            tagName={tag.name}
+            tagSign={tag.sign}
+            onClick={() => selectTag(tag.id)}
+          />
+        ))}
+      </ul>
+    )
+  },
+})
