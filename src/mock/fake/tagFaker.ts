@@ -24,14 +24,6 @@ const createFakeTag = (kind: TabKind = 'incomes', attrs?: Partial<PickedTag>): P
   ...attrs,
 })
 
-/**
- * @Description: 生成标签假数据
- * @Author: xmasuhai
- * @Date: 2026-12-19 23:57:34
- * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 19:12:33
- * @FilePath: src/mock/fake/tagFaker.ts
- */
 export const createFakeTags = ({
   n,
   kind,
@@ -42,6 +34,14 @@ export const createFakeTags = ({
   attrs?: Partial<PickedTag>
 }) => Array.from({ length: n }, () => createFakeTag(kind, attrs))
 
+/**
+ * @Description: 生成标签假数据
+ * @Author: xmasuhai
+ * @Date: 2026-12-19 23:57:34
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-20 20:38:49
+ * @FilePath: src/mock/fake/tagFaker.ts
+ */
 export const createItemsMockResponse = (
   { page = 1, perPage = 10, count = 10 },
   kind: TabKind = 'expenses',
