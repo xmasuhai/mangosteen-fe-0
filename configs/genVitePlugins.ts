@@ -16,6 +16,7 @@ import { svgoStore } from '../src/plugins/svgoStore.ts'
 // import { createSvgIconsPlugin } from 'vite-plugin-svg-icons-ng'
 /* 控制台水印 */
 import { consoleBanner } from 'vite-plugin-console-banner'
+import { mockDevServerPlugin } from 'vite-plugin-mock-dev-server'
 
 /**
  * @Description: vite 插件配置列表
@@ -23,7 +24,7 @@ import { consoleBanner } from 'vite-plugin-console-banner'
  * @Author: xmasuhai
  * @Date: 2026-12-07 16:42:54
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-07 17:12:15
+ * @LastEditTime: 2026-12-20 14:59:19
  * @FilePath: configs/genVitePlugins.ts
  */
 export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = ({
@@ -91,6 +92,16 @@ export const genVitePlugins: ({ command, mode }: ConfigEnv) => PluginOption[] = 
     certDir: '/Users/.../.devServer/cert',
   }),
   */
+
+  // 仅 mock 环境有效 pnpm dev --mode mock
+  mockDevServerPlugin({
+    dir: './src/mock',
+    enabled: command === 'serve' && mode === 'mock',
+    reload: true,
+    prefix: ['/api/v1'], // 只处理这些前缀的请求
+    awaitInitialLoad: command === 'serve' && mode === 'mock',
+    exclude: ['**/*.d.{js,ts,cjs,mjs,json,json5}', '**/node_modules/**'],
+  }),
 
   consoleBanner({
     enable: command === 'build' || mode === 'production',

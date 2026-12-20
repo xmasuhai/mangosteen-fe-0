@@ -15,7 +15,7 @@ export default defineConfig(({ command, mode }: ConfigEnv) => {
     define: {
       __IS_DEV__: command === 'serve',
     },
-    plugins: [...genVitePlugins({ command, mode: process.env.NODE_ENV ?? 'development' })],
+    plugins: [...genVitePlugins({ command, mode })],
     server: {
       proxy: {
         '^/api/v1': {
