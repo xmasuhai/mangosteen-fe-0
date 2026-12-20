@@ -15,7 +15,7 @@ import type { PickedTag } from '@/global'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 16:00:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 13:43:44
+ * @LastEditTime: 2026-12-20 14:54:36
  * @FilePath: src/views/ItemCreate.tsx
  */
 export const ItemCreate = defineComponent({
@@ -38,7 +38,7 @@ export const ItemCreate = defineComponent({
     onMounted(async () => {
       const response = await requestApiV1.get<{ resources: PickedTag[] }>('/tags', {
         kind: 'expenses',
-        ...genGetMockApiSearchParams({ _mock: 'tagIndexExpenses' }, true),
+        ...genGetMockApiSearchParams({ _mock: 'tagIndexExpenses' }, false),
       })
       refExpensesTags.value = response.data.resources
       console.log('ItemCreate expenses_______________________')
@@ -50,7 +50,7 @@ export const ItemCreate = defineComponent({
     onMounted(async () => {
       const response = await requestApiV1.get<{ resources: PickedTag[] }>('/tags', {
         kind: 'incomes',
-        ...genGetMockApiSearchParams({ _mock: 'tagIndexIncomes' }, true),
+        ...genGetMockApiSearchParams({ _mock: 'tagIndexIncomes' }, false),
       })
       refIncomeTags.value = response.data.resources
       console.log('ItemCreate incomes_______________________')
