@@ -10,7 +10,7 @@ import { createItemsMockResponse } from '@/mock/fake/tagFaker.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-20 15:00:59
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 16:10:57
+ * @LastEditTime: 2026-12-20 17:17:53
  * @FilePath: src/mock/tags.mock.ts
  */
 export default defineMock([
@@ -23,8 +23,8 @@ export default defineMock([
     body({ query }: ResponseParams): Resources<PickedTag> {
       return createItemsMockResponse(
         {
-          count: 16,
-          perPage: 16,
+          count: 36,
+          perPage: 36,
           page: Number.parseInt(query.page ?? '1', 10) || 1,
         },
         query.kind as TabKind,

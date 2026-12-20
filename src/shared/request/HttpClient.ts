@@ -23,7 +23,7 @@ export class HttpClient {
   }
 
   // retrieve // const {data}: {data: User[]} = await get<User[]>('/me')
-  get<R = unknown>(url: string, query?: Record<string, string>, config?: GetConfig) {
+  get<R = unknown>(url: string, query?: Record<string, string | number>, config?: GetConfig) {
     return this.instance.request<R>({
       ...config,
       url,
@@ -50,7 +50,7 @@ export class HttpClient {
     })
   }
   // destroy
-  delete<R = unknown>(url: string, query?: Record<string, string>, config?: DeleteConfig) {
+  delete<R = unknown>(url: string, query?: Record<string, string | number>, config?: DeleteConfig) {
     return this.instance.request<R>({
       ...config,
       url,

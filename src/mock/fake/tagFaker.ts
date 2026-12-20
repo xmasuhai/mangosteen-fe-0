@@ -1,5 +1,6 @@
 import { customFaker } from '@/mock/fake/customFaker.ts'
 import type { PickedTag, TabKind } from '@/global'
+import type { MockResourcesResponse } from '@/mock/mockType'
 
 let id: number = 0
 
@@ -28,7 +29,7 @@ const createFakeTag = (kind: TabKind = 'incomes', attrs?: Partial<PickedTag>): P
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 15:58:54
+ * @LastEditTime: 2026-12-20 19:12:33
  * @FilePath: src/mock/fake/tagFaker.ts
  */
 export const createFakeTags = ({
@@ -42,12 +43,13 @@ export const createFakeTags = ({
 }) => Array.from({ length: n }, () => createFakeTag(kind, attrs))
 
 export const createItemsMockResponse = (
-  { perPage = 10, page = 1, count = 10 },
+  { page = 1, perPage = 10, count = 10 },
   kind: TabKind = 'expenses',
   attrs?: Partial<PickedTag>,
-) => {
+): MockResourcesResponse<PickedTag> => {
   const sentCount = (page - 1) * perPage
   const rest = count - sentCount
+
   return {
     mock: true,
     resources: rest > 0 ? createFakeTags({ n: Math.min(rest, perPage), kind, attrs }) : [],
