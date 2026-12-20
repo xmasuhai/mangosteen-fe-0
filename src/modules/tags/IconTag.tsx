@@ -7,7 +7,7 @@ import { cn } from 'cn'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-19 16:53:10
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 13:37:31
+ * @LastEditTime: 2026-12-20 14:18:06
  * @FilePath: src/modules/tags/IconTag.tsx
  */
 export const IconTag = defineComponent({
@@ -36,7 +36,7 @@ export const IconTag = defineComponent({
         </div>
         <div
           class={cn(
-            'text-12px mt-.25em',
+            'text-12px mt-.25em max-w-6em truncate',
             _props.selectedTagId === _props.tagId
               ? 'color-[var(--main)] font-bold'
               : 'color-[var(--item-tag-text-color)]',
