@@ -1,11 +1,11 @@
 /* TODO: 使用vite plugin 自动生成类型 */
 
 // 请求资源
-export interface Resource<T> {
+export interface Resource<T = unknown> {
   resource: T
 }
 
-export interface Resources<T> {
+export interface Resources<T = unknown> {
   resources: T[]
   pager: {
     page: number
@@ -55,11 +55,6 @@ export type Tag = {
 type TagBasic = 'id' | 'name' | 'sign' | 'sign_id' | 'kind' | 'user_id'
 export type PickedTag = Pick<Tag, TagBasic>
 
-export interface ResponseData<T> {
-  code: number
-  data: T
-}
-
 export type JSONValue =
   | string
   | number
@@ -67,10 +62,3 @@ export type JSONValue =
   | null
   | { [key: string]: JSONValue }
   | JSONValue[]
-
-export declare module 'react' {
-  interface CSSProperties {
-    // 允许任意以 -- 开头的 CSS 变量 --date-item-height
-    [key: `--${string}`]: string | number | undefined
-  }
-}

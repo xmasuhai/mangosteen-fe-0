@@ -24,3 +24,10 @@ declare module 'svgstore' {
 
   export default svgstore
 }
+
+export declare module 'react' {
+  interface CSSProperties {
+    // 允许任意以 -- 开头的 CSS 变量 --date-item-height
+    [key: `--${string}`]: string | number | undefined
+  }
+}
