@@ -1,13 +1,13 @@
 import type { ApiMock } from '@/mock/mockType'
 import type { PickedTag } from '@/global'
-import { tagFaker } from '@/mock/fake/tagFaker.ts'
+import { createFakeTags } from '@/mock/fake/tagFaker.ts'
 
 /**
  * @Description: 查询支出标签
  * @Author: xmasuhai
  * @Date: 2026-12-18 19:49:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 13:47:30
+ * @LastEditTime: 2026-12-20 15:58:14
  * @FilePath: src/mock/mockTagIndexExpenses.ts
  */
 export const mockTagIndexExpenses: ApiMock<{ resources: PickedTag[]; mock: boolean }> = (
@@ -18,7 +18,7 @@ export const mockTagIndexExpenses: ApiMock<{ resources: PickedTag[]; mock: boole
     200,
     {
       mock: true,
-      resources: tagFaker({ n: 21, kind: config?.params?.kind }),
+      resources: createFakeTags({ n: 21, kind: config?.params?.kind }),
     },
   ]
 }

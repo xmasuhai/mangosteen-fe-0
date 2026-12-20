@@ -1,6 +1,6 @@
 import { defineMock } from 'vite-plugin-mock-dev-server'
 import { withApiPrefix } from '@/mock/withApiPrefix.ts'
-import type { Resources, PickedTag } from '@/global'
+import type { Resources, PickedTag, TabKind } from '@/global'
 import type { ResponseParams } from '@/mock/mockType'
 import { createItemsMockResponse } from '@/mock/fake/tagFaker.ts'
 
@@ -10,7 +10,7 @@ import { createItemsMockResponse } from '@/mock/fake/tagFaker.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-20 15:00:59
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 15:53:28
+ * @LastEditTime: 2026-12-20 16:10:57
  * @FilePath: src/mock/tags.mock.ts
  */
 export default defineMock([
@@ -21,11 +21,14 @@ export default defineMock([
     delay: 1800,
     validator: (request) => request.query.kind === 'expenses',
     body({ query }: ResponseParams): Resources<PickedTag> {
-      return createItemsMockResponse({
-        count: 16,
-        perPage: 16,
-        page: Number.parseInt(query.page ?? '1', 10) || 1,
-      })
+      return createItemsMockResponse(
+        {
+          count: 16,
+          perPage: 16,
+          page: Number.parseInt(query.page ?? '1', 10) || 1,
+        },
+        query.kind as TabKind,
+      )
     },
   },
   {
@@ -35,11 +38,14 @@ export default defineMock([
     delay: 1800,
     validator: (request) => request.query.kind === 'incomes',
     body({ query }: ResponseParams): Resources<PickedTag> {
-      return createItemsMockResponse({
-        count: 56,
-        perPage: 56,
-        page: Number.parseInt(query.page ?? '1', 10) || 1,
-      })
+      return createItemsMockResponse(
+        {
+          count: 56,
+          perPage: 56,
+          page: Number.parseInt(query.page ?? '1', 10) || 1,
+        },
+        query.kind as TabKind,
+      )
     },
   },
 ])
