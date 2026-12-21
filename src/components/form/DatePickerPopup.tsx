@@ -32,25 +32,28 @@ export const DatePickerPopup = defineComponent({
       // [2026, 10, 22] -> '2026-10-22'
       set: (value: string[]) => value.join('-'),
     })
+
     const confirmDate = ({ selectedValues }: { selectedValues: string[] }) => {
       lastDateStrRef.value = selectedValues.join('-') // '2026-10-22'
       getDateStrArrayTransfer.value = selectedValues // [2026, 10, 22]
       popupVisible.value = false
     }
+
     const cancelDate = (e: MouseEvent) => {
       e?.preventDefault?.()
       e?.stopPropagation?.()
       getDateStrArrayTransfer.value = lastDateStrRef.value.split('-') // [2026, 10, 22]
       popupVisible.value = false
     }
+
     return () => (
       <Popup
         position="bottom"
         round
+        destroy-on-close
         close-on-click-overlay={_props.ifCloseOnClickOverlay}
         onClickOverlay={cancelDate}
-        v-model:show={popupVisible.value}
-        onClose={cancelDate}>
+        v-model:show={popupVisible.value}>
         <DatePicker
           title={_props.title}
           v-model={getDateStrArrayTransfer.value}

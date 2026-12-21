@@ -30,6 +30,7 @@ export const ItemCreate = defineComponent({
     const onSubmit = () => {
       console.log('onSubmit_______________________')
       console.log(formComp.value)
+      console.log(new Date(happenedAtRef.value).toISOString())
       console.log('_______________________onSubmit')
     }
 
