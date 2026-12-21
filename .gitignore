@@ -46,6 +46,7 @@ __screenshots__/
 .agents
 .junie
 .claude
+.kilo
 !/.junie/plans/*
 /.aicodequalityrisk/
 .aider-desk
