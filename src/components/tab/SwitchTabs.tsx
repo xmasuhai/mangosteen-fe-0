@@ -1,8 +1,8 @@
-import { useScroll } from '@vueuse/core'
-import { defineComponent, nextTick, ref, watch, type PropType } from 'vue'
+import { defineComponent, type PropType, computed } from 'vue'
 import { ItemTab } from '@/components/tab/ItemTab.tsx'
 import { cn } from 'cn'
 import { genDefaultSlotTabs } from '@/components/tab/genDefaultSlotTabs.ts'
+import { useKeepScrollPosition } from '@/hooks/useKeepScrollPosition.ts'
 
 /**
  * @Description: 切换标签Tab列表组件
@@ -11,7 +11,7 @@ import { genDefaultSlotTabs } from '@/components/tab/genDefaultSlotTabs.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 17:39:38
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-21 13:58:56
+ * @LastEditTime: 2026-12-21 14:38:50
  * @FilePath: src/components/tab/SwitchTabs.tsx
  */
 export const SwitchTabs = defineComponent({
@@ -20,28 +20,13 @@ export const SwitchTabs = defineComponent({
     selectedTabId: { type: [String, Number] as PropType<string | number> },
     ifForceUpdateContent: { type: Boolean as PropType<boolean>, default: false },
   },
-  emits: [
-    // 由点击事件触发
-    'update:selectedTabId',
-  ],
+  emits: ['update:selectedTabId'],
   setup(_props, _ctx) {
-    const scrollContainer = ref<HTMLElement>()
-    const { y } = useScroll(scrollContainer)
-    const scrollPositions = new Map<string | number, number>()
+    useKeepScrollPosition({
+      selectedTabIdRef: computed(() => _props.selectedTabId),
+      scrollContainerStr: 'scrollContainer',
+    })
 
-    watch(
-      () => _props.selectedTabId,
-      (selectedTabId, previousTabId) => {
-        if (previousTabId !== undefined) {
-          scrollPositions.set(previousTabId, scrollContainer.value?.scrollTop ?? y.value)
-        }
-
-        void nextTick(() => {
-          y.value = selectedTabId === undefined ? 0 : (scrollPositions.get(selectedTabId) ?? 0)
-        })
-      },
-      { flush: 'pre' },
-    )
     const selectedClass = (tabId: string) =>
       _props.selectedTabId === tabId
         ? cn(
@@ -49,6 +34,7 @@ export const SwitchTabs = defineComponent({
             `after:(content-[""] block absolute bottom-0 left-0 w-full h-4px bg-[var(--tabs-indicator-bg)])`,
           )
         : ''
+
     const onSwitchTab = (tabId: string) => {
       _ctx.emit('update:selectedTabId', tabId)
     }
@@ -92,7 +78,7 @@ export const SwitchTabs = defineComponent({
 
       return (
         <div
-          ref={scrollContainer}
+          ref="scrollContainer"
           class="scrollbar-hide relative min-h-0 shrink-1 grow-1 overflow-auto">
           {/* 切换标签导航 */}
           <nav class="sticky top-0 left-0 z-1 bg-[var(--navbar-bg-end)]">
