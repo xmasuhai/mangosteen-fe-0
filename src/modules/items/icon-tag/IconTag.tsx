@@ -30,9 +30,13 @@ export const IconTag = defineComponent({
             'flex items-center justify-center',
             'where:(size-[48px] rounded-[50%]) text-[24px]',
             'where:(b-1 b-solid b-[var(--tag-bg)] bg-[var(--item-tag-bg)])',
-            _props.selectedTagId === _props.tagId ? 'b-[var(--main)] b-1.5' : 'b-[var(--main)]/20',
+            _props.selectedTagId === _props.tagId ? 'b-[var(--main)] b-2.5' : 'b-[var(--main)]/20',
           )}>
-          {_props.tagSign ?? _ctx.slots?.default?.()}
+          <span class={cn(
+            _props.selectedTagId === _props.tagId ? 'jello' : '',
+          )}>
+            {_props.tagSign ?? _ctx.slots?.default?.()}
+          </span>
         </div>
         <div
           class={cn(
