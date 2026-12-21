@@ -7,6 +7,7 @@ import { InputPad } from '@/modules/items/InputPad.tsx'
 import { cn } from 'cn'
 import { type ItemTabTag } from '@/modules/items/icon-tag/IconTagList.tsx'
 import { IconTagTabContent } from '@/modules/items/icon-tag/IconTagTabContent.tsx'
+import type { TabKind } from '@/global'
 
 /**
  * @Description: 记一笔
@@ -14,13 +15,13 @@ import { IconTagTabContent } from '@/modules/items/icon-tag/IconTagTabContent.ts
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 16:00:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-21 11:56:48
+ * @LastEditTime: 2026-12-21 12:08:41
  * @FilePath: src/views/ItemCreate.tsx
  */
 export const ItemCreate = defineComponent({
   name: 'ItemCreate',
   setup(/* _props, _ctx */) {
-    const kindRef = ref('expenses')
+    const kindRef = ref<TabKind>('expenses')
     const currentSelectedTagId = ref<number>()
 
     type PickedItemTabTag = Pick<ItemTabTag, 'tabId' | 'tabName'>
@@ -52,6 +53,7 @@ export const ItemCreate = defineComponent({
                   <ItemTab key={itemTab.tabId} tabId={itemTab.tabId} tabName={itemTab.tabName}>
                     <IconTagTabContent
                       v-model:selectedTagId={currentSelectedTagId.value}
+                      currentKind={kindRef.value}
                       kind={itemTab.tabId}
                       tabName={itemTab.tabName}
                     />

@@ -1,4 +1,4 @@
-import { computed, defineComponent, onMounted, type PropType, useModel } from 'vue'
+import { computed, defineComponent, type PropType, useModel, watchEffect } from 'vue'
 import { IconTagList } from '@/modules/items/icon-tag/IconTagList.tsx'
 import { BarButton } from '@/components/BarButton.tsx'
 import type { PickedTag, Resources, TabKind } from '@/global'
@@ -12,13 +12,14 @@ import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.t
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-20 22:50:25
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-21 11:57:00
+ * @LastEditTime: 2026-12-21 12:09:30
  * @FilePath: src/modules/items/icon-tag/IconTagTabContent.tsx
  */
 export const IconTagTabContent = defineComponent({
   name: 'IconTagTabContent',
   props: {
     kind: { type: String as PropType<TabKind>, required: true, default: 'expenses' },
+    currentKind: { type: String as PropType<TabKind>, required: true, default: 'expenses' },
     tabName: { type: String as PropType<string>, required: true, default: '支出' },
     selectedTagId: { type: Number as PropType<number> },
   },
@@ -42,7 +43,10 @@ export const IconTagTabContent = defineComponent({
       ifHasMore: ifHasMore,
     }))
 
-    onMounted(() => {
+    watchEffect(() => {
+      if (_props.currentKind !== _props.kind) {
+        return
+      }
       _ctx.emit('update:selectedTagId', tags.value?.[0]?.id)
     })
 
