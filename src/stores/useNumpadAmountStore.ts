@@ -64,7 +64,7 @@ export const useNumpadAmountStore = defineStore('numpadAmount', () => {
         check: () => amountRef.value.replace('.', '').length >= 10,
         action: () => {
           inputText = ''
-          emit({ type: 'warning', position: 'bottom', message: '输入的数字长度不支持超过10位' })
+          emit({ type: 'warning', position: 'top', message: '输入的数字长度不支持超过10位' })
         },
       },
     ]

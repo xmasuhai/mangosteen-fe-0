@@ -1,12 +1,12 @@
-import { defineComponent, onBeforeUnmount } from 'vue'
+import { defineComponent } from 'vue'
 import s from '@/modules/items/Numpad.module.scss'
 import { cn } from 'cn'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
-import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
 import { numberLimitListener } from '@/modules/items/itemEvents.ts'
 import { useNumpadButtons } from '@/modules/items/useNumpadButtons.tsx'
 import { useNumpadAmountStore } from '@/stores/useNumpadAmountStore';
 import { storeToRefs } from 'pinia';
+import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle';
 
 /**
  * @Description: 数字键盘
@@ -20,12 +20,7 @@ export const Numpad = defineComponent({
   name: 'Numpad',
   emits: ['update:amount', 'submit'],
   setup(_props, _ctx) {
-    const { on, off } = useGlobalHintsBus()
-    const unsubscribe = on(numberLimitListener)
-    onBeforeUnmount(() => {
-      off(numberLimitListener)
-      unsubscribe()
-    })
+    useEventWithCompLifeCycle(numberLimitListener)
 
     const { amountRef } = storeToRefs(useNumpadAmountStore())
     const handleClickSubmit = () => {
