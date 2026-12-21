@@ -17,11 +17,13 @@
 export class DateTime {
   readonly #date: Date = new Date()
   constructor(date: string | Date = new Date()) {
-    if (typeof date === 'string') { this.#date = new Date(date) }
-    else {
+    if (typeof date === 'string') {
+      this.#date = new Date(date)
+    } else {
       this.#date = date ?? new Date()
     }
   }
+
   format(pattern: string = 'YYYY-MM-DD') {
     // YYYY
     const year = this.#date.getFullYear()
@@ -48,6 +50,13 @@ export class DateTime {
         .replace(/ss/g, second.toString().padStart(2, '0'))
         .replace(/sss/g, millisecond.toString().padStart(3, '0'))
     )
+  }
+  genDateStr(defaultDateValue: Date = new Date()): string {
+    return [
+    `${defaultDateValue.getFullYear()}`,
+    `${defaultDateValue.getMonth() + 1}`,
+    `${defaultDateValue.getDate()}`,
+  ].join('-')
   }
   getOriginDate() {
     return new DateTime(this.#date)

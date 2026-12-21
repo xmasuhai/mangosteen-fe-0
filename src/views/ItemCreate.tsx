@@ -8,7 +8,7 @@ import { cn } from 'cn'
 import { type ItemTabTag } from '@/modules/items/icon-tag/IconTagList.tsx'
 import { IconTagTabContent } from '@/modules/items/icon-tag/IconTagTabContent.tsx'
 import type { TabKind } from '@/global'
-import { genDateStr } from '@/const/genDateStr';
+import { DateTime } from '@/shared/dateTime';
 
 /**
  * @Description: 记一笔
@@ -24,9 +24,9 @@ export const ItemCreate = defineComponent({
   setup(/* _props, _ctx */) {
     const kindRef = ref<TabKind>('expenses')
     const selectedTagIdRef = ref<number>()
-    const happenAtRef = ref<string>(genDateStr())
+    const happenedAtRef = ref<string>(new DateTime().format())
     const amountRef = ref<number>(0)
-    const formComp = computed(() => [kindRef.value, selectedTagIdRef.value, happenAtRef.value, amountRef.value])
+    const formComp = computed(() => [kindRef.value, selectedTagIdRef.value, happenedAtRef.value, amountRef.value])
     const onSubmit = () => {
       console.log('onSubmit_______________________')
       console.log(formComp.value)
@@ -73,7 +73,7 @@ export const ItemCreate = defineComponent({
               <section class="w-full shrink-0 grow-0">
                 <InputPad
                   onSubmit={onSubmit}
-                  v-model:happenAt={happenAtRef.value}
+                  v-model:happenedAt={happenedAtRef.value}
                   v-model:amount={amountRef.value} />
               </section>
             </div>

@@ -2,6 +2,7 @@ import { defineComponent, useModel, type PropType } from 'vue'
 import { AmountNumberOutput } from '@/modules/items/AmountNumberOutput.tsx'
 import { Numpad } from '@/modules/items/Numpad.tsx'
 import { DateInput } from '@/modules/items/DateInput.tsx'
+import { DateTime } from '@/shared/dateTime';
 
 /**
  * @Description: 输入键盘组件
@@ -14,25 +15,25 @@ import { DateInput } from '@/modules/items/DateInput.tsx'
 export const InputPad = defineComponent({
   name: 'InputPad',
   props: {
-    happenAt: { type: String as PropType<string>, default: '', },
+    happenedAt: { type: String as PropType<string>, default: new DateTime().genDateStr(), },
     amount: { type: Number as PropType<number>, default: 0, },
   },
-  emits: ['update:happenAt', 'update:amount', 'submit'],
+  emits: ['update:happenedAt', 'update:amount', 'submit'],
   setup(_props, _ctx) {
-    const happenAtValue = useModel(_props, 'happenAt')
-    const amountValue = useModel(_props, 'amount')
+    const happenedAt = useModel(_props, 'happenedAt')
+    const amount = useModel(_props, 'amount')
     return () => (
       <>
         {/* 日期输入、金额显示 */}
         <div class="flex justify-between items-center min-h-69px py-1em b-t-[var(--pad-border-color)] b-t-1">
           <DateInput
-            v-model:happenAt={happenAtValue.value} />
+            v-model:happenedAt={happenedAt.value} />
           <AmountNumberOutput class="mr-4" />
         </div>
         {/* 数字键盘 */}
         <Numpad
           onSubmit={() => _ctx.emit('submit')}
-          v-model:amount={amountValue.value} />
+          v-model:amount={amount.value} />
       </>
     )
   },

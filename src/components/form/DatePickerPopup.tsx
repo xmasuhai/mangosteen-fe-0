@@ -1,7 +1,6 @@
 import { defineComponent, type PropType, ref, useModel } from 'vue'
 import { DatePicker, Popup } from 'vant'
 import { DateTime } from '@/shared/dateTime.ts'
-import { genDateStr } from '@/const/genDateStr.ts'
 
 /**
  * @Description: 弹出日期选择器组件
@@ -16,12 +15,12 @@ export const DatePickerPopup = defineComponent({
   props: {
     title: { type: String as PropType<string>, default: '选择年月日' },
     popupVisible: { type: Boolean as PropType<boolean>, default: false },
-    dateStr: { type: String as PropType<string>, default: () => genDateStr() },
+    dateStr: { type: String as PropType<string>, default: () => new DateTime().genDateStr() },
     ifCloseOnClickOverlay: { type: Boolean as PropType<boolean>, default: true },
   },
   emits: ['update:popupVisible', 'update:dateStr'],
   setup(_props,/* _ctx */) {
-    const lastDateStrRef = ref<string>(_props.dateStr ?? genDateStr())
+    const lastDateStrRef = ref<string>(_props.dateStr ?? new DateTime().genDateStr())
     const [minDate, maxDate] = [
       new DateTime(new Date()).add(-1, 'year').getRawDate(),
       new DateTime(new Date()).add(1, 'year').getRawDate(),
