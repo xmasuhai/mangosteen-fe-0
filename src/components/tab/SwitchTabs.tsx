@@ -10,15 +10,14 @@ import { genDefaultSlotTabs } from '@/components/tab/genDefaultSlotTabs.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 17:39:38
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-21 10:36:34
+ * @LastEditTime: 2026-12-21 12:53:08
  * @FilePath: src/components/tab/SwitchTabs.tsx
  */
 export const SwitchTabs = defineComponent({
   name: 'SwitchTabs',
   props: {
-    selectedTabId: {
-      type: String as PropType<string>,
-    },
+    selectedTabId: { type: [String, Number] as PropType<string | number> },
+    ifForceUpdateContent: { type: Boolean as PropType<boolean>, default: false },
   },
   emits: [
     // 由点击事件触发
@@ -50,6 +49,29 @@ export const SwitchTabs = defineComponent({
         throw new Error(`SwitchTabs: 子组件必须是 ItemTab 组件，且必须有 tabId 和 tabName 属性`)
       }
 
+      // 同时存在 ItemTab，使用样式隐藏非选中的
+      const unforcedUpdatedSlot = (
+        <>
+          {defaultSlotTabs.map((slot) => (
+            <section
+              {...(_props.ifForceUpdateContent && { key: _props.selectedTabId })}
+              v-show={slot.props?.tabId === _props.selectedTabId}
+              class="scrollbar-hide overflow-auto">
+              {slot}
+            </section>
+          ))}
+        </>
+      )
+
+      // 只渲染选中的
+      const forcedUpdatedSlot = (
+        <section
+          {...(_props.ifForceUpdateContent && { key: _props.selectedTabId })}
+          class="scrollbar-hide overflow-auto">
+          {defaultSlotTabs.find((slot) => slot.props?.tabId === _props.selectedTabId)}
+        </section>
+      )
+
       return (
         <div class="scrollbar-hide relative shrink-1 grow-1 overflow-auto">
           {/* 切换标签导航 */}
@@ -70,9 +92,7 @@ export const SwitchTabs = defineComponent({
           </nav>
 
           {/* 标签内容-插槽-数组 */}
-          <section class="scrollbar-hide overflow-auto">
-            {defaultSlotTabs.find((slot) => slot.props?.tabId === _props.selectedTabId)}
-          </section>
+          {_props.ifForceUpdateContent ? forcedUpdatedSlot : unforcedUpdatedSlot}
         </div>
       )
     }
