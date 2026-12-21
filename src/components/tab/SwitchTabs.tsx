@@ -11,7 +11,7 @@ import { useKeepScrollPosition } from '@/hooks/useKeepScrollPosition.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 17:39:38
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-21 14:38:50
+ * @LastEditTime: 2026-12-21 14:51:15
  * @FilePath: src/components/tab/SwitchTabs.tsx
  */
 export const SwitchTabs = defineComponent({
@@ -22,7 +22,7 @@ export const SwitchTabs = defineComponent({
   },
   emits: ['update:selectedTabId'],
   setup(_props, _ctx) {
-    useKeepScrollPosition({
+    const { scrollContainerStr } = useKeepScrollPosition({
       selectedTabIdRef: computed(() => _props.selectedTabId),
       scrollContainerStr: 'scrollContainer',
     })
@@ -78,7 +78,7 @@ export const SwitchTabs = defineComponent({
 
       return (
         <div
-          ref="scrollContainer"
+          ref={scrollContainerStr}
           class="scrollbar-hide relative min-h-0 shrink-1 grow-1 overflow-auto">
           {/* 切换标签导航 */}
           <nav class="sticky top-0 left-0 z-1 bg-[var(--navbar-bg-end)]">

@@ -8,15 +8,16 @@ type ScrollConfig = {
 
 /**
  * @Description: 保持滚动位置
+ * @Description: 暂时只支持 y 方向滚动位置
  * @Author: xmasuhai
  * @Date: 2026-12-21 14:12:20
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-21 14:36:27
+ * @LastEditTime: 2026-12-21 14:53:20
  * @FilePath: src/hooks/useKeepScrollPosition.ts
  */
 export const useKeepScrollPosition = ({ selectedTabIdRef, scrollContainerStr }: ScrollConfig) => {
   if (!selectedTabIdRef?.value) {
-    return
+    throw new Error('请提供正确类型和数值的参数')
   }
   const scrollContainer = useTemplateRef<HTMLElement>(scrollContainerStr)
   const { y, isScrolling } = useScroll(scrollContainer)
@@ -38,6 +39,7 @@ export const useKeepScrollPosition = ({ selectedTabIdRef, scrollContainerStr }: 
 
   return {
     scrollContainer,
+    scrollContainerStr,
     yRef: y,
     isScrollingRef: isScrolling,
   }
