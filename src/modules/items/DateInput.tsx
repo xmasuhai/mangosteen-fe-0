@@ -1,4 +1,4 @@
-import { defineComponent, ref } from 'vue'
+import { defineComponent, ref, useModel, type PropType } from 'vue'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { DatePickerPopup } from '@/components/form/DatePickerPopup.tsx'
 import { genDateStr } from '@/const/genDateStr.ts'
@@ -13,9 +13,13 @@ import { genDateStr } from '@/const/genDateStr.ts'
  */
 export const DateInput = defineComponent({
   name: 'DateInput',
-  setup(/* _props, _ctx */) {
+  props: {
+    happenAt: { type: String as PropType<string>, default: genDateStr(), },
+  },
+  emits: ['update:happenAt'],
+  setup(_props, _ctx) {
     const datePickerVisibleRef = ref(false)
-    const currentDateStrRef = ref<string>(genDateStr())
+    const happenAtValue = useModel(_props, 'happenAt')
     const toggleDatePicker = () => {
       datePickerVisibleRef.value = !datePickerVisibleRef.value
     }
@@ -23,10 +27,10 @@ export const DateInput = defineComponent({
       <span class="flex justify-start items-center">
         <SvgIcon onClick={toggleDatePicker} name="date" class="size-2em mx-1 fill-[var(--main)]" />
         <span class="animation-rainbow text-14px font-mono color-[var(--vp-c-brand-next)]">
-          <span onClick={toggleDatePicker}>{currentDateStrRef.value}</span>
+          <span onClick={toggleDatePicker}>{_props.happenAt}</span>
           <DatePickerPopup
             v-model:popupVisible={datePickerVisibleRef.value}
-            v-model:dateStr={currentDateStrRef.value}
+            v-model:dateStr={happenAtValue.value}
           />
         </span>
       </span>

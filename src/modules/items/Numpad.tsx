@@ -5,6 +5,8 @@ import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
 import { numberLimitListener } from '@/modules/items/itemEvents.ts'
 import { useNumpadButtons } from '@/modules/items/useNumpadButtons.tsx'
+import { useNumpadAmountStore } from '@/stores/useNumpadAmountStore';
+import { storeToRefs } from 'pinia';
 
 /**
  * @Description: 数字键盘
@@ -15,17 +17,24 @@ import { useNumpadButtons } from '@/modules/items/useNumpadButtons.tsx'
  * @FilePath: src/modules/items/Numpad.tsx
  */
 export const Numpad = defineComponent({
-  // eslint-disable-next-line vue/multi-word-component-names
   name: 'Numpad',
-  setup(/* _props, _ctx */) {
+  emits: ['update:amount', 'submit'],
+  setup(_props, _ctx) {
     const { on, off } = useGlobalHintsBus()
     const unsubscribe = on(numberLimitListener)
     onBeforeUnmount(() => {
       off(numberLimitListener)
       unsubscribe()
     })
+
+    const { amountRef } = storeToRefs(useNumpadAmountStore())
+    const handleClickSubmit = () => {
+      _ctx.emit('update:amount', Number(amountRef.value))
+      _ctx.emit('submit')
+    }
+
     const numberSizeClass = (text: string) => (/[0-9|dot]/g.test(text) ? cn('text-18px') : '')
-    const { numpadButtons } = useNumpadButtons()
+    const { numpadButtons } = useNumpadButtons(handleClickSubmit)
     return () => (
       <div
         class={cn(

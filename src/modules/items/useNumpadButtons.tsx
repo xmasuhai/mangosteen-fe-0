@@ -26,7 +26,7 @@ type ButtonItem<T extends boolean = boolean> = {
  * @LastEditTime: 2026-11-05 18:28:52
  * @FilePath: src/modules/items/useNumpadButtons.tsx
  */
-export const useNumpadButtons = () => {
+export const useNumpadButtons = (submitHandler: () => void) => {
   const { appendText, clearText, backspaceText } = useNumpadAmountStore()
   const numpadButtons: ButtonItem[] = [
     { id: '1', text: '1', onClick: () => appendText('1') },
@@ -51,6 +51,7 @@ export const useNumpadButtons = () => {
       id: 'submit',
       text: '提交',
       onClick: () => {
+        submitHandler?.()
         clearText()
       },
       extraClass: cn('bg-[var(--pad-submit-button-bg-color)] text-[var(--button-text-color)]'),

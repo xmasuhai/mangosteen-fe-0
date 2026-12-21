@@ -8,6 +8,7 @@ import { cn } from 'cn'
 import { type ItemTabTag } from '@/modules/items/icon-tag/IconTagList.tsx'
 import { IconTagTabContent } from '@/modules/items/icon-tag/IconTagTabContent.tsx'
 import type { TabKind } from '@/global'
+import { genDateStr } from '@/const/genDateStr';
 
 /**
  * @Description: 记一笔
@@ -22,7 +23,15 @@ export const ItemCreate = defineComponent({
   name: 'ItemCreate',
   setup(/* _props, _ctx */) {
     const kindRef = ref<TabKind>('expenses')
-    const currentSelectedTagId = ref<number>()
+    const selectedTagIdRef = ref<number>()
+    const happenAtRef = ref<string>(genDateStr())
+    const amountRef = ref<number>(0)
+    const formComp = computed(() => [kindRef.value, selectedTagIdRef.value, happenAtRef.value, amountRef.value])
+    const onSubmit = () => {
+      console.log('onSubmit_______________________')
+      console.log(formComp.value)
+      console.log('_______________________onSubmit')
+    }
 
     type PickedItemTabTag = Pick<ItemTabTag, 'tabId' | 'tabName'>
     /** 将标签列表请求数据缓存到计算属性中 */
@@ -52,7 +61,7 @@ export const ItemCreate = defineComponent({
                 {itemTabList.value.map((itemTab) => (
                   <ItemTab key={itemTab.tabId} tabId={itemTab.tabId} tabName={itemTab.tabName}>
                     <IconTagTabContent
-                      v-model:selectedTagId={currentSelectedTagId.value}
+                      v-model:selectedTagId={selectedTagIdRef.value}
                       currentKind={kindRef.value}
                       kind={itemTab.tabId}
                       tabName={itemTab.tabName}
@@ -62,7 +71,10 @@ export const ItemCreate = defineComponent({
               </SwitchTabs>
 
               <section class="w-full shrink-0 grow-0">
-                <InputPad />
+                <InputPad
+                  onSubmit={onSubmit}
+                  v-model:happenAt={happenAtRef.value}
+                  v-model:amount={amountRef.value} />
               </section>
             </div>
           ),
