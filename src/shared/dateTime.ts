@@ -16,8 +16,11 @@
  */
 export class DateTime {
   readonly #date: Date = new Date()
-  constructor(date = new Date()) {
-    this.#date = date
+  constructor(date: string | Date = new Date()) {
+    if (typeof date === 'string') { this.#date = new Date(date) }
+    else {
+      this.#date = date ?? new Date()
+    }
   }
   format(pattern: string = 'YYYY-MM-DD') {
     // YYYY
