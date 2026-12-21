@@ -1,6 +1,10 @@
-import { defineComponent, type PropType, useModel } from 'vue'
-import { IconTagList, type ItemTabTag } from '@/modules/items/icon-tag/IconTagList.tsx'
+import { computed, defineComponent, onMounted, type PropType, useModel } from 'vue'
+import { IconTagList } from '@/modules/items/icon-tag/IconTagList.tsx'
 import { BarButton } from '@/components/BarButton.tsx'
+import type { PickedTag, Resources, TabKind } from '@/global'
+import { useTags } from '@/modules/items/useTags.ts'
+import { requestApiV1 } from '@/shared/request/HttpClient.ts'
+import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
 
 /**
  * @Description: 图标Tab内容组件
@@ -8,27 +12,48 @@ import { BarButton } from '@/components/BarButton.tsx'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-20 22:50:25
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-21 10:31:47
+ * @LastEditTime: 2026-12-21 11:57:00
  * @FilePath: src/modules/items/icon-tag/IconTagTabContent.tsx
  */
 export const IconTagTabContent = defineComponent({
   name: 'IconTagTabContent',
   props: {
-    itemTab: { type: Object as PropType<ItemTabTag>, required: true },
+    kind: { type: String as PropType<TabKind>, required: true, default: 'expenses' },
+    tabName: { type: String as PropType<string>, required: true, default: '支出' },
     selectedTagId: { type: Number as PropType<number> },
   },
   emits: ['update:selectedTagId'],
   setup(_props, _ctx) {
     const selectedTagId = useModel(_props, 'selectedTagId')
 
+    const { tags, fetchTag, ifHasMore } = useTags((page) =>
+      requestApiV1.get<Resources<PickedTag>>('/tags', {
+        kind: _props.kind,
+        page: page + 1,
+        ...genGetMockApiSearchParams({ _mock: 'tagIndex' }, false),
+      }),
+    )
+
+    const itemTab = computed(() => ({
+      tabId: _props.kind,
+      tabName: _props.tabName,
+      tagList: tags.value,
+      fetcher: fetchTag,
+      ifHasMore: ifHasMore,
+    }))
+
+    onMounted(() => {
+      _ctx.emit('update:selectedTagId', tags.value?.[0]?.id)
+    })
+
     return () => (
       <>
-        <IconTagList v-model:selectedTagId={selectedTagId.value} itemTab={_props.itemTab} />
+        <IconTagList v-model:selectedTagId={selectedTagId.value} itemTab={itemTab.value} />
         <div class="m-t-[.5em] m-b-[1.5em] flex max-w-[100%] justify-center">
           <BarButton
-            text={_props.itemTab.ifHasMore.value ? '加载更多' : '没有更多'}
-            disabled={!_props.itemTab.ifHasMore.value}
-            onClick={_props.itemTab.fetcher}
+            text={ifHasMore.value ? '加载更多' : '没有更多'}
+            disabled={!ifHasMore.value}
+            onClick={fetchTag}
             class="m-x-[2em] w-[8em]"
           />
         </div>

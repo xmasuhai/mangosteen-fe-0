@@ -1,14 +1,10 @@
-import { computed, defineComponent, ref, watchEffect, type ComputedRef } from 'vue'
+import { computed, defineComponent, ref, type ComputedRef } from 'vue'
 import { MainLayout } from '@/components/layout/MainLayout.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { SwitchTabs } from '@/components/tab/SwitchTabs.tsx'
 import { ItemTab } from '@/components/tab/ItemTab.tsx'
 import { InputPad } from '@/modules/items/InputPad.tsx'
 import { cn } from 'cn'
-import { requestApiV1 } from '@/shared/request/HttpClient.ts'
-import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
-import type { PickedTag, Resources } from '@/global'
-import { useTags } from '@/modules/items/useTags.ts'
 import { type ItemTabTag } from '@/modules/items/icon-tag/IconTagList.tsx'
 import { IconTagTabContent } from '@/modules/items/icon-tag/IconTagTabContent.tsx'
 
@@ -18,7 +14,7 @@ import { IconTagTabContent } from '@/modules/items/icon-tag/IconTagTabContent.ts
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 16:00:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-21 10:47:02
+ * @LastEditTime: 2026-12-21 11:56:48
  * @FilePath: src/views/ItemCreate.tsx
  */
 export const ItemCreate = defineComponent({
@@ -26,56 +22,23 @@ export const ItemCreate = defineComponent({
   setup(/* _props, _ctx */) {
     const kindRef = ref('expenses')
     const currentSelectedTagId = ref<number>()
-    const {
-      tags: expensesTags,
-      fetchTag: fetchExpensesTag,
-      ifHasMore: ifHasMoreExpensesTag,
-    } = useTags((page) =>
-      requestApiV1.get<Resources<PickedTag>>('/tags', {
-        kind: 'expenses',
-        page: page + 1,
-        ...genGetMockApiSearchParams({ _mock: 'tagIndexExpenses' }, false),
-      }),
-    )
-    const {
-      tags: incomesTags,
-      fetchTag: fetchIncomesTag,
-      ifHasMore: ifHasMoreIncomesTag,
-    } = useTags((page) =>
-      requestApiV1.get<Resources<PickedTag>>('/tags', {
-        kind: 'incomes',
-        page: page + 1,
-        ...genGetMockApiSearchParams({ _mock: 'tagIndexIncomes' }, false),
-      }),
-    )
+
+    type PickedItemTabTag = Pick<ItemTabTag, 'tabId' | 'tabName'>
     /** 将标签列表请求数据缓存到计算属性中 */
-    const itemTabList: ComputedRef<ItemTabTag[]> = computed(
+    const itemTabList: ComputedRef<PickedItemTabTag[]> = computed(
       () =>
         [
           {
             tabId: 'expenses',
             tabName: '支出',
-            tagList: expensesTags.value,
-            fetcher: fetchExpensesTag,
-            ifHasMore: ifHasMoreExpensesTag,
           },
           {
             tabId: 'incomes',
             tabName: '收入',
-            tagList: incomesTags.value,
-            fetcher: fetchIncomesTag,
-            ifHasMore: ifHasMoreIncomesTag,
           },
-        ] satisfies ItemTabTag[],
+        ] satisfies PickedItemTabTag[],
     )
-    watchEffect(() => {
-      if (kindRef.value === 'expenses') {
-        currentSelectedTagId.value = expensesTags.value?.[0]?.id
-      }
-      if (kindRef.value === 'incomes') {
-        currentSelectedTagId.value = incomesTags.value?.[0]?.id
-      }
-    })
+
     return () => (
       <MainLayout>
         {{
@@ -89,7 +52,8 @@ export const ItemCreate = defineComponent({
                   <ItemTab key={itemTab.tabId} tabId={itemTab.tabId} tabName={itemTab.tabName}>
                     <IconTagTabContent
                       v-model:selectedTagId={currentSelectedTagId.value}
-                      itemTab={itemTab}
+                      kind={itemTab.tabId}
+                      tabName={itemTab.tabName}
                     />
                   </ItemTab>
                 ))}
