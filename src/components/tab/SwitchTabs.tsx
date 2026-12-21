@@ -9,8 +9,8 @@ import { genDefaultSlotTabs } from '@/components/tab/genDefaultSlotTabs.ts'
  * @Description: 拿到默认插槽的子组件数组，遍历判断是否为 ItemTab 或是 'v-fgt'，递归拍平返回子组件数组并渲染 defaultSlotTabs
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 17:39:38
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-11-04 21:10:20
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-21 10:36:34
  * @FilePath: src/components/tab/SwitchTabs.tsx
  */
 export const SwitchTabs = defineComponent({
@@ -51,15 +51,15 @@ export const SwitchTabs = defineComponent({
       }
 
       return (
-        <div class="grow-1 shrink-1 overflow-auto scrollbar-hide relative">
+        <div class="scrollbar-hide relative shrink-1 grow-1 overflow-auto">
           {/* 切换标签导航 */}
-          <nav class="sticky left-0 top-0 z-1 bg-[var(--navbar-bg-end)]">
-            <menu class="flex justify-start items-center text-color-[var(--navbar-text-color)]">
+          <nav class="sticky top-0 left-0 z-1 bg-[var(--navbar-bg-end)]">
+            <menu class="text-color-[var(--navbar-text-color)] flex items-center justify-start">
               {defaultSlotTabs.map((slot, index) => (
                 <li
                   key={`${index}-${slot?.props?.tabId}`}
                   class={cn(
-                    'where:(text-center grow-1 shrink-0 px-1em py-12px)',
+                    'where:(text-center px-1em py-12px) shrink-0 grow-1',
                     selectedClass(slot?.props?.tabId),
                   )}
                   onClick={() => onSwitchTab(slot?.props?.tabId)}>
@@ -70,7 +70,7 @@ export const SwitchTabs = defineComponent({
           </nav>
 
           {/* 标签内容-插槽-数组 */}
-          <section class="overflow-auto scrollbar-hide">
+          <section class="scrollbar-hide overflow-auto">
             {defaultSlotTabs.find((slot) => slot.props?.tabId === _props.selectedTabId)}
           </section>
         </div>

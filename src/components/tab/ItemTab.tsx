@@ -9,10 +9,11 @@ interface ItemTabProps {
 
 /**
  * @Description: 切换标签Tab组件
+ * @Description: 可自定义组件标签，可传参为组件，默认为为 div
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 19:14:35
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 11:53:22
+ * @LastEditTime: 2026-12-21 10:34:05
  * @FilePath: src/components/tab/ItemTab.tsx
  */
 export const ItemTab = defineComponent<ItemTabProps>({

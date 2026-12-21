@@ -4,10 +4,11 @@ import { BarButton } from '@/components/BarButton.tsx'
 
 /**
  * @Description: 图标Tab内容组件
+ * @Description: 包含 图标列表 和 加载更多按钮
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-20 22:50:25
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 23:00:12
+ * @LastEditTime: 2026-12-21 10:31:47
  * @FilePath: src/modules/items/icon-tag/IconTagTabContent.tsx
  */
 export const IconTagTabContent = defineComponent({

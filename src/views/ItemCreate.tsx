@@ -14,10 +14,11 @@ import { IconTagTabContent } from '@/modules/items/icon-tag/IconTagTabContent.ts
 
 /**
  * @Description: 记一笔
+ * @Description: 包含 tab（导航和内容） 和 输入面板
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 16:00:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 23:01:57
+ * @LastEditTime: 2026-12-21 10:47:02
  * @FilePath: src/views/ItemCreate.tsx
  */
 export const ItemCreate = defineComponent({
@@ -25,7 +26,6 @@ export const ItemCreate = defineComponent({
   setup(/* _props, _ctx */) {
     const kindRef = ref('expenses')
     const currentSelectedTagId = ref<number>()
-
     const {
       tags: expensesTags,
       fetchTag: fetchExpensesTag,
@@ -37,7 +37,6 @@ export const ItemCreate = defineComponent({
         ...genGetMockApiSearchParams({ _mock: 'tagIndexExpenses' }, false),
       }),
     )
-
     const {
       tags: incomesTags,
       fetchTag: fetchIncomesTag,
@@ -49,7 +48,7 @@ export const ItemCreate = defineComponent({
         ...genGetMockApiSearchParams({ _mock: 'tagIndexIncomes' }, false),
       }),
     )
-
+    /** 将标签列表请求数据缓存到计算属性中 */
     const itemTabList: ComputedRef<ItemTabTag[]> = computed(
       () =>
         [
@@ -77,7 +76,6 @@ export const ItemCreate = defineComponent({
         currentSelectedTagId.value = incomesTags.value?.[0]?.id
       }
     })
-
     return () => (
       <MainLayout>
         {{
@@ -85,6 +83,7 @@ export const ItemCreate = defineComponent({
           icon: () => <SvgIcon name="back-arrow" class="flip-360 size-[24px]" />,
           default: () => (
             <div class="flex h-full flex-col">
+              {/* tab 内容只渲染 tabId 等于 kindRef.value 的那一项 */}
               <SwitchTabs v-model:selectedTabId={kindRef.value} class={cn('shrink-1 grow-1')}>
                 {itemTabList.value.map((itemTab) => (
                   <ItemTab key={itemTab.tabId} tabId={itemTab.tabId} tabName={itemTab.tabName}>
