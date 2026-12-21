@@ -48,7 +48,7 @@ export const ItemCreate = defineComponent({
           default: () => (
             <div class="flex h-full flex-col">
               {/* tab 内容只渲染 tabId 等于 kindRef.value 的那一项 */}
-              <SwitchTabs v-model:selectedTabId={kindRef.value} class={cn('shrink-1 grow-1')}>
+              <SwitchTabs v-model:selectedTabId={kindRef.value} class={cn('min-h-0 shrink-1 grow-1')}>
                 {itemTabList.value.map((itemTab) => (
                   <ItemTab key={itemTab.tabId} tabId={itemTab.tabId} tabName={itemTab.tabName}>
                     <IconTagTabContent

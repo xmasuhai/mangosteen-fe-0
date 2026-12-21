@@ -1,4 +1,5 @@
-import { defineComponent, type PropType } from 'vue'
+import { useScroll } from '@vueuse/core'
+import { defineComponent, nextTick, ref, watch, type PropType } from 'vue'
 import { ItemTab } from '@/components/tab/ItemTab.tsx'
 import { cn } from 'cn'
 import { genDefaultSlotTabs } from '@/components/tab/genDefaultSlotTabs.ts'
@@ -10,7 +11,7 @@ import { genDefaultSlotTabs } from '@/components/tab/genDefaultSlotTabs.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 17:39:38
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-21 12:53:08
+ * @LastEditTime: 2026-12-21 13:58:56
  * @FilePath: src/components/tab/SwitchTabs.tsx
  */
 export const SwitchTabs = defineComponent({
@@ -24,6 +25,23 @@ export const SwitchTabs = defineComponent({
     'update:selectedTabId',
   ],
   setup(_props, _ctx) {
+    const scrollContainer = ref<HTMLElement>()
+    const { y } = useScroll(scrollContainer)
+    const scrollPositions = new Map<string | number, number>()
+
+    watch(
+      () => _props.selectedTabId,
+      (selectedTabId, previousTabId) => {
+        if (previousTabId !== undefined) {
+          scrollPositions.set(previousTabId, scrollContainer.value?.scrollTop ?? y.value)
+        }
+
+        void nextTick(() => {
+          y.value = selectedTabId === undefined ? 0 : (scrollPositions.get(selectedTabId) ?? 0)
+        })
+      },
+      { flush: 'pre' },
+    )
     const selectedClass = (tabId: string) =>
       _props.selectedTabId === tabId
         ? cn(
@@ -56,7 +74,7 @@ export const SwitchTabs = defineComponent({
             <section
               {...(_props.ifForceUpdateContent && { key: _props.selectedTabId })}
               v-show={slot.props?.tabId === _props.selectedTabId}
-              class="scrollbar-hide overflow-auto">
+              class="scrollbar-hide">
               {slot}
             </section>
           ))}
@@ -67,13 +85,15 @@ export const SwitchTabs = defineComponent({
       const forcedUpdatedSlot = (
         <section
           {...(_props.ifForceUpdateContent && { key: _props.selectedTabId })}
-          class="scrollbar-hide overflow-auto">
+          class="scrollbar-hide">
           {defaultSlotTabs.find((slot) => slot.props?.tabId === _props.selectedTabId)}
         </section>
       )
 
       return (
-        <div class="scrollbar-hide relative shrink-1 grow-1 overflow-auto">
+        <div
+          ref={scrollContainer}
+          class="scrollbar-hide relative min-h-0 shrink-1 grow-1 overflow-auto">
           {/* 切换标签导航 */}
           <nav class="sticky top-0 left-0 z-1 bg-[var(--navbar-bg-end)]">
             <menu class="text-color-[var(--navbar-text-color)] flex items-center justify-start">
