@@ -1,4 +1,4 @@
-import { computed, defineComponent, ref, useModel, type PropType, onBeforeUnmount } from 'vue'
+import { computed, defineComponent, ref, useModel, type PropType } from 'vue'
 import { InputText } from './InputText'
 import { BarButton } from '@/components/BarButton'
 import { cn } from 'cn'
@@ -8,10 +8,9 @@ import { useSignInStore } from '@/stores/useSignInStore.ts'
 import type { AxiosError } from 'axios'
 import { hasError } from '@/shared/validator/formValidateTools.ts'
 import { useBoolean } from '@/hooks/useBoolean.ts'
-import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
 import { validationCodeListener } from '@/components/form/items/events/validationCodeListener.ts'
-import { numberLimitListener } from '@/modules/items/itemEvents.ts'
 import { responseErrorHandler } from '@/shared/request/responseErrorHandler.ts'
+import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle';
 
 interface FormItemProps {
   forId: string | number
@@ -49,7 +48,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
   setup: (_props, { expose }) => {
     const getLabelFor = computed(() => `form-item-validate-code-${_props.forId}`)
     const modelValue = useModel(_props, 'modelValue')
-    const { boolRef: disabledRef, setTrue: diableBtn, setFalse: enableBtn } = useBoolean(false)
+    const { boolRef: disabledRef, setTrue: disableButton, setFalse: enableBtn } = useBoolean(false)
     const timer = ref<number>()
     const countDown = ref<number>(_props.countDown)
     const isCounting = computed(() => !!timer.value)
@@ -69,18 +68,13 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
         }
       }, 1000))
 
-    const { emit, on, off } = useGlobalHintsBus()
-    const unsubscribe = on(validationCodeListener)
-    onBeforeUnmount(() => {
-      off(numberLimitListener)
-      unsubscribe()
-    })
+    const { emit } = useEventWithCompLifeCycle(validationCodeListener)
     const onError = (error: AxiosError) => responseErrorHandler({ error, setError })
     const sendValidationCode = async () => {
       if (!_props.email) {
         return
       }
-      diableBtn()
+      disableButton()
       _props?.onClick?.()
       if (hasError(errorHash)) {
         return

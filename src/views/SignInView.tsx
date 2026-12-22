@@ -1,4 +1,4 @@
-import { defineComponent, onBeforeUnmount, toRaw } from 'vue'
+import { defineComponent, toRaw } from 'vue'
 import { MainLayout } from '@/components/layout/MainLayout.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { FormContainer } from '@/components/form/FormContainer.tsx'
@@ -9,14 +9,13 @@ import type { FormRules, FormValidatingData } from '@/shared/validator/formValid
 import { useSignInStore } from '@/stores/useSignInStore.ts'
 import { hasError } from '@/shared/validator/formValidateTools.ts'
 import { requestApiV1 } from '@/shared/request/HttpClient.ts'
-import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
 import { validationCodeListener } from '@/components/form/items/events/validationCodeListener.ts'
-import { numberLimitListener } from '@/modules/items/itemEvents.ts'
 import { useRoute, useRouter } from 'vue-router'
 import type { AxiosError } from 'axios'
 import { responseErrorHandler } from '@/shared/request/responseErrorHandler.ts'
 import { refreshMe } from '@/apis/v1/me.ts'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
+import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle';
 
 const formRules = [
   { key: 'email', type: 'required', required: true, message: '必填' },
@@ -44,12 +43,8 @@ export const SignInView = defineComponent({
     const route = useRoute()
     const router = useRouter()
     const { formData, errorHash: errors, revalidateFormItems } = useSignInStore()
-    const { emit, on, off } = useGlobalHintsBus()
-    const unsubscribe = on(validationCodeListener)
-    onBeforeUnmount(() => {
-      off(numberLimitListener)
-      unsubscribe()
-    })
+
+    const { emit } = useEventWithCompLifeCycle(validationCodeListener)
 
     const validateEmail = () => {
       const rules = formRules.filter(
