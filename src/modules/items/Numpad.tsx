@@ -24,7 +24,7 @@ export const Numpad = defineComponent({
   },
   emits: ['update:amount', 'submit'],
   setup(_props, _ctx) {
-    useEventWithCompLifeCycle(numberLimitListener)
+    useEventWithCompLifeCycle('num-limit', numberLimitListener)
 
     watch(
       () => _props.amount,

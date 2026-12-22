@@ -44,7 +44,7 @@ export const SignInView = defineComponent({
     const router = useRouter()
     const { formData, errorHash: errors, revalidateFormItems } = useSignInStore()
 
-    const { emit } = useEventWithCompLifeCycle(validationCodeListener)
+    const { emit } = useEventWithCompLifeCycle('validate', validationCodeListener)
 
     const validateEmail = () => {
       const rules = formRules.filter(

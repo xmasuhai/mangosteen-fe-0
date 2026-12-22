@@ -68,7 +68,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
         }
       }, 1000))
 
-    const { emit } = useEventWithCompLifeCycle(validationCodeListener)
+    const { emit } = useEventWithCompLifeCycle('validate', validationCodeListener)
     const onError = (error: AxiosError) => responseErrorHandler({ error, setError })
     const sendValidationCode = async () => {
       if (!_props.email) {
