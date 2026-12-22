@@ -17,6 +17,7 @@ export default defineConfig(({ command, mode }: ConfigEnv) => {
     },
     plugins: [...genVitePlugins({ command, mode })],
     server: {
+      host: true,
       proxy: {
         '^/api/v1': {
           target: env.VITE_API_PROXY_TARGET,
