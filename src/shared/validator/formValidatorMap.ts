@@ -45,6 +45,29 @@ const validateLength = <T extends FormValidatingData>(
     return messages
   })
 
+/** 验证数字位数范围 */
+const validateNumberRange = <T extends FormValidatingData>(
+  rule: Extract<FormRule<T>, { type: 'range' }>,
+  value: JSONValue,
+): string[] =>
+  skipEmpty(value, () => {
+    const messages: string[] = []
+    const number = Number(value)
+    if (rule.min !== undefined && rule.minInclude === false && number <= rule.min) {
+      messages.push(rule.message)
+    }
+    if (rule.min !== undefined && rule.minInclude === true && number < rule.min) {
+      messages.push(rule.message)
+    }
+    if (rule.max !== undefined && rule.maxInclude === false && number >= rule.max) {
+      messages.push(rule.message)
+    }
+    if (rule.max !== undefined && rule.maxInclude === true && number > rule.max) {
+      messages.push(rule.message)
+    }
+    return messages
+  })
+
 /** 验证中文 */
 const validateChinese = <T extends FormValidatingData>(
   rule: Extract<FormRule<T>, { type: 'chinese' }>,
@@ -74,6 +97,7 @@ export const formValidatorMap = {
   pattern: validatePattern<FormValidatingData>,
   notEqual: validateNotEqual<FormValidatingData>,
   length: validateLength<FormValidatingData>,
+  range: validateNumberRange<FormValidatingData>,
   chinese: validateChinese<FormValidatingData>,
   equalField: validateEqualField<FormValidatingData>,
 } satisfies ValidatorMap<FormValidatingData>

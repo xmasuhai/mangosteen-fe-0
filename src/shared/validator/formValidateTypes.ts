@@ -29,6 +29,7 @@ type FormRule<T extends FormValidatingData> = {
   | { type: 'notEqual'; value: JSONValue }
   | { type: 'equalField'; field: keyof T }
   | { type: 'length'; min?: number; max?: number }
+  | { type: 'range'; min?: number; minInclude?: boolean; max?: number; maxInclude?: boolean }
 )
 type FormRules<T extends FormValidatingData> = FormRule<T>[]
 type FormErrorsType<T extends FormValidatingData> = { [k in keyof T]?: string[] }
