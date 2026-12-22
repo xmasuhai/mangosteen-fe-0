@@ -60,13 +60,13 @@ corepack use pnpm@12.30.1
 
 | 依赖包                     | 版本    | 用途                   |
 | -------------------------- | ------- | ---------------------- |
-| vite                       | 8.4.4   | 构建工具与开发服务器   |
+| vite                       | 8.4.5   | 构建工具与开发服务器   |
 | vitest                     | 5.1.2   | 单元测试框架           |
 | cypress                    | 16.5.1  | 端到端测试             |
 | unocss                     | 66.14.0 | 原子化 CSS 引擎        |
 | vue-tsc                  | 3.4.4   | Vue 类型检查           |
 | eslint                     | 10.17.0 | 代码检查与格式化       |
-| sass-embedded            | 2.2.0   | Sass 样式预处理器      |
+| sass-embedded            | 2.3.0   | Sass 样式预处理器      |
 | start-server-and-test      | 3.0.13  | E2E 测试服务器启动工具 |
 | vite-plugin-console-banner | 0.1.5   | 控制台横幅插件         |
 

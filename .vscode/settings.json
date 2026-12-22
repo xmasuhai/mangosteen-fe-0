@@ -75,7 +75,9 @@
   "cSpell.words": [
     "aliyun",
     "Consolelog",
-    "tsgolint"
+    "minimatch",
+    "tsgolint",
+    "undici"
   ],
   "[typescript]": {
     "editor.defaultFormatter": "alphatr.oxc-vscode-enhance"
