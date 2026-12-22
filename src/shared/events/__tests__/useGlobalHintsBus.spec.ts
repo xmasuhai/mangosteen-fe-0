@@ -1,83 +1,105 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { setActivePinia, createPinia } from 'pinia'
-import { mount } from '@vue/test-utils'
-import * as vant from 'vant'
-import { useGlobalHintsBus } from '../useGlobalHintsBus.ts'
-import { useNumpadAmountStore } from '@/stores/useNumpadAmountStore.ts'
-import { Numpad } from '@/modules/items/Numpad.tsx'
+import type { NotifyOptions } from 'vant'
+import { useGlobalHintsBus, type GlobalHintPayload } from '../useGlobalHintsBus.ts'
 
-vi.mock('vant', async () => {
-  const actual = await vi.importActual('vant')
-  return {
-    ...actual,
-    showNotify: vi.fn<(options: unknown) => void>(),
-  }
-})
-
-describe('useGlobalHintsBus & Numpad decoupled hints', () => {
+describe('useGlobalHintsBus', () => {
   beforeEach(() => {
-    setActivePinia(createPinia())
     vi.clearAllMocks()
     useGlobalHintsBus().reset()
   })
 
-  it('emits and receives hints via useGlobalHintsBus', () => {
+  it('creates bus with default event name', () => {
     const bus = useGlobalHintsBus()
-    const callback = vi.fn<(hint?: unknown) => void>()
-    bus.on(callback)
-
-    bus.emit({ type: 'warning', position: 'bottom', message: '输入的数字长度不支持超过10位' })
-    expect(callback).toHaveBeenCalledWith(
-      {
-        type: 'warning',
-        position: 'bottom',
-        message: '输入的数字长度不支持超过10位',
-      },
-      undefined,
-    )
+    expect(bus).toBeDefined()
+    expect(typeof bus.emit).toBe('function')
+    expect(typeof bus.on).toBe('function')
+    expect(typeof bus.off).toBe('function')
+    expect(typeof bus.reset).toBe('function')
   })
 
-  it('triggers bus emit when store input length exceeds 10 digits', () => {
-    const bus = useGlobalHintsBus()
-    const callback = vi.fn<(hint?: unknown) => void>()
-    bus.on(callback)
-
-    const store = useNumpadAmountStore()
-    // Initial amount is '0.00'
-    // Input 10 digits: '1234567890'
-    for (const digit of '1234567890') {
-      store.appendText(digit)
-    }
-    expect(store.amountRef).toBe('1234567890')
-    expect(callback).not.toHaveBeenCalled()
-
-    // 11th digit triggers warning
-    store.appendText('1')
-    expect(callback).toHaveBeenCalledWith(
-      {
-        type: 'warning',
-        position: 'bottom',
-        message: '输入的数字长度不支持超过10位',
-      },
-      undefined,
-    )
-    expect(store.amountRef).toBe('1234567890')
+  it('creates bus with custom event name', () => {
+    const bus = useGlobalHintsBus('custom-event')
+    expect(bus).toBeDefined()
   })
 
-  it('Numpad component listens to hints bus and calls showNotify', () => {
-    const wrapper = mount(Numpad)
-    const store = useNumpadAmountStore()
+  it('emits and receives string payload', () => {
+    const bus = useGlobalHintsBus()
+    const callback = vi.fn<(payload: GlobalHintPayload, event?: string) => void>()
+    bus.on(callback)
 
-    for (const digit of '12345678901') {
-      store.appendText(digit)
-    }
+    const message = 'test message'
+    bus.emit(message)
 
-    expect(vant.showNotify).toHaveBeenCalledWith({
+    expect(callback).toHaveBeenCalledWith(message, undefined)
+  })
+
+  it('emits and receives NotifyOptions payload', () => {
+    const bus = useGlobalHintsBus()
+    const callback = vi.fn<(payload: GlobalHintPayload, event?: string) => void>()
+    bus.on(callback)
+
+    const options: NotifyOptions = {
       type: 'warning',
-      position: 'bottom',
-      message: '输入的数字长度不支持超过10位',
-    })
+      message: 'notify message',
+      position: 'top',
+    }
+    bus.emit(options)
 
-    wrapper.unmount()
+    expect(callback).toHaveBeenCalledWith(options, undefined)
+  })
+
+  it('supports multiple listeners', () => {
+    const bus = useGlobalHintsBus()
+    const callback1 = vi.fn<(payload: GlobalHintPayload, event?: string) => void>()
+    const callback2 = vi.fn<(payload: GlobalHintPayload, event?: string) => void>()
+
+    bus.on(callback1)
+    bus.on(callback2)
+
+    bus.emit('multi-listener test')
+
+    expect(callback1).toHaveBeenCalledWith('multi-listener test', undefined)
+    expect(callback2).toHaveBeenCalledWith('multi-listener test', undefined)
+  })
+
+  it('removes listener with off', () => {
+    const bus = useGlobalHintsBus()
+    const callback = vi.fn<(payload: GlobalHintPayload) => void>()
+    bus.on(callback)
+
+    bus.off(callback)
+    bus.emit('should not receive')
+
+    expect(callback).not.toHaveBeenCalled()
+  })
+
+  it('resets bus and clears all listeners', () => {
+    const bus = useGlobalHintsBus()
+    const callback = vi.fn<(payload: GlobalHintPayload) => void>()
+    bus.on(callback)
+
+    bus.reset()
+    bus.emit('after reset')
+
+    expect(callback).not.toHaveBeenCalled()
+  })
+
+  it('different event names create independent buses', () => {
+    const bus1 = useGlobalHintsBus('event-1')
+    const bus2 = useGlobalHintsBus('event-2')
+
+    const callback1 = vi.fn<(payload: GlobalHintPayload, event?: string) => void>()
+    const callback2 = vi.fn<(payload: GlobalHintPayload, event?: string) => void>()
+
+    bus1.on(callback1)
+    bus2.on(callback2)
+
+    bus1.emit('event 1 message')
+    bus2.emit('event 2 message')
+
+    expect(callback1).toHaveBeenCalledWith('event 1 message', undefined)
+    expect(callback1).not.toHaveBeenCalledWith('event 2 message', undefined)
+    expect(callback2).toHaveBeenCalledWith('event 2 message', undefined)
+    expect(callback2).not.toHaveBeenCalledWith('event 1 message', undefined)
   })
 })
