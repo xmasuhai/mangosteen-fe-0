@@ -3,6 +3,19 @@ import { showNotify, type NotifyOptions } from 'vant'
 
 export type GenNotifier = (hint?: GlobalHintPayload) => Promise<void>
 
+export const globalHintHandler = async (
+  hint?: GlobalHintPayload,
+  notifyOptions?: NotifyOptions,
+) => {
+  if (typeof hint === 'string') {
+    await showNotify({ ...notifyOptions, message: hint })
+  } else if (hint && typeof hint === 'object') {
+    await showNotify({ ...notifyOptions, ...hint })
+  } else {
+    await showNotify({ ...notifyOptions })
+  }
+}
+
 /**
  * @Description: 生成统一通知提示处理器
  * @Author: xmasuhai

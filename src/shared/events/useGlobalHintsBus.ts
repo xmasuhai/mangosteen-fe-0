@@ -11,4 +11,5 @@ export type GlobalHintPayload = string | NotifyOptions
  * @LastEditTime: 2026-12-16 12:04:58
  * @FilePath: src/shared/events/useGlobalHintsBus.ts
  */
-export const useGlobalHintsBus = () => useEventBus<GlobalHintPayload>('global-hints')
+export const useGlobalHintsBus = (eventName?: string) =>
+  useEventBus<GlobalHintPayload>(eventName ?? 'global-hints')
