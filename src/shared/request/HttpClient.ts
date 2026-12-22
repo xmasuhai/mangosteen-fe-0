@@ -87,15 +87,19 @@ defaultHttpClient.instance.interceptors.response.use(
     console.log(response)
     console.log('_______________________interceptors.response mock')
     mock(response)
+    if (response.status >= 400) {
+      throw { response }
+    }
     return response
   },
   (error) => {
+    mock(error.response)
     // 拦截错误
-    if (mock(error.response)) {
+    if (error.response.status >= 400) {
+      throw error
+    } else {
       // 成功返回
       return error.response
-    } else {
-      throw error
     }
   },
 )
