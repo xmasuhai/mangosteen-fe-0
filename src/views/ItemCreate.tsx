@@ -7,12 +7,17 @@ import { InputPad } from '@/modules/items/InputPad.tsx'
 import { cn } from 'cn'
 import { type ItemTabTag } from '@/modules/items/icon-tag/IconTagList.tsx'
 import { IconTagTabContent } from '@/modules/items/icon-tag/IconTagTabContent.tsx'
-import type { Item, ItemParams, Resource, } from '@/global'
+import type { Item, ItemParams, Resource, ResourceError, } from '@/global'
 import { DateTime } from '@/shared/dateTime';
 import { requestApiV1 } from '@/shared/request/HttpClient';
 import type { FormRules } from '@/shared/validator/formValidateTypes';
 import { formValidate } from '@/shared/validator/formValidate';
 import { hasError } from '@/shared/validator/formValidateTools';
+import { useRouter } from 'vue-router';
+import type { AxiosError } from 'axios';
+import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle';
+import { errorResponseListener } from '@/shared/request/errorResponseListener';
+import { globalHintHandler } from '@/shared/events/genNotifier';
 
 /**
  * @Description: 记一笔
@@ -26,6 +31,11 @@ import { hasError } from '@/shared/validator/formValidateTools';
 export const ItemCreate = defineComponent({
   name: 'ItemCreate',
   setup(_props, _ctx) {
+    const router = useRouter()
+    const { emit } = useEventWithCompLifeCycle('error', errorResponseListener)
+    const { emit: emitSuccess } =
+      useEventWithCompLifeCycle('success', () => globalHintHandler({ type: 'success', message: '记账成功' }))
+
     const formData = reactive<ItemParams>({
       kind: 'expenses',
       happened_at: new DateTime().format(),
@@ -41,10 +51,19 @@ export const ItemCreate = defineComponent({
     const onSubmit = async () => {
       const errors = formValidate(formData, formRules)
       if (hasError(errors)) { return }
-      console.log('onSubmit_______________________')
-      console.log(formData)
-      console.log('_______________________onSubmit')
-      await requestApiV1.post<Resource<Item>>('/items', formData)
+      const onError = (error: AxiosError<ResourceError>) => {
+        if (error.response?.status === 422) {
+          emit({ message: Object.values(error.response?.data?.errors).join('\n') ?? '参数验证失败' })
+        }
+        throw error
+      }
+      await requestApiV1.post<Resource<Item>>(
+        '/items',
+        formData,
+        { params: { _mock: 'itemCreate', /* error: 422 */ } })
+        .catch(onError)
+      emitSuccess({ type: 'success', message: '记账成功' })
+      router.push('/items')
     }
 
     type PickedItemTabTag = Pick<ItemTabTag, 'tabId' | 'tabName'>
