@@ -84,7 +84,7 @@ export const useNumpadAmountStore = defineStore('numpadAmount', () => {
     amountRef.value = amountRef.value.slice(0, -1)
     // 删空则补零
     if (amountRef.value === '') {
-      amountRef.value = '0'
+      amountRef.value = '0.00'
     }
   }
 

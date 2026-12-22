@@ -1,4 +1,4 @@
-import { defineComponent } from 'vue'
+import { defineComponent, watch, type PropType } from 'vue'
 import s from '@/modules/items/Numpad.module.scss'
 import { cn } from 'cn'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
@@ -18,13 +18,26 @@ import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle';
  */
 export const Numpad = defineComponent({
   name: 'Numpad',
+  props: {
+    amount: { type: Number as PropType<number>, default: 0, },
+  },
   emits: ['update:amount', 'submit'],
   setup(_props, _ctx) {
     useEventWithCompLifeCycle(numberLimitListener)
 
+    watch(
+      () => _props.amount,
+      (val) => {
+        useNumpadAmountStore().$patch((state) => {
+          state.amountRef = val ? (val / 100).toString() : '0.00'
+        },)
+      },
+      { immediate: true }
+    )
+
     const { amountRef } = storeToRefs(useNumpadAmountStore())
     const handleClickSubmit = () => {
-      _ctx.emit('update:amount', Number(amountRef.value))
+      _ctx.emit('update:amount', window.parseFloat(amountRef.value) * 100)
       _ctx.emit('submit')
     }
 

@@ -5,7 +5,7 @@ import { DateInput } from '@/modules/items/DateInput.tsx'
 import { DateTime } from '@/shared/dateTime';
 
 /**
- * @Description: 输入键盘组件
+ * @Description: 输入面板组件
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 22:46:46
  * @LastEditors: xmasuhai <xmasuhai@163.com>
