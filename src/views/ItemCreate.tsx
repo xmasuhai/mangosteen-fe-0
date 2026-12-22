@@ -1,4 +1,4 @@
-import { computed, defineComponent, ref, type ComputedRef } from 'vue'
+import { computed, defineComponent, reactive, type ComputedRef } from 'vue'
 import { MainLayout } from '@/components/layout/MainLayout.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { SwitchTabs } from '@/components/tab/SwitchTabs.tsx'
@@ -7,8 +7,12 @@ import { InputPad } from '@/modules/items/InputPad.tsx'
 import { cn } from 'cn'
 import { type ItemTabTag } from '@/modules/items/icon-tag/IconTagList.tsx'
 import { IconTagTabContent } from '@/modules/items/icon-tag/IconTagTabContent.tsx'
-import type { TabKind } from '@/global'
+import type { Item, ItemParams, Resource, } from '@/global'
 import { DateTime } from '@/shared/dateTime';
+import { requestApiV1 } from '@/shared/request/HttpClient';
+import type { FormRules } from '@/shared/validator/formValidateTypes';
+import { formValidate } from '@/shared/validator/formValidate';
+import { hasError } from '@/shared/validator/formValidateTools';
 
 /**
  * @Description: 记一笔
@@ -21,17 +25,26 @@ import { DateTime } from '@/shared/dateTime';
  */
 export const ItemCreate = defineComponent({
   name: 'ItemCreate',
-  setup(/* _props, _ctx */) {
-    const kindRef = ref<TabKind>('expenses')
-    const selectedTagIdRef = ref<number>()
-    const happenedAtRef = ref<string>(new DateTime().format())
-    const amountRef = ref<number>(0)
-    const formComp = computed(() => [kindRef.value, selectedTagIdRef.value, happenedAtRef.value, amountRef.value])
-    const onSubmit = () => {
+  setup(_props, _ctx) {
+    const formData = reactive<ItemParams>({
+      kind: 'expenses',
+      happened_at: new DateTime().format(),
+      tag_ids: [1],
+      amount: 0, // 单位：分
+      note: '',
+    })
+
+    const formRules = [
+      { key: 'amount', type: 'range', min: 0, minInclude: false, message: '金额不能小于0' },
+    ] satisfies FormRules<typeof formData>
+
+    const onSubmit = async () => {
+      const errors = formValidate(formData, formRules)
+      if (hasError(errors)) { return }
       console.log('onSubmit_______________________')
-      console.log(formComp.value)
-      console.log(new Date(happenedAtRef.value).toISOString())
+      console.log(formData)
       console.log('_______________________onSubmit')
+      await requestApiV1.post<Resource<Item>>('/items', formData)
     }
 
     type PickedItemTabTag = Pick<ItemTabTag, 'tabId' | 'tabName'>
@@ -58,12 +71,12 @@ export const ItemCreate = defineComponent({
           default: () => (
             <div class="flex h-full flex-col">
               {/* tab 内容只渲染 tabId 等于 kindRef.value 的那一项 */}
-              <SwitchTabs v-model:selectedTabId={kindRef.value} class={cn('min-h-0 shrink-1 grow-1')}>
+              <SwitchTabs v-model:selectedTabId={formData.kind} class={cn('min-h-0 shrink-1 grow-1')}>
                 {itemTabList.value.map((itemTab) => (
                   <ItemTab key={itemTab.tabId} tabId={itemTab.tabId} tabName={itemTab.tabName}>
                     <IconTagTabContent
-                      v-model:selectedTagId={selectedTagIdRef.value}
-                      currentKind={kindRef.value}
+                      v-model:selectedTagId={formData.tag_ids[0]}
+                      currentKind={formData.kind}
                       kind={itemTab.tabId}
                       tabName={itemTab.tabName}
                     />
@@ -71,11 +84,13 @@ export const ItemCreate = defineComponent({
                 ))}
               </SwitchTabs>
 
+              {/* { JSON.stringify(formData)} */}
+
               <section class="w-full shrink-0 grow-0">
                 <InputPad
                   onSubmit={onSubmit}
-                  v-model:happenedAt={happenedAtRef.value}
-                  v-model:amount={amountRef.value} />
+                  v-model:happenedAt={formData.happened_at}
+                  v-model:amount={formData.amount} />
               </section>
             </div>
           ),

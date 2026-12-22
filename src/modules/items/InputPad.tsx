@@ -17,6 +17,7 @@ export const InputPad = defineComponent({
   props: {
     happenedAt: { type: String as PropType<string>, default: new DateTime().genDateStr(), },
     amount: { type: Number as PropType<number>, default: 0, },
+    onSubmit: { type: Function as PropType<() => void>, default: () => void 0, },
   },
   emits: ['update:happenedAt', 'update:amount', 'submit'],
   setup(_props, _ctx) {
@@ -32,7 +33,7 @@ export const InputPad = defineComponent({
         </div>
         {/* 数字键盘 */}
         <Numpad
-          onSubmit={() => _ctx.emit('submit')}
+          onSubmit={_props.onSubmit}
           v-model:amount={amount.value} />
       </>
     )

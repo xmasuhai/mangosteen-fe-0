@@ -20,6 +20,7 @@ export const Numpad = defineComponent({
   name: 'Numpad',
   props: {
     amount: { type: Number as PropType<number>, default: 0, },
+    onSubmit: { type: Function as PropType<() => void>, default: () => void 0, },
   },
   emits: ['update:amount', 'submit'],
   setup(_props, _ctx) {
@@ -38,7 +39,7 @@ export const Numpad = defineComponent({
     const { amountRef } = storeToRefs(useNumpadAmountStore())
     const handleClickSubmit = () => {
       _ctx.emit('update:amount', window.parseFloat(amountRef.value) * 100)
-      _ctx.emit('submit')
+      _props.onSubmit?.()
     }
 
     const numberSizeClass = (text: string) => (/[0-9|dot]/g.test(text) ? cn('text-18px') : '')
