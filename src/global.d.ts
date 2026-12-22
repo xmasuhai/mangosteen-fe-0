@@ -16,6 +16,10 @@ export interface Resources<T = unknown> {
   }
 }
 
+export type ResourceError = {
+  errors: Record<string, string[]>
+}
+
 export type User = {
   id: number
   email: string
@@ -38,7 +42,7 @@ export type Item = {
   deleted_at?: ISOString
   // tags?: []
 }
-export type ItemParams = Omit<Item, 'id'| 'user_id' | 'created_at' | 'updated_at' | 'deleted_at'>
+export type ItemParams = Omit<Item, 'id' | 'user_id' | 'created_at' | 'updated_at' | 'deleted_at'>
 
 export type TabKind = Item['kind'] // 'incomes' | 'expenses'
 
