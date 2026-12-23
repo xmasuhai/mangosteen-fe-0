@@ -83,10 +83,13 @@ defaultHttpClient.instance.interceptors.request.use(
 // mock
 defaultHttpClient.instance.interceptors.response.use(
   (response) => {
+    mock(response)
+
     console.log('interceptors.response mock_______________________')
     console.log(response)
+    console.log('response.status', response.status)
     console.log('_______________________interceptors.response mock')
-    mock(response)
+
     if (response.status >= 400) {
       throw { response }
     }

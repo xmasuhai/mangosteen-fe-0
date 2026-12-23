@@ -9,6 +9,7 @@ import { mockTagIndexIncomes } from '@/mock/mockTagIndexIncomes.ts'
 
 /**
  * @Description: 篡改 response 和 error.response
+ * @Description: 容器环境请访问 localhost
  * @Author: xmasuhai
  * @Date: 2026-12-18 19:50:49
  * @LastEditors: xmasuhai

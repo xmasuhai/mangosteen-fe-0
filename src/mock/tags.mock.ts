@@ -1,8 +1,8 @@
 import { defineMock } from 'vite-plugin-mock-dev-server'
 import { withApiPrefix } from '@/mock/withApiPrefix.ts'
 import type { Resources, TagParams, TabKind } from '@/global'
-import type { ResponseParams } from '@/mock/mockType'
-import { createItemsMockResponse } from '@/mock/fake/tagFaker.ts'
+import type { MockResourceResponse, ResponseParams } from '@/mock/mockType'
+import { createFakeTag, createItemsMockResponse } from '@/mock/fake/tagFaker.ts'
 
 /**
  * @Description: 标签mock
@@ -46,6 +46,19 @@ export default defineMock([
         },
         query?.kind as TabKind,
       )
+    },
+  },
+  {
+    url: withApiPrefix('/tags'),
+    method: 'POST',
+    status: 200,
+    delay: 1800,
+    validator: (request) => request.query.mock === 'yes',
+    body({ query }: ResponseParams): MockResourceResponse<TagParams> {
+      return {
+        mock: true,
+        resource: createFakeTag(query?.kind as TabKind),
+      }
     },
   },
 ])
