@@ -58,7 +58,7 @@ export type Tag = {
   deleted_at?: ISOString
 }
 type TagBasic = 'id' | 'name' | 'sign' | 'sign_id' | 'kind' | 'user_id'
-export type PickedTag = Pick<Tag, TagBasic>
+export type TagParams = Pick<Tag, TagBasic>
 
 export type JSONValue =
   | string

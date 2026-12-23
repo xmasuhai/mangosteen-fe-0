@@ -2,13 +2,13 @@ import { defineComponent, type ComputedRef, type PropType } from 'vue'
 import { IconTag } from '@/modules/items/icon-tag/IconTag.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { cn } from 'cn'
-import type { Item, PickedTag, TabKind } from '@/global'
+import type { Item, TagParams, TabKind } from '@/global'
 import { useRouter } from 'vue-router'
 
 export type ItemTabTag = {
   tabId: Item['kind']
   tabName: string
-  tagList: PickedTag[]
+  tagList: TagParams[]
   fetcher: () => Promise<void>
   ifHasMore: ComputedRef<boolean>
 }

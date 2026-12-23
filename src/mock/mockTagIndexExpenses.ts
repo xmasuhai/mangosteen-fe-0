@@ -1,5 +1,5 @@
 import type { ApiMock, MockResourcesResponse } from '@/mock/mockType'
-import type { PickedTag } from '@/global'
+import type { TagParams } from '@/global'
 import { createItemsMockResponse } from '@/mock/fake/tagFaker.ts'
 
 /**
@@ -10,7 +10,7 @@ import { createItemsMockResponse } from '@/mock/fake/tagFaker.ts'
  * @LastEditTime: 2026-12-21 11:38:21
  * @FilePath: src/mock/mockTagIndexExpenses.ts
  */
-export const mockTagIndexExpenses: ApiMock<MockResourcesResponse<PickedTag>> = (config) => {
+export const mockTagIndexExpenses: ApiMock<MockResourcesResponse<TagParams>> = (config) => {
   console.log('%c 2 --> config: ', 'color:#0f0;', config)
   const { kind, page } = config.params
   const perPage = 30

@@ -1,7 +1,7 @@
 import { computed, defineComponent, type PropType, useModel, watchEffect } from 'vue'
 import { IconTagList } from '@/modules/items/icon-tag/IconTagList.tsx'
 import { BarButton } from '@/components/BarButton.tsx'
-import type { PickedTag, Resources, TabKind } from '@/global'
+import type { TagParams, Resources, TabKind } from '@/global'
 import { useTags } from '@/modules/items/useTags.ts'
 import { requestApiV1 } from '@/shared/request/HttpClient.ts'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
@@ -28,7 +28,7 @@ export const IconTagTabContent = defineComponent({
     const selectedTagId = useModel(_props, 'selectedTagId')
 
     const { tags, fetchTag, ifHasMore } = useTags((page) =>
-      requestApiV1.get<Resources<PickedTag>>('/tags', {
+      requestApiV1.get<Resources<TagParams>>('/tags', {
         kind: _props.kind,
         page: page + 1,
         ...genGetMockApiSearchParams({ _mock: 'tagIndex' }, false),

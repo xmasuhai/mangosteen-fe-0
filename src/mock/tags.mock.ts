@@ -1,6 +1,6 @@
 import { defineMock } from 'vite-plugin-mock-dev-server'
 import { withApiPrefix } from '@/mock/withApiPrefix.ts'
-import type { Resources, PickedTag, TabKind } from '@/global'
+import type { Resources, TagParams, TabKind } from '@/global'
 import type { ResponseParams } from '@/mock/mockType'
 import { createItemsMockResponse } from '@/mock/fake/tagFaker.ts'
 
@@ -20,7 +20,7 @@ export default defineMock([
     status: 200,
     delay: 1800,
     validator: (request) => request.query.kind === 'expenses',
-    body({ query }: ResponseParams): Resources<PickedTag> {
+    body({ query }: ResponseParams): Resources<TagParams> {
       return createItemsMockResponse(
         {
           page: Number.parseInt(query?.page ?? '1', 10) || 1,
@@ -37,7 +37,7 @@ export default defineMock([
     status: 200,
     delay: 1800,
     validator: (request) => request.query.kind === 'incomes',
-    body({ query }: ResponseParams): Resources<PickedTag> {
+    body({ query }: ResponseParams): Resources<TagParams> {
       return createItemsMockResponse(
         {
           page: Number.parseInt(query?.page ?? '1', 10) || 1,

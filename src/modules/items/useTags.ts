@@ -1,8 +1,8 @@
-import type { PickedTag, Resources } from '@/global'
+import type { TagParams, Resources } from '@/global'
 import { computed, onMounted, ref } from 'vue'
 import type { AxiosResponse } from 'axios'
 
-type Fetcher = (page: number) => Promise<AxiosResponse<Resources<PickedTag>>>
+type Fetcher = (page: number) => Promise<AxiosResponse<Resources<TagParams>>>
 
 /**
  * @Description: 标签数据请求钩子
@@ -16,7 +16,7 @@ export const useTags = (fetch: Fetcher) => {
   const pageRef = ref(0)
   const perPageRef = ref(0)
   const countRef = ref(0)
-  const tags = ref<PickedTag[]>([])
+  const tags = ref<TagParams[]>([])
   const fetchTag = async () => {
     const response = await fetch(pageRef.value)
     const { resources, pager } = response.data
