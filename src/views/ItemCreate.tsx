@@ -48,15 +48,15 @@ export const ItemCreate = defineComponent({
       { key: 'amount', type: 'range', min: 0, minInclude: false, message: '金额不能小于0' },
     ] satisfies FormRules<typeof formData>
 
+    const onError = (error: AxiosError<ResourceError>) => {
+      if (error.response?.status === 422) {
+        emit({ message: Object.values(error.response?.data?.errors).join('\n') ?? '参数验证失败' })
+      }
+      throw error
+    }
     const onSubmit = async () => {
       const errors = formValidate(formData, formRules)
       if (hasError(errors)) { return }
-      const onError = (error: AxiosError<ResourceError>) => {
-        if (error.response?.status === 422) {
-          emit({ message: Object.values(error.response?.data?.errors).join('\n') ?? '参数验证失败' })
-        }
-        throw error
-      }
       await requestApiV1.post<Resource<Item>>(
         '/items',
         formData,
