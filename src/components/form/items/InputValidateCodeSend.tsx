@@ -10,7 +10,7 @@ import { hasError } from '@/shared/validator/formValidateTools.ts'
 import { useBoolean } from '@/hooks/useBoolean.ts'
 import { validationCodeListener } from '@/components/form/items/events/validationCodeListener.ts'
 import { responseErrorHandler } from '@/shared/request/responseErrorHandler.ts'
-import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle';
+import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle'
 
 interface FormItemProps {
   forId: string | number
@@ -69,7 +69,8 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
       }, 1000))
 
     const { emit } = useEventWithCompLifeCycle('validate', validationCodeListener)
-    const onError = (error: AxiosError) => responseErrorHandler({ error, setError })
+    const onError = (error: AxiosError<FormValidatingData>) =>
+      responseErrorHandler({ error, setError })
     const sendValidationCode = async () => {
       if (!_props.email) {
         return

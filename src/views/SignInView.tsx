@@ -15,7 +15,7 @@ import type { AxiosError } from 'axios'
 import { responseErrorHandler } from '@/shared/request/responseErrorHandler.ts'
 import { refreshMe } from '@/apis/v1/me.ts'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
-import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle';
+import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle'
 
 const formRules = [
   { key: 'email', type: 'required', required: true, message: '必填' },
@@ -54,7 +54,8 @@ export const SignInView = defineComponent({
     }
 
     const { setError } = useSignInStore()
-    const onSubmitError = (error: AxiosError) => responseErrorHandler({ error, setError })
+    const onSubmitError = (error: AxiosError<FormValidatingData>) =>
+      responseErrorHandler({ error, setError })
     const onSubmit = async (e: SubmitEvent) => {
       e.preventDefault()
       revalidateFormItems(formData, formRules, errors)
