@@ -70,7 +70,7 @@ export const ItemCreate = defineComponent({
         return
       }
       await requestApiV1
-        .post<Resource<Item>>('/items', formData, {
+        .post<Resource<Item>>('/items', toRaw(formData), {
           params: genGetMockApiSearchParams(
             {/* mock: 'yes', _mock: 'itemCreate', error: 422 */},
             false,
