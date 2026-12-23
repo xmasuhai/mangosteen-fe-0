@@ -9,12 +9,21 @@ const createId = () => {
   return id
 }
 
-const createFakeTag = (kind: TabKind = 'incomes', attrs?: Partial<TagParams>): TagParams => ({
+export const createFakeTag = (
+  kind: TabKind = 'incomes',
+  attrs?: Partial<TagParams>,
+): TagParams => ({
   id: createId(),
   name: customFaker.helpers.arrayElement([
     customFaker.food.dish(),
+    customFaker.food.ingredient(),
+    customFaker.food.fruit(),
+    customFaker.food.vegetable(),
+    customFaker.food.meat(),
+    customFaker.food.spice(),
     customFaker.food.fruit(),
     customFaker.book.series(),
+    customFaker.commerce.product(),
     customFaker.commerce.department(),
   ]),
   sign: customFaker.internet.emoji({ types: ['food', 'nature', 'travel', 'activity'] }),
