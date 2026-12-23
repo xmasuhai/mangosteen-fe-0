@@ -4,6 +4,11 @@ import { FormItem } from '@/components/form/FormItem.tsx'
 import type { FormRules } from '@/shared/validator/formValidateTypes.ts'
 import { useTagCreateStore } from '@/stores/useTagCreateStore.ts'
 import { useTagEditStore } from '@/stores/useTagEditStore.ts'
+import { useRoute } from 'vue-router'
+import type { TabKind } from '@/global'
+import { hasError } from '@/shared/validator/formValidateTools'
+import { requestApiV1 } from '@/shared/request/HttpClient'
+import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams'
 
 type TagFormMode = 'create' | 'edit'
 
@@ -33,14 +38,33 @@ export const TagForm = defineComponent({
     ] satisfies FormRules<typeof formData>
     const {
       formData,
+      setData,
       errorHash: errors,
       revalidateFormItems,
     } = ifEditMode.value ? useTagEditStore() : useTagCreateStore()
 
-    const onSubmit = (e: SubmitEvent) => {
+    const route = useRoute()
+    const kind = route.query.kind!.toString() as TabKind
+    setData({ kind })
+
+    const onError = () => {}
+
+    const onSubmit = async (e: SubmitEvent) => {
       e.preventDefault()
       revalidateFormItems(toRaw(formData), formRules, errors)
+      if (hasError(errors)) {
+        return
+      }
+      const response = await requestApiV1
+        .post('/tags', toRaw(formData), {
+          params: genGetMockApiSearchParams({ _mock: 'tagCreate' }, true),
+        })
+        .catch(onError)
+      console.log('onSubmit_______________________')
+      console.log(response)
+      console.log('_______________________onSubmit')
     }
+
     return () => (
       <FormContainer onSubmit={onSubmit} class="py-.5em">
         <FormItem

@@ -6,7 +6,7 @@ import { InputPad } from '@/modules/items/InputPad.tsx'
 import { cn } from 'cn'
 import { type ItemTabTag } from '@/modules/items/icon-tag/IconTagList.tsx'
 import { IconTagTabContent } from '@/modules/items/icon-tag/IconTagTabContent.tsx'
-import type { Item, Resource, ResourceError } from '@/global'
+import type { Item, ItemParams, Resource, ResourceError } from '@/global'
 import { requestApiV1 } from '@/shared/request/HttpClient'
 import type { FormErrorsType, FormRules } from '@/shared/validator/formValidateTypes'
 import { hasError } from '@/shared/validator/formValidateTools'
@@ -45,7 +45,7 @@ export const ItemCreate = defineComponent({
       { key: 'amount', type: 'range', min: 0, minInclude: false, message: '金额不能小于0' },
     ] satisfies FormRules<typeof formData>
 
-    type PostItemError = ResourceError<FormErrorsType<Item>>
+    type PostItemError = ResourceError<FormErrorsType<ItemParams>>
 
     const onError = (error?: AxiosError<PostItemError>) => {
       if (error?.response?.data?.errors) {
@@ -67,9 +67,6 @@ export const ItemCreate = defineComponent({
     const onSubmit = async () => {
       revalidateFormItems(toRaw(formData), formRules, errors)
       if (hasError(errors)) {
-        console.log('hasError_______________________')
-        console.log(errors)
-        console.log('_______________________hasError')
         return
       }
       await requestApiV1
