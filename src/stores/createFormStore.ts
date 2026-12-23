@@ -4,8 +4,10 @@ import type {
   FormRules,
   FormValidatingData,
 } from '@/shared/validator/formValidateTypes.ts'
-import { reactive } from 'vue'
+import { computed, reactive, type ComputedRef } from 'vue'
 import { formValidate } from '@/shared/validator/formValidate.ts'
+import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus'
+import { hasError } from '@/shared/validator/formValidateTools'
 
 export type FormStore<TData, TForm extends FormValidatingData> = {
   formData: TData
@@ -20,6 +22,17 @@ export type FormStore<TData, TForm extends FormValidatingData> = {
   ) => void
 }
 
+export type FormStoreOptions<TData, TForm extends FormValidatingData> = {
+  genInitData: () => TData
+  genInitError: () => FormErrorsType<TForm>
+  piniaId: string
+  ifEmitErrorHint?: boolean
+  // mode: 'create' | 'edit'
+}
+
+// 需要在组件内注册事件 'form-error-hint'
+const { emit } = useGlobalHintsBus('form-error-hint')
+
 /**
  * @Description: 统一创建表单状态
  * @Description: FormStore<TData, TForm>
@@ -29,15 +42,9 @@ export type FormStore<TData, TForm extends FormValidatingData> = {
  * @LastEditTime: 2026-12-08 21:52:57
  * @FilePath: src/stores/createFormStore.ts
  */
-export const createFormStore = <
-  TData extends FormValidatingData,
-  TForm extends FormValidatingData,
->(options: {
-  genInitData: () => TData
-  genInitError: () => FormErrorsType<TForm>
-  piniaId: string
-  // mode: 'create' | 'edit'
-}) =>
+export const createFormStore = <TData extends FormValidatingData, TForm extends FormValidatingData>(
+  options: FormStoreOptions<TData, TForm>,
+) =>
   defineStore(options.piniaId, () => {
     const formData = reactive<TData>(options.genInitData())
     const errorHash = reactive<FormErrorsType<TForm>>(options.genInitError())
@@ -50,6 +57,9 @@ export const createFormStore = <
     const clearError = (key?: string) => {
       Object.assign(errorHash, key ? { [key]: [] } : options.genInitError())
     }
+    const errorMessageJoinStr: ComputedRef<string> = computed(() =>
+      Object.values(errorHash).flat().join('\n'),
+    )
     const revalidateFormItems = (
       formData: Partial<FormValidatingData>,
       formRules: FormRules<FormValidatingData>,
@@ -61,7 +71,11 @@ export const createFormStore = <
       const validatingRules = formRules.filter((rule) => keys.includes(String(rule.key)))
       const formError = formValidate(formData, validatingRules)
       Object.assign(lastError, formError)
+      if (hasError(lastError) && !!options?.ifEmitErrorHint) {
+        emit({ message: errorMessageJoinStr.value, type: 'danger' })
+      }
     }
+
     return {
       formData,
       errorHash,
