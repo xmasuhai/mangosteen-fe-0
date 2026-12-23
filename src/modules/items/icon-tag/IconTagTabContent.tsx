@@ -52,7 +52,11 @@ export const IconTagTabContent = defineComponent({
 
     return () => (
       <>
-        <IconTagList v-model:selectedTagId={selectedTagId.value} itemTab={itemTab.value} />
+        <IconTagList
+          kind={_props.kind}
+          v-model:selectedTagId={selectedTagId.value}
+          itemTab={itemTab.value}
+        />
         <div class="m-t-[.5em] m-b-[1.5em] flex max-w-[100%] justify-center">
           <BarButton
             text={ifHasMore.value ? '加载更多' : '没有更多'}

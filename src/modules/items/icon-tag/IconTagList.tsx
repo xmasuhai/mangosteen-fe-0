@@ -2,7 +2,8 @@ import { defineComponent, type ComputedRef, type PropType } from 'vue'
 import { IconTag } from '@/modules/items/icon-tag/IconTag.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { cn } from 'cn'
-import type { Item, PickedTag } from '@/global'
+import type { Item, PickedTag, TabKind } from '@/global'
+import { useRouter } from 'vue-router'
 
 export type ItemTabTag = {
   tabId: Item['kind']
@@ -23,6 +24,7 @@ export type ItemTabTag = {
 export const IconTagList = defineComponent({
   name: 'IconTagList',
   props: {
+    kind: { type: String as PropType<TabKind>, required: true, default: 'expenses' },
     selectedTagId: { type: Number as PropType<number> },
     itemTab: { type: Object as PropType<ItemTabTag>, default: () => ({}) },
   },
@@ -32,13 +34,18 @@ export const IconTagList = defineComponent({
       _ctx.emit('update:selectedTagId', tagId)
     }
 
+    const router = useRouter()
+    const goToCreateTagPage = () => {
+      router.push({ path: '/tags/create', query: { kind: _props.kind } })
+    }
+
     return () => (
       <ul
         class={cn(
           'grid grid-cols-[repeat(auto-fill,3em)] place-items-center justify-center',
           'py-1em px-.5em gap-x-[2em] gap-y-[1em]',
         )}>
-        <IconTag tagId="add" tagName="新增">
+        <IconTag tagId="add" tagName="新增" onClick={goToCreateTagPage}>
           <SvgIcon name="add" class="size-[24px] fill-[var(--main)]" />
         </IconTag>
         {_props.itemTab.tagList.map((tag, index) => (
