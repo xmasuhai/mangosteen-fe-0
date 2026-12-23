@@ -36,22 +36,22 @@ export const EmojiUnicodeList = defineComponent({
     const selectedMainTopicEmojiUnicodeList: ComputedRef<string[]> = computed(() =>
       selectedFlattedEmojiList.value.map((item) => item.unicode),
     )
-    const selectedEmojiUnicode = ref(_props.emoji ?? '')
-    const selectedEmojiHint: ComputedRef<string> = computed(
+    const emoji = ref(_props.emoji ?? '')
+    const emojiHint: ComputedRef<string> = computed(
       () =>
-        selectedFlattedEmojiList.value?.find(
-          (emojiItem) => emojiItem.unicode === selectedEmojiUnicode.value,
-        )?.hint ?? '',
+        selectedFlattedEmojiList.value?.find((emojiItem) => emojiItem.unicode === emoji.value)
+          ?.hint ?? '',
     )
+
     const switchEmojiUnicode = (unicode: string) => {
-      selectedEmojiUnicode.value = unicode
-      _ctx.emit('update:emoji', unicode)
-      _ctx.emit('update:emojiHint', selectedEmojiHint.value)
+      emoji.value = unicode
+      _ctx.emit('update:emoji', emoji.value)
+      _ctx.emit('update:emojiHint', emojiHint.value)
     }
     watch(
       () => _props.selectedMainTopic,
       () => {
-        selectedEmojiUnicode.value = ''
+        emoji.value = ''
         _ctx.emit('update:emoji', '')
         _ctx.emit('update:emojiHint', '')
       },
@@ -60,7 +60,7 @@ export const EmojiUnicodeList = defineComponent({
       () => _props.emoji,
       (newV) => {
         if (newV === '') {
-          selectedEmojiUnicode.value = ''
+          emoji.value = ''
           _ctx.emit('update:emoji', '')
           _ctx.emit('update:emojiHint', '')
           _ctx.emit('update:selectedMainTopic', '表情')
@@ -78,7 +78,6 @@ export const EmojiUnicodeList = defineComponent({
         class={cn(
           'scrollbar-hide overflow-auto',
           fitScreenHeight.value,
-          // 'flex flex-wrap content-start',
           'grid place-items-center',
           'grid-cols-[repeat(auto-fit,minmax(10%,1fr))] grid-rows-[repeat(auto-fill,1.65em)]',
           'px-.5em py-2.5px',
@@ -91,8 +90,8 @@ export const EmojiUnicodeList = defineComponent({
             class={cn(
               'text-center grow-0 shrink-0 w-10% b-1 b-transparent',
               'flex items-center justify-center',
-              unicode === selectedEmojiUnicode.value &&
-              'w-35px bg-blue-300 outline-1px outline-solid outline-[var(--main)] rounded-[var(--input-radius)]',
+              unicode === emoji.value &&
+                'w-35px bg-blue-300 outline-1px outline-solid outline-[var(--main)] rounded-[var(--input-radius)]',
             )}>
             {unicode}
           </li>
