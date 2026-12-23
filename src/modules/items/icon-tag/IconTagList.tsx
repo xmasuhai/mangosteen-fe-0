@@ -18,7 +18,7 @@ export type ItemTabTag = {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-20 22:18:42
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 22:50:40
+ * @LastEditTime: 2026-12-24 00:16:35
  * @FilePath: src/modules/items/icon-tag/IconTagList.tsx
  */
 export const IconTagList = defineComponent({
@@ -36,7 +36,7 @@ export const IconTagList = defineComponent({
 
     const router = useRouter()
     const goToCreateTagPage = () => {
-      router.push({ path: '/tags/create', query: { kind: _props.kind } })
+      void router.push({ path: '/tags/create', query: { kind: _props.kind } })
     }
 
     return () => (

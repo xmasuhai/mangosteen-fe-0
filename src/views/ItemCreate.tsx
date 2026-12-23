@@ -16,9 +16,9 @@ import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle'
 import { errorResponseListener } from '@/shared/request/errorResponseListener'
 import { globalHintHandler } from '@/shared/events/genNotifier'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams'
-import { useItemCreateStore } from '@/stores/useItemCreateStore'
 import { responseErrorHandler } from '@/shared/request/responseErrorHandler'
-import { GoBack } from '@/components/nav/GoBack'
+import { useItemCreateStore } from '@/stores/useItemCreateStore.ts'
+import { GoBack } from '@/components/nav/GoBack.tsx'
 
 /**
  * @Description: 记一笔
@@ -26,7 +26,7 @@ import { GoBack } from '@/components/nav/GoBack'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 16:00:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-21 12:08:41
+ * @LastEditTime: 2026-12-24 00:21:58
  * @FilePath: src/views/ItemCreate.tsx
  */
 export const ItemCreate = defineComponent({
@@ -55,7 +55,7 @@ export const ItemCreate = defineComponent({
               Object.values(error?.response?.data?.errors ?? []).join('\n') ?? '参数验证失败',
           })
         }
-        responseErrorHandler({
+        void responseErrorHandler({
           error,
           setError,
           errorHandler,
@@ -78,7 +78,7 @@ export const ItemCreate = defineComponent({
         })
         .catch(onError)
       emitSuccess({ type: 'success', message: '记账成功' })
-      router.push('/items')
+      void router.push('/items')
     }
 
     type PickedItemTabTag = Pick<ItemTabTag, 'tabId' | 'tabName'>
