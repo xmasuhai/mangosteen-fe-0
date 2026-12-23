@@ -7,17 +7,17 @@ import { InputPad } from '@/modules/items/InputPad.tsx'
 import { cn } from 'cn'
 import { type ItemTabTag } from '@/modules/items/icon-tag/IconTagList.tsx'
 import { IconTagTabContent } from '@/modules/items/icon-tag/IconTagTabContent.tsx'
-import type { Item, ItemParams, Resource, ResourceError, } from '@/global'
-import { DateTime } from '@/shared/dateTime';
-import { requestApiV1 } from '@/shared/request/HttpClient';
-import type { FormRules } from '@/shared/validator/formValidateTypes';
-import { formValidate } from '@/shared/validator/formValidate';
-import { hasError } from '@/shared/validator/formValidateTools';
-import { useRouter } from 'vue-router';
-import type { AxiosError } from 'axios';
-import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle';
-import { errorResponseListener } from '@/shared/request/errorResponseListener';
-import { globalHintHandler } from '@/shared/events/genNotifier';
+import type { Item, ItemParams, Resource, ResourceError } from '@/global'
+import { DateTime } from '@/shared/dateTime'
+import { requestApiV1 } from '@/shared/request/HttpClient'
+import type { FormRules } from '@/shared/validator/formValidateTypes'
+import { formValidate } from '@/shared/validator/formValidate'
+import { hasError } from '@/shared/validator/formValidateTools'
+import { useRouter } from 'vue-router'
+import type { AxiosError } from 'axios'
+import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle'
+import { errorResponseListener } from '@/shared/request/errorResponseListener'
+import { globalHintHandler } from '@/shared/events/genNotifier'
 
 /**
  * @Description: 记一笔
@@ -33,15 +33,16 @@ export const ItemCreate = defineComponent({
   setup(_props, _ctx) {
     const router = useRouter()
     const { emit } = useEventWithCompLifeCycle('error', errorResponseListener)
-    const { emit: emitSuccess } =
-      useEventWithCompLifeCycle('success', () => globalHintHandler({ type: 'success', message: '记账成功' }))
+    const { emit: emitSuccess } = useEventWithCompLifeCycle('success', () =>
+      globalHintHandler({ type: 'success', message: '记账成功' }),
+    )
 
     const formData = reactive<ItemParams>({
       kind: 'expenses',
       happened_at: new DateTime().format(),
       tag_ids: [1],
       amount: 0, // 单位：分
-      note: '',
+      // note: '',
     })
 
     const formRules = [
@@ -56,11 +57,16 @@ export const ItemCreate = defineComponent({
     }
     const onSubmit = async () => {
       const errors = formValidate(formData, formRules)
-      if (hasError(errors)) { return }
-      await requestApiV1.post<Resource<Item>>(
-        '/items',
-        formData,
-        { params: { _mock: 'itemCreate', /* error: 422 */ } })
+      if (hasError(errors)) {
+        console.log('hasError_______________________')
+        console.log(errors)
+        console.log('_______________________hasError')
+        return
+      }
+      await requestApiV1
+        .post<Resource<Item>>('/items', formData, {
+          params: { mock: 'yes' /* _mock: 'itemCreate', error: 422 */ },
+        })
         .catch(onError)
       emitSuccess({ type: 'success', message: '记账成功' })
       router.push('/items')
@@ -90,7 +96,9 @@ export const ItemCreate = defineComponent({
           default: () => (
             <div class="flex h-full flex-col">
               {/* tab 内容只渲染 tabId 等于 kindRef.value 的那一项 */}
-              <SwitchTabs v-model:selectedTabId={formData.kind} class={cn('min-h-0 shrink-1 grow-1')}>
+              <SwitchTabs
+                v-model:selectedTabId={formData.kind}
+                class={cn('min-h-0 shrink-1 grow-1')}>
                 {itemTabList.value.map((itemTab) => (
                   <ItemTab key={itemTab.tabId} tabId={itemTab.tabId} tabName={itemTab.tabName}>
                     <IconTagTabContent
@@ -109,7 +117,8 @@ export const ItemCreate = defineComponent({
                 <InputPad
                   onSubmit={onSubmit}
                   v-model:happenedAt={formData.happened_at}
-                  v-model:amount={formData.amount} />
+                  v-model:amount={formData.amount}
+                />
               </section>
             </div>
           ),
