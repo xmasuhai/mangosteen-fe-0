@@ -1,4 +1,4 @@
-import { computed, defineComponent, reactive, type ComputedRef } from 'vue'
+import { computed, defineComponent, toRaw, type ComputedRef } from 'vue'
 import { MainLayout } from '@/components/layout/MainLayout.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { SwitchTabs } from '@/components/tab/SwitchTabs.tsx'
@@ -7,11 +7,9 @@ import { InputPad } from '@/modules/items/InputPad.tsx'
 import { cn } from 'cn'
 import { type ItemTabTag } from '@/modules/items/icon-tag/IconTagList.tsx'
 import { IconTagTabContent } from '@/modules/items/icon-tag/IconTagTabContent.tsx'
-import type { Item, ItemParams, Resource, ResourceError } from '@/global'
-import { DateTime } from '@/shared/dateTime'
+import type { Item, Resource, ResourceError } from '@/global'
 import { requestApiV1 } from '@/shared/request/HttpClient'
-import type { FormRules } from '@/shared/validator/formValidateTypes'
-import { formValidate } from '@/shared/validator/formValidate'
+import type { FormErrorsType, FormRules } from '@/shared/validator/formValidateTypes'
 import { hasError } from '@/shared/validator/formValidateTools'
 import { useRouter } from 'vue-router'
 import type { AxiosError } from 'axios'
@@ -19,6 +17,8 @@ import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle'
 import { errorResponseListener } from '@/shared/request/errorResponseListener'
 import { globalHintHandler } from '@/shared/events/genNotifier'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams'
+import { useItemCreateStore } from '@/stores/useItemCreateStore'
+import { responseErrorHandler } from '@/shared/request/responseErrorHandler'
 
 /**
  * @Description: 记一笔
@@ -37,27 +37,35 @@ export const ItemCreate = defineComponent({
     const { emit: emitSuccess } = useEventWithCompLifeCycle('success', () =>
       globalHintHandler({ type: 'success', message: '记账成功' }),
     )
+    useEventWithCompLifeCycle('form-error-hint', errorResponseListener)
 
-    const formData = reactive<ItemParams>({
-      kind: 'expenses',
-      happened_at: new DateTime().format(),
-      tag_ids: [1],
-      amount: 0, // 单位：分
-      // note: '',
-    })
+    const { formData, errorHash: errors, setError, revalidateFormItems } = useItemCreateStore()
 
     const formRules = [
       { key: 'amount', type: 'range', min: 0, minInclude: false, message: '金额不能小于0' },
     ] satisfies FormRules<typeof formData>
 
-    const onError = (error: AxiosError<ResourceError>) => {
-      if (error.response?.status === 422) {
-        emit({ message: Object.values(error.response?.data?.errors).join('\n') ?? '参数验证失败' })
+    type PostItemError = ResourceError<FormErrorsType<Item>>
+
+    const onError = (error?: AxiosError<PostItemError>) => {
+      if (error?.response?.data?.errors) {
+        const errorHandler = () => {
+          emit({
+            message:
+              Object.values(error?.response?.data?.errors ?? []).join('\n') ?? '参数验证失败',
+          })
+        }
+        responseErrorHandler({
+          error,
+          setError,
+          errorHandler,
+        })
       }
       throw error
     }
+
     const onSubmit = async () => {
-      const errors = formValidate(formData, formRules)
+      revalidateFormItems(toRaw(formData), formRules, errors)
       if (hasError(errors)) {
         console.log('hasError_______________________')
         console.log(errors)
@@ -67,8 +75,8 @@ export const ItemCreate = defineComponent({
       await requestApiV1
         .post<Resource<Item>>('/items', formData, {
           params: genGetMockApiSearchParams(
-            { mock: 'yes' /* _mock: 'itemCreate', error: 422 */ },
-            true,
+            {/* mock: 'yes', _mock: 'itemCreate', error: 422 */},
+            false,
           ),
         })
         .catch(onError)
