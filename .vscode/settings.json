@@ -9,31 +9,83 @@
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
   "editor.defaultFormatter": "oxc.oxc-vscode",
-  // Disable the default formatter, use eslint instead
-  "prettier.enable": false,
   "editor.formatOnSave": false,
-
+  "[javascript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "alphatr.oxc-vscode-enhance"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "TypeScriptTeam.native-preview"
+  },
   // Auto fix
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
     "source.organizeImports": "never",
-    "source.fixAll": "explicit"
+    "source.fixAll": "explicit",
+    "source.format.oxc": "always",
+    "source.fixAll.oxc": "always"
   },
-
+  "oxc.lint.customization": {
+    "no-unused-vars": {
+      "severity": "warning",
+      "autofix": false
+    }
+  },
   // Silent the stylistic rules in your IDE, but still auto fix them
   "eslint.rules.customizations": [
-    { "rule": "style/*", "severity": "off", "fixable": true },
-    { "rule": "format/*", "severity": "off", "fixable": true },
-    { "rule": "*-indent", "severity": "off", "fixable": true },
-    { "rule": "*-spacing", "severity": "off", "fixable": true },
-    { "rule": "*-spaces", "severity": "off", "fixable": true },
-    { "rule": "*-order", "severity": "off", "fixable": true },
-    { "rule": "*-dangle", "severity": "off", "fixable": true },
-    { "rule": "*-newline", "severity": "off", "fixable": true },
-    { "rule": "*quotes", "severity": "off", "fixable": true },
-    { "rule": "*semi", "severity": "off", "fixable": true }
+    {
+      "rule": "style/*",
+      "severity": "off",
+      "fixable": true
+    },
+    {
+      "rule": "format/*",
+      "severity": "off",
+      "fixable": true
+    },
+    {
+      "rule": "*-indent",
+      "severity": "off",
+      "fixable": true
+    },
+    {
+      "rule": "*-spacing",
+      "severity": "off",
+      "fixable": true
+    },
+    {
+      "rule": "*-spaces",
+      "severity": "off",
+      "fixable": true
+    },
+    {
+      "rule": "*-order",
+      "severity": "off",
+      "fixable": true
+    },
+    {
+      "rule": "*-dangle",
+      "severity": "off",
+      "fixable": true
+    },
+    {
+      "rule": "*-newline",
+      "severity": "off",
+      "fixable": true
+    },
+    {
+      "rule": "*quotes",
+      "severity": "off",
+      "fixable": true
+    },
+    {
+      "rule": "*semi",
+      "severity": "off",
+      "fixable": true
+    }
   ],
-
   // Enable eslint for all supported languages
   "eslint.validate": [
     "javascript",
@@ -60,7 +112,6 @@
     "postcss"
   ],
   "js/ts.experimental.useTsgo": true,
-
   // SCSS 路径别名跳转（VS Code 扩展）
   "scssAliasJump.aliases": {
     "@": "${workspaceFolder}/src"
@@ -71,31 +122,10 @@
   "path-intellisense.mappings": {
     "@": "${workspaceRoot}/src"
   },
-
-  "cSpell.words": [
-    "aliyun",
-    "Consolelog",
-    "minimatch",
-    "tsgolint",
-    "undici"
-  ],
-  "[typescript]": {
-    "editor.defaultFormatter": "alphatr.oxc-vscode-enhance"
-  },
-  "[typescriptreact]": {
-    "editor.defaultFormatter": "TypeScriptTeam.native-preview"
-  },
+  "cSpell.words": ["aliyun", "Consolelog", "minimatch", "tsgolint", "undici"],
   // linker
   // File scanning
-  "linker.fileExtensions": [
-    "js",
-    "ts",
-    "jsx",
-    "tsx",
-    "vue",
-    "css",
-    "scss"
-  ],
+  "linker.fileExtensions": ["js", "ts", "jsx", "tsx", "vue", "css", "scss"],
   "linker.multiLanguage.css": true,
   "linker.multiLanguage.css.aliasSupport": true,
   // Preview options
@@ -107,12 +137,7 @@
   "linker.history.maxEntries": 50,
   "linker.performance.maxFilesToScan": 18000,
   "linker.performance.maxConcurrentFiles": 18,
-  "linker.exclude": [
-    "**/node_modules/**",
-    "**/.git/**",
-    "**/dist/**",
-    "**/build/**"
-  ],
+  "linker.exclude": ["**/node_modules/**", "**/.git/**", "**/dist/**", "**/build/**"],
   "python.analysis.autoImportCompletions": false,
   "python.analysis.autoSearchPaths": false,
   "python.analysis.fixAll": []
