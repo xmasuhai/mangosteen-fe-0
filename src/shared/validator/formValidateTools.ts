@@ -9,7 +9,7 @@ export function isEmpty(value: JSONValue) {
 }
 
 export function hasError<T extends FormValidatingData>(errors: FormErrorsType<T>) {
-  if (!errors || Object.keys(errors).length === 0) {
+  if (!errors || Object.keys(errors)?.length === 0) {
     return false
   }
   /*
@@ -23,7 +23,7 @@ export function hasError<T extends FormValidatingData>(errors: FormErrorsType<T>
 
   let result = false
   for (const key in errors) {
-    if (errors[key] && errors[key].length > 0) {
+    if (errors[key] && errors[key]?.length > 0) {
       result = true
       break
     }
