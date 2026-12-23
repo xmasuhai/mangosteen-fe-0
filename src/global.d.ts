@@ -16,8 +16,8 @@ export interface Resources<T = unknown> {
   }
 }
 
-export type ResourceError = {
-  errors: Record<string, string[]>
+export type ResourceError<T extends Record<string, string[]>> = {
+  errors: T
 }
 
 export type User = {
