@@ -1,14 +1,16 @@
 import { defineComponent, toRaw, type PropType, computed } from 'vue'
 import { FormContainer } from '@/components/form/FormContainer.tsx'
 import { FormItem } from '@/components/form/FormItem.tsx'
-import type { FormRules } from '@/shared/validator/formValidateTypes.ts'
+import type { FormErrorsType, FormRules } from '@/shared/validator/formValidateTypes.ts'
 import { useTagCreateStore } from '@/stores/useTagCreateStore.ts'
 import { useTagEditStore } from '@/stores/useTagEditStore.ts'
 import { useRoute } from 'vue-router'
-import type { TabKind } from '@/global'
+import type { ResourceError, TabKind, TagParams } from '@/global'
 import { hasError } from '@/shared/validator/formValidateTools'
 import { requestApiV1 } from '@/shared/request/HttpClient'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams'
+import type { AxiosError } from 'axios'
+import { responseErrorHandler } from '@/shared/request/responseErrorHandler'
 
 type TagFormMode = 'create' | 'edit'
 
@@ -47,7 +49,12 @@ export const TagForm = defineComponent({
     const kind = route.query.kind!.toString() as TabKind
     setData({ kind })
 
-    const onError = () => {}
+    type PostTagError = ResourceError<FormErrorsType<TagParams>>
+
+    const onError = (error?: AxiosError<PostTagError>) => {
+      if (!error) { throw error }
+      responseErrorHandler({ error })
+    }
 
     const onSubmit = async (e: SubmitEvent) => {
       e.preventDefault()

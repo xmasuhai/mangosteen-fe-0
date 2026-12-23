@@ -8,7 +8,10 @@ type ErrorHandlerOptions<T extends FormValidatingData> = {
 }
 
 /**
- * @Description: 统一响应处理，交由表单错误合并回调处理
+ * @Description: 统一错误处理
+ * @Description: 可处理响应错误，暂时仅判断处理 [422, 401, 429]
+ * @Description: 可选交由表单错误合并回调处理 setError
+ * @Description: 可选其他错误回调处理 errorHandler
  * @Author: xmasuhai
  * @Date: 2026-12-09 22:17:00
  * @LastEditors: xmasuhai
