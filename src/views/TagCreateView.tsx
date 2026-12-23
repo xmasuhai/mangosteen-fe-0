@@ -21,7 +21,7 @@ export const TagCreateView = defineComponent({
     }
     const route = useRoute()
     const titleKind = route.query.kind as keyof typeof tagKindHash
-    const titleKindText = tagKindHash[titleKind]
+    const titleKindText = tagKindHash[titleKind] ?? ''
     return () => (
       <MainLayout>
         {{

@@ -13,6 +13,7 @@ export type FormStore<TData, TForm extends FormValidatingData> = {
   formData: TData
   errorHash: FormErrorsType<TForm>
   setData: (data: Partial<TData>) => void
+  initData: () => void
   setError: (error: Partial<FormErrorsType<TForm>>) => void
   clearError: (key?: keyof TForm) => void
   revalidateFormItems: <T extends TForm>(
@@ -51,6 +52,9 @@ export const createFormStore = <TData extends FormValidatingData, TForm extends 
     const setData = (data: Partial<FormValidatingData>) => {
       Object.assign(formData, data)
     }
+    const initData = () => {
+      Object.assign(formData, options.genInitData())
+    }
     const setError = (error: Partial<FormErrorsType<FormValidatingData>>) => {
       Object.assign(errorHash, error)
     }
@@ -80,6 +84,7 @@ export const createFormStore = <TData extends FormValidatingData, TForm extends 
       formData,
       errorHash,
       setData,
+      initData,
       setError,
       clearError,
       revalidateFormItems,

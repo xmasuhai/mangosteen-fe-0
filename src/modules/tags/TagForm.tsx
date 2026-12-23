@@ -4,13 +4,15 @@ import { FormItem } from '@/components/form/FormItem.tsx'
 import type { FormErrorsType, FormRules } from '@/shared/validator/formValidateTypes.ts'
 import { useTagCreateStore } from '@/stores/useTagCreateStore.ts'
 import { useTagEditStore } from '@/stores/useTagEditStore.ts'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import type { ResourceError, TabKind, TagParams } from '@/global'
 import { hasError } from '@/shared/validator/formValidateTools'
 import { requestApiV1 } from '@/shared/request/HttpClient'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams'
 import type { AxiosError } from 'axios'
 import { responseErrorHandler } from '@/shared/request/responseErrorHandler'
+import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle'
+import { globalHintHandler } from '@/shared/events/genNotifier'
 
 type TagFormMode = 'create' | 'edit'
 
@@ -41,18 +43,32 @@ export const TagForm = defineComponent({
     const {
       formData,
       setData,
+      initData,
       errorHash: errors,
       revalidateFormItems,
     } = ifEditMode.value ? useTagEditStore() : useTagCreateStore()
-
     const route = useRoute()
-    const kind = route.query.kind!.toString() as TabKind
+    const kind = route.query.kind?.toString() as TabKind
+    if (!kind) {
+      const router = useRouter()
+      // TODO：实现倒计时，提示读秒跳转
+      setTimeout(() => {
+        router.push('/items/create')
+      }, 5000)
+      return () => <span>出错了，正在跳转记账页面...</span>
+    }
     setData({ kind })
+
+    const { emit: emitSuccess } = useEventWithCompLifeCycle('success', () =>
+      globalHintHandler({ type: 'success', message: '创建标签成功' }),
+    )
 
     type PostTagError = ResourceError<FormErrorsType<TagParams>>
 
     const onError = (error?: AxiosError<PostTagError>) => {
-      if (!error) { throw error }
+      if (!error) {
+        throw error
+      }
       responseErrorHandler({ error })
     }
 
@@ -67,6 +83,8 @@ export const TagForm = defineComponent({
           params: genGetMockApiSearchParams({ _mock: 'tagCreate' }, true),
         })
         .catch(onError)
+      emitSuccess()
+      initData()
       console.log('onSubmit_______________________')
       console.log(response)
       console.log('_______________________onSubmit')
@@ -76,7 +94,7 @@ export const TagForm = defineComponent({
       <FormContainer onSubmit={onSubmit} class="py-.5em">
         <FormItem
           type="text"
-          label="标签名称"
+          label="标签名称（最多4个字符）"
           v-model={formData.name}
           hasErrorPlaceholder
           error={errors.name?.join(', ')}
