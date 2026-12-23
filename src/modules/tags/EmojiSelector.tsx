@@ -42,9 +42,21 @@ export const EmojiSelector = defineComponent({
       _ctx.emit('update:modelValue', '')
       _ctx.emit('update:extraHint', '')
     }
+
+    watch(
+      () => _props.modelValue,
+      (newValue) => {
+        if (newValue === '') {
+          selectedMainTopic.value = '表情'
+          selectedEmoji.value = ''
+          selectedEmojiHint.value = ''
+        }
+      },
+    )
     watch(selectedMainTopic, () => {
       clearEmoji()
     })
+
     return () => (
       <div
         class={cn(
@@ -54,7 +66,7 @@ export const EmojiSelector = defineComponent({
         )}>
         <EmojiMainTopicNav v-model:mainTopic={selectedMainTopic.value} />
         <EmojiUnicodeList
-          selectedMainTopic={selectedMainTopic.value}
+          v-model:selectedMainTopic={selectedMainTopic.value}
           v-model:emoji={selectedEmoji.value}
           v-model:emojiHint={selectedEmojiHint.value}
         />

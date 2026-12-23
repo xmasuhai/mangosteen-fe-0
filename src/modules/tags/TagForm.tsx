@@ -48,9 +48,9 @@ export const TagForm = defineComponent({
       revalidateFormItems,
     } = ifEditMode.value ? useTagEditStore() : useTagCreateStore()
     const route = useRoute()
+    const router = useRouter()
     const kind = route.query.kind?.toString() as TabKind
     if (!kind) {
-      const router = useRouter()
       // TODO：实现倒计时，提示读秒跳转
       setTimeout(() => {
         router.push('/items/create')
@@ -85,6 +85,7 @@ export const TagForm = defineComponent({
         .catch(onError)
       emitSuccess()
       initData()
+      router.back()
       console.log('onSubmit_______________________')
       console.log(response)
       console.log('_______________________onSubmit')

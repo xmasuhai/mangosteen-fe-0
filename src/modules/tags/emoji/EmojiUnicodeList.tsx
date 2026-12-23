@@ -17,12 +17,11 @@ import { type EmojiMainTopic, type EmojiSubTopic, emojiTopicList } from '@/const
 export const EmojiUnicodeList = defineComponent({
   name: 'EmojiUnicodeList',
   props: {
-    selectedMainTopic: {
-      type: String as PropType<EmojiMainTopic>,
-      default: '表情',
-    },
+    emoji: { type: String as PropType<string>, default: '' },
+    emojiHint: { type: String as PropType<string>, default: '' },
+    selectedMainTopic: { type: String as PropType<EmojiMainTopic>, default: '表情' },
   },
-  emits: ['update:emoji', 'update:emojiHint'],
+  emits: ['update:emoji', 'update:emojiHint', 'update:selectedMainTopic'],
   setup(_props, _ctx) {
     const selectedTopicList: ComputedRef<readonly EmojiSubTopic[]> = computed(
       () =>
@@ -37,12 +36,12 @@ export const EmojiUnicodeList = defineComponent({
     const selectedMainTopicEmojiUnicodeList: ComputedRef<string[]> = computed(() =>
       selectedFlattedEmojiList.value.map((item) => item.unicode),
     )
-    const selectedEmojiUnicode = ref('')
+    const selectedEmojiUnicode = ref(_props.emoji ?? '')
     const selectedEmojiHint: ComputedRef<string> = computed(
-      () => selectedFlattedEmojiList.value
-        ?.find((emojiItem) =>
-            emojiItem.unicode === selectedEmojiUnicode.value,)
-        ?.hint ?? '',
+      () =>
+        selectedFlattedEmojiList.value?.find(
+          (emojiItem) => emojiItem.unicode === selectedEmojiUnicode.value,
+        )?.hint ?? '',
     )
     const switchEmojiUnicode = (unicode: string) => {
       selectedEmojiUnicode.value = unicode
@@ -55,6 +54,17 @@ export const EmojiUnicodeList = defineComponent({
         selectedEmojiUnicode.value = ''
         _ctx.emit('update:emoji', '')
         _ctx.emit('update:emojiHint', '')
+      },
+    )
+    watch(
+      () => _props.emoji,
+      (newV) => {
+        if (newV === '') {
+          selectedEmojiUnicode.value = ''
+          _ctx.emit('update:emoji', '')
+          _ctx.emit('update:emojiHint', '')
+          _ctx.emit('update:selectedMainTopic', '表情')
+        }
       },
     )
 
@@ -82,7 +92,7 @@ export const EmojiUnicodeList = defineComponent({
               'text-center grow-0 shrink-0 w-10% b-1 b-transparent',
               'flex items-center justify-center',
               unicode === selectedEmojiUnicode.value &&
-                'w-35px bg-blue-300 outline-1px outline-solid outline-[var(--main)] rounded-[var(--input-radius)]',
+              'w-35px bg-blue-300 outline-1px outline-solid outline-[var(--main)] rounded-[var(--input-radius)]',
             )}>
             {unicode}
           </li>
