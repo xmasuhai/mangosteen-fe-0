@@ -1,6 +1,6 @@
 import { defineComponent, type PropType } from 'vue'
 import { SvgIcon } from '../icons/SvgIcon'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 export const GoBack = defineComponent({
   props: {
@@ -9,9 +9,11 @@ export const GoBack = defineComponent({
     },
   },
   setup: (_props, _context) => {
+    const route = useRoute()
     const router = useRouter()
     const goBack = () => {
-      router.back()
+      const return_to = route.query.return_to?.toString()
+      return return_to ? router.replace(return_to) : router.back()
     }
     return () => <SvgIcon name="back-arrow" onClick={goBack} class="flip-360 size-[24px]" />
   },
