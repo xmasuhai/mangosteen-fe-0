@@ -1,7 +1,7 @@
 import { defineComponent } from 'vue'
 import { MainLayout } from '@/components/layout/MainLayout.tsx'
-import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { TagForm } from '@/modules/tags/TagForm.tsx'
+import { GoBack } from '@/components/nav/GoBack'
 
 /**
  * @Description: 标签详情编辑页
@@ -18,7 +18,7 @@ export const TagEditView = defineComponent({
       <MainLayout>
         {{
           title: () => '编辑标签',
-          icon: () => <SvgIcon name="back-arrow" size="1.5em" onClick={() => {}} />,
+          icon: () => <GoBack />,
           default: () => <TagForm mode="edit" />,
         }}
       </MainLayout>

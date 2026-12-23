@@ -101,7 +101,7 @@ export const SignInView = defineComponent({
       <MainLayout>
         {{
           title: () => '登录',
-          icon: () => <SvgIcon name="back-arrow" size="1.5em" onClick={() => {}} />,
+          icon: () => <SvgIcon name="sign_in" size="1.5em" />,
           default: () => (
             <div>
               <SignInBanner />

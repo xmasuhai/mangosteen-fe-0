@@ -1,7 +1,7 @@
 import { defineComponent } from 'vue'
 import { ChartsSummary } from '@/modules/statistics/ChartsSummary.tsx'
 import { DateTabsLayout } from '@/components/layout/DateTabsLayout.tsx'
-import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
+import { GoBack } from '@/components/nav/GoBack'
 
 /**
  * @Description: 组件描述
@@ -17,7 +17,7 @@ export const StatisticsView = defineComponent({
     return () => (
       <DateTabsLayout title="统计图表">
         {{
-          icon: () => <SvgIcon name="back-arrow" class="size-1.5em" />,
+          icon: () => <GoBack />,
           default: ({ start, end }: { start: string; end: string }) => (
             <ChartsSummary startDate={start} endDate={end} />
           ),

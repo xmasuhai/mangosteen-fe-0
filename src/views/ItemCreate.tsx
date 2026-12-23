@@ -1,6 +1,5 @@
 import { computed, defineComponent, toRaw, type ComputedRef } from 'vue'
 import { MainLayout } from '@/components/layout/MainLayout.tsx'
-import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { SwitchTabs } from '@/components/tab/SwitchTabs.tsx'
 import { ItemTab } from '@/components/tab/ItemTab.tsx'
 import { InputPad } from '@/modules/items/InputPad.tsx'
@@ -19,6 +18,7 @@ import { globalHintHandler } from '@/shared/events/genNotifier'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams'
 import { useItemCreateStore } from '@/stores/useItemCreateStore'
 import { responseErrorHandler } from '@/shared/request/responseErrorHandler'
+import { GoBack } from '@/components/nav/GoBack'
 
 /**
  * @Description: 记一笔
@@ -104,7 +104,7 @@ export const ItemCreate = defineComponent({
       <MainLayout>
         {{
           title: () => '记一笔',
-          icon: () => <SvgIcon name="back-arrow" class="flip-360 size-[24px]" />,
+          icon: () => <GoBack />,
           default: () => (
             <div class="flex h-full flex-col">
               {/* tab 内容只渲染 tabId 等于 kindRef.value 的那一项 */}
