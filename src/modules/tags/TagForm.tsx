@@ -78,17 +78,14 @@ export const TagForm = defineComponent({
       if (hasError(errors)) {
         return
       }
-      const response = await requestApiV1
+      await requestApiV1
         .post('/tags', toRaw(formData), {
-          params: genGetMockApiSearchParams({ _mock: 'tagCreate' }, true),
+          params: genGetMockApiSearchParams({ _mock: 'tagCreate', mock: 'yes' }, true),
         })
         .catch(onError)
       emitSuccess()
       initData()
       router.back()
-      console.log('onSubmit_______________________')
-      console.log(response)
-      console.log('_______________________onSubmit')
     }
 
     return () => (
