@@ -4,7 +4,7 @@ import type { FormErrorsType, FormValidatingData } from '@/shared/validator/form
 type ErrorHandlerOptions<T extends FormValidatingData> = {
   error: AxiosError<T>
   setError?: (errors: FormErrorsType<T>) => void
-  errorHandler?: (errors?: AxiosError<T>) => void
+  errorHandler?: (error?: AxiosError<T>) => void
 }
 
 /**
