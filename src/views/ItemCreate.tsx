@@ -18,6 +18,7 @@ import type { AxiosError } from 'axios'
 import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle'
 import { errorResponseListener } from '@/shared/request/errorResponseListener'
 import { globalHintHandler } from '@/shared/events/genNotifier'
+import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams'
 
 /**
  * @Description: 记一笔
@@ -65,7 +66,10 @@ export const ItemCreate = defineComponent({
       }
       await requestApiV1
         .post<Resource<Item>>('/items', formData, {
-          params: { mock: 'yes' /* _mock: 'itemCreate', error: 422 */ },
+          params: genGetMockApiSearchParams(
+            { mock: 'yes' /* _mock: 'itemCreate', error: 422 */ },
+            true,
+          ),
         })
         .catch(onError)
       emitSuccess({ type: 'success', message: '记账成功' })
