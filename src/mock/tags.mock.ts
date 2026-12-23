@@ -16,35 +16,35 @@ import { createItemsMockResponse } from '@/mock/fake/tagFaker.ts'
 export default defineMock([
   {
     url: withApiPrefix('/tags'),
-    method: 'get',
+    method: 'GET',
     status: 200,
     delay: 1800,
     validator: (request) => request.query.kind === 'expenses',
     body({ query }: ResponseParams): Resources<PickedTag> {
       return createItemsMockResponse(
         {
-          page: Number.parseInt(query.page ?? '1', 10) || 1,
+          page: Number.parseInt(query?.page ?? '1', 10) || 1,
           perPage: 30,
           count: 31,
         },
-        query.kind as TabKind,
+        query?.kind as TabKind,
       )
     },
   },
   {
     url: withApiPrefix('/tags'),
-    method: 'get',
+    method: 'GET',
     status: 200,
     delay: 1800,
     validator: (request) => request.query.kind === 'incomes',
     body({ query }: ResponseParams): Resources<PickedTag> {
       return createItemsMockResponse(
         {
-          page: Number.parseInt(query.page ?? '1', 10) || 1,
+          page: Number.parseInt(query?.page ?? '1', 10) || 1,
           perPage: 30,
           count: 56,
         },
-        query.kind as TabKind,
+        query?.kind as TabKind,
       )
     },
   },

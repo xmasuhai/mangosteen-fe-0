@@ -1,9 +1,10 @@
 import type { AxiosRequestConfig, AxiosResponse } from 'axios'
 import type { Resource, Resources } from '@/global'
 
-export type ResponseParams = {
-  query: Record<string, string>
-} & { mock: true }
+export type ResponseParams<Q = Record<string, string>, B = Record<string, unknown>> = {
+  query?: Q
+  body?: B
+} & { mock?: true | 'yes' }
 
 export type MockResourceResponse<T> = Resource<T> & { mock: true }
 export type MockResourcesResponse<T> = Resources<T> & { mock: true }
