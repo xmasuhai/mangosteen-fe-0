@@ -34,7 +34,7 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-24 15:00:47
+ * @LastEditTime: 2026-12-24 16:27:19
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
@@ -72,9 +72,6 @@ export const SignInView = defineComponent({
 
       /* 路由恢复（保留原查询参数）与跳转逻辑（默认跳转地址为首页'/'） */
       const return_to = route.query.return_to?.toString() ?? '/'
-      console.log('onSubmit_______________________')
-      console.log('%c 2 --> return_to: ', 'color:#0f0;', return_to)
-      console.log('_______________________onSubmit')
       // 成功登录后，再请求获取用户信息，验证 jwt 是否有效；
       // 有效则跳转回return_to；无效则仅提示登录失败
       void refreshMe()
