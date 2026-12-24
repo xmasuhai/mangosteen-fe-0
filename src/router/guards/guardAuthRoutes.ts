@@ -6,10 +6,10 @@ import { requestMePromise } from '@/apis/v1/me.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-24 18:23:07
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-24 18:30:01
- * @FilePath: src/router/guards/guardAuthRoute.ts
+ * @LastEditTime: 2026-12-24 18:39:19
+ * @FilePath: src/router/guards/guardAuthRoutes.ts
  */
-export const guardAuthRoute = (to: RouteLocationNormalizedGeneric) => [
+export const guardAuthRoutes = (to: RouteLocationNormalizedGeneric) => [
   () => true,
   // 鉴权失败，无需再次拦截请求错误
   // 直接返回登录页，并且携带 return_to 查询参数
