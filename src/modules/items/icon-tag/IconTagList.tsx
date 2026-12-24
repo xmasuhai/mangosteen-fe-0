@@ -18,7 +18,7 @@ export type ItemTabTag = {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-20 22:18:42
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-24 00:16:35
+ * @LastEditTime: 2026-12-24 22:29:57
  * @FilePath: src/modules/items/icon-tag/IconTagList.tsx
  */
 export const IconTagList = defineComponent({
@@ -39,8 +39,23 @@ export const IconTagList = defineComponent({
       void router.push({ path: '/tags/create', query: { kind: _props.kind } })
     }
 
+    const onTouchMove = (e: TouchEvent) => {
+      if (!e) {
+        return
+      }
+      const x = document.elementFromPoint(
+        e?.touches?.[0]?.clientX ?? 0,
+        e?.touches?.[0]?.clientY ?? 0,
+      )
+      console.log('onTouchMove_______________________')
+      console.log(e)
+      console.log('x', x)
+      console.log('_______________________onTouchMove')
+    }
+
     return () => (
       <ul
+        onTouchmove={onTouchMove}
         class={cn(
           'grid grid-cols-[repeat(auto-fill,3em)] place-items-center justify-center',
           'py-1em px-.5em gap-x-[2em] gap-y-[1em]',
