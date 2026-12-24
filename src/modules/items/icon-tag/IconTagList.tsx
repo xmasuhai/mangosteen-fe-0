@@ -26,7 +26,7 @@ export type ItemTabTag = {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-20 22:18:42
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-24 23:07:21
+ * @LastEditTime: 2026-12-24 23:30:30
  * @FilePath: src/modules/items/icon-tag/IconTagList.tsx
  */
 export const IconTagList = defineComponent({
@@ -52,17 +52,16 @@ export const IconTagList = defineComponent({
     const preventContextmenu = (e: MouseEvent) => {
       e.preventDefault()
     }
-    onUnmounted(() => {
+    const clearEvent = () => {
       tagItemRef.value?.removeEventListener('contextmenu', preventContextmenu)
       tagItemRef.value = void 0
-    })
-
+    }
+    onUnmounted(clearEvent)
     const onLongPress = () => {
       console.log('长按')
     }
     const onTouchStart = (e: TouchEvent, tagId: number) => {
-      tagItemRef.value?.removeEventListener('contextmenu', preventContextmenu)
-      tagItemRef.value = void 0
+      clearEvent()
       onSelectTag(tagId)
       tagItemRef.value = e.currentTarget as HTMLLIElement
       timerRef.value = window.setTimeout(() => {
