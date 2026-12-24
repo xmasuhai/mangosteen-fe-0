@@ -6,7 +6,7 @@ import { requestMePromise } from '@/apis/v1/me.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-24 18:23:07
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-24 18:39:19
+ * @LastEditTime: 2026-12-24 20:39:54
  * @FilePath: src/router/guards/guardAuthRoutes.ts
  */
 export const guardAuthRoutes = (to: RouteLocationNormalizedGeneric) => [
@@ -25,6 +25,7 @@ export const guardAuthRoutes = (to: RouteLocationNormalizedGeneric) => [
         const params = new URLSearchParams(query as Record<string, string>)
         const paramsStr = params.toString() ? `?${params.toString()}` : ''
         const encodedReturnToPath = encodeURIComponent(`${to.path}${paramsStr}`)
+        // 错误状态已处理，成功返回跳转路径
         return `/sign_in?return_to=${encodedReturnToPath}`
       },
     ),
