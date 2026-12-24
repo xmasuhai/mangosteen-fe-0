@@ -1,4 +1,4 @@
-import { defineComponent, onMounted, onUnmounted, type PropType, useTemplateRef } from 'vue'
+import { defineComponent, type PropType } from 'vue'
 import { cn } from 'cn'
 
 /**
@@ -7,7 +7,7 @@ import { cn } from 'cn'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-19 16:53:10
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-24 22:04:51
+ * @LastEditTime: 2026-12-24 22:54:02
  * @FilePath: src/modules/items/icon-tag/IconTag.tsx
  */
 export const IconTag = defineComponent({
@@ -19,48 +19,16 @@ export const IconTag = defineComponent({
     // emoji 符号表情或者默认插槽二选一
     tagSign: { type: String as PropType<string> },
     onClick: { type: Function as PropType<() => void> },
+    onTouchstart: { type: Function as PropType<(e: TouchEvent) => void> },
+    onTouchend: { type: Function as PropType<(e: TouchEvent) => void> },
   },
   setup(_props, _ctx) {
-    const tagItemRef = useTemplateRef<HTMLLIElement>('tagItem')
-    const preventContextmenu = (e: MouseEvent) => {
-      e.preventDefault()
-    }
-    onMounted(() => {
-      const target = tagItemRef.value
-      if (!target) {
-        return
-      }
-      target?.addEventListener('contextmenu', preventContextmenu, { passive: false })
-      target.style.userSelect = 'none'
-    })
-    onUnmounted(() => {
-      tagItemRef.value?.removeEventListener('contextmenu', preventContextmenu)
-    })
-
-    let timer: number | undefined = undefined
-
-    const onLongPress = (e: TouchEvent) => {
-      e.preventDefault()
-      console.log('长按')
-    }
-    const onTouchStart = (e: TouchEvent) => {
-      _props.onClick?.()
-      timer = window.setTimeout(() => {
-        onLongPress(e)
-      }, 1000)
-    }
-
-    const onTouchEnd = (e: TouchEvent) => {
-      e.preventDefault()
-      clearTimeout(timer)
-    }
-
     return () => (
       <li
         ref="tagItem"
         onClick={_props.onClick}
-        onTouchstart={onTouchStart}
-        onTouchend={onTouchEnd}
+        onTouchstart={_props.onTouchstart}
+        onTouchend={_props.onTouchend}
         class="w-20vw gap-y-.5em relative flex flex-col items-center justify-center">
         <div
           class={cn(

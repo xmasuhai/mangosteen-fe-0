@@ -1,4 +1,12 @@
-import { defineComponent, type ComputedRef, type PropType } from 'vue'
+import {
+  defineComponent,
+  type ComputedRef,
+  type PropType,
+  onUnmounted,
+  shallowRef,
+  ref,
+  type Ref,
+} from 'vue'
 import { IconTag } from '@/modules/items/icon-tag/IconTag.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { cn } from 'cn'
@@ -18,7 +26,7 @@ export type ItemTabTag = {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-20 22:18:42
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-24 22:29:57
+ * @LastEditTime: 2026-12-24 23:07:21
  * @FilePath: src/modules/items/icon-tag/IconTagList.tsx
  */
 export const IconTagList = defineComponent({
@@ -30,7 +38,7 @@ export const IconTagList = defineComponent({
   },
   emits: ['update:selectedTagId'],
   setup(_props, _ctx) {
-    const selectTag = (tagId: number) => {
+    const onSelectTag = (tagId: number) => {
       _ctx.emit('update:selectedTagId', tagId)
     }
 
@@ -39,18 +47,50 @@ export const IconTagList = defineComponent({
       void router.push({ path: '/tags/create', query: { kind: _props.kind } })
     }
 
+    const timerRef: Ref<number | undefined> = ref(undefined)
+    const tagItemRef = shallowRef<HTMLLIElement>()
+    const preventContextmenu = (e: MouseEvent) => {
+      e.preventDefault()
+    }
+    onUnmounted(() => {
+      tagItemRef.value?.removeEventListener('contextmenu', preventContextmenu)
+      tagItemRef.value = void 0
+    })
+
+    const onLongPress = () => {
+      console.log('长按')
+    }
+    const onTouchStart = (e: TouchEvent, tagId: number) => {
+      tagItemRef.value?.removeEventListener('contextmenu', preventContextmenu)
+      tagItemRef.value = void 0
+      onSelectTag(tagId)
+      tagItemRef.value = e.currentTarget as HTMLLIElement
+      timerRef.value = window.setTimeout(() => {
+        onLongPress()
+      }, 1000)
+    }
+
+    const onTouchEnd = () => {
+      clearTimeout(timerRef.value)
+      const target = tagItemRef.value
+      if (!target) {
+        return
+      }
+      target?.addEventListener('contextmenu', preventContextmenu, { passive: false })
+      target.style.userSelect = 'none'
+    }
+
     const onTouchMove = (e: TouchEvent) => {
       if (!e) {
         return
       }
-      const x = document.elementFromPoint(
+      const pointedElement = document.elementFromPoint(
         e?.touches?.[0]?.clientX ?? 0,
         e?.touches?.[0]?.clientY ?? 0,
       )
-      console.log('onTouchMove_______________________')
-      console.log(e)
-      console.log('x', x)
-      console.log('_______________________onTouchMove')
+      if (!tagItemRef.value?.contains(pointedElement) && tagItemRef.value !== pointedElement) {
+        clearTimeout(timerRef.value)
+      }
     }
 
     return () => (
@@ -70,7 +110,9 @@ export const IconTagList = defineComponent({
             tagId={tag.id}
             tagName={tag.name}
             tagSign={tag.sign}
-            onClick={() => selectTag(tag.id)}
+            onClick={() => onSelectTag(tag.id)}
+            onTouchstart={(e) => onTouchStart(e, tag.id)}
+            onTouchend={onTouchEnd}
           />
         ))}
       </ul>
