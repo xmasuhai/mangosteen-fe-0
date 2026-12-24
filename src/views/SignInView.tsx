@@ -34,14 +34,12 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 10:52:57
+ * @LastEditTime: 2026-12-24 15:00:47
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
   name: 'SignInView',
   setup(/* _props, _ctx */) {
-    const route = useRoute()
-    const router = useRouter()
     const { formData, errorHash: errors, revalidateFormItems } = useSignInStore()
 
     const { emit } = useEventWithCompLifeCycle('validate', validationCodeListener)
@@ -56,6 +54,8 @@ export const SignInView = defineComponent({
     const { setError } = useSignInStore()
     const onSubmitError = (error: AxiosError<FormValidatingData>) =>
       responseErrorHandler({ error, setError })
+    const route = useRoute()
+    const router = useRouter()
     const onSubmit = async (e: SubmitEvent) => {
       e.preventDefault()
       revalidateFormItems(formData, formRules, errors)
@@ -67,18 +67,19 @@ export const SignInView = defineComponent({
           params: genGetMockApiSearchParams({ _mock: 'session' }, false),
         })
         .catch(onSubmitError)
-
-      console.log('SignInView_______________________')
-      console.log('%c 2 --> response: ', 'color:#0f0;', response)
-      console.log('_______________________SignInView')
-
-      emit({ type: 'success', message: '登录成功' })
       window.localStorage.setItem('jwt', response.data.jwt)
+      emit({ type: 'success', message: '登录成功' })
+
+      /* 路由恢复（保留原查询参数）与跳转逻辑（默认跳转地址为首页'/'） */
       const return_to = route.query.return_to?.toString() ?? '/'
+      console.log('onSubmit_______________________')
+      console.log('%c 2 --> return_to: ', 'color:#0f0;', return_to)
+      console.log('_______________________onSubmit')
       // 成功登录后，再请求获取用户信息，验证 jwt 是否有效；
       // 有效则跳转回return_to；无效则仅提示登录失败
       void refreshMe()
       void router.replace(return_to)
+
       /*
       await refreshMe().then(
         () => router.replace(return_to),
@@ -86,7 +87,7 @@ export const SignInView = defineComponent({
           const errorHandler = (errors?: AxiosError<FormValidatingData>) =>
             emit({ type: 'danger', message: errors?.response?.statusText ?? '登录失败' })
           await responseErrorHandler({ error, errorHandler })
-        },
+        }
       )
       */
       // router.push(`sign_in?return_to=${encodeURIComponent(route.fullPath)}`)
