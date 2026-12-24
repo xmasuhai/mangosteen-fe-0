@@ -7,7 +7,7 @@ import { cn } from 'cn'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-19 16:53:10
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-24 22:54:02
+ * @LastEditTime: 2026-12-24 23:12:00
  * @FilePath: src/modules/items/icon-tag/IconTag.tsx
  */
 export const IconTag = defineComponent({
@@ -18,14 +18,13 @@ export const IconTag = defineComponent({
     tagName: { type: String as PropType<string>, default: '' },
     // emoji 符号表情或者默认插槽二选一
     tagSign: { type: String as PropType<string> },
-    onClick: { type: Function as PropType<() => void> },
-    onTouchstart: { type: Function as PropType<(e: TouchEvent) => void> },
-    onTouchend: { type: Function as PropType<(e: TouchEvent) => void> },
+    onClick: { type: Function as PropType<() => void>, default: () => void 0 },
+    onTouchstart: { type: Function as PropType<(e: TouchEvent) => void>, default: () => void 0 },
+    onTouchend: { type: Function as PropType<(e: TouchEvent) => void>, default: () => void 0 },
   },
   setup(_props, _ctx) {
     return () => (
       <li
-        ref="tagItem"
         onClick={_props.onClick}
         onTouchstart={_props.onTouchstart}
         onTouchend={_props.onTouchend}
@@ -42,6 +41,7 @@ export const IconTag = defineComponent({
             {_props.tagSign ?? _ctx.slots?.default?.()}
           </span>
         </div>
+
         <div
           class={cn(
             'text-12px mt-.25em max-w-6em truncate',
