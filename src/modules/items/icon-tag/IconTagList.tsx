@@ -2,16 +2,17 @@ import {
   defineComponent,
   type ComputedRef,
   type PropType,
-  onUnmounted,
-  shallowRef,
-  ref,
-  type Ref,
+  // onUnmounted,
+  // shallowRef,
+  // ref,
+  // type Ref,
 } from 'vue'
 import { IconTag } from '@/modules/items/icon-tag/IconTag.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { cn } from 'cn'
 import type { Item, TagParams, TabKind } from '@/global'
 import { useRouter } from 'vue-router'
+import { useLongPress } from '@/hooks/useLongPress.ts'
 
 export type ItemTabTag = {
   tabId: Item['kind']
@@ -26,7 +27,7 @@ export type ItemTabTag = {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-20 22:18:42
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-24 23:30:30
+ * @LastEditTime: 2026-12-25 16:18:51
  * @FilePath: src/modules/items/icon-tag/IconTagList.tsx
  */
 export const IconTagList = defineComponent({
@@ -38,7 +39,10 @@ export const IconTagList = defineComponent({
   },
   emits: ['update:selectedTagId'],
   setup(_props, _ctx) {
-    const onSelectTag = (tagId: number) => {
+    const onSelectTag = (tagId?: number) => {
+      if (!tagId) {
+        return
+      }
       _ctx.emit('update:selectedTagId', tagId)
     }
 
@@ -47,6 +51,14 @@ export const IconTagList = defineComponent({
       void router.push({ path: '/tags/create', query: { kind: _props.kind } })
     }
 
+    const { onTouchStart, onTouchEnd, onTouchMove } = useLongPress<HTMLLIElement, number>({
+      handler: () => {
+        console.log('长按')
+      },
+      onPointStart: onSelectTag,
+    })
+
+    /*
     const timerRef: Ref<number | undefined> = ref(undefined)
     const tagItemRef = shallowRef<HTMLLIElement>()
     const preventContextmenu = (e: MouseEvent) => {
@@ -91,6 +103,7 @@ export const IconTagList = defineComponent({
         clearTimeout(timerRef.value)
       }
     }
+    */
 
     return () => (
       <ul
