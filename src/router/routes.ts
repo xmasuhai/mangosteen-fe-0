@@ -14,13 +14,14 @@ import { TechStackView } from '@/views/TechStackView.tsx'
 import { welcomeRouter } from '@/router/welcomeRouter.ts'
 import { guardRouteQueryKind } from '@/router/guards/guardRouteQueryKind.ts'
 import { guardRouteQueryId } from '@/router/guards/guardRouteQueryId.ts'
+import { useTagKindQueryToTextProps } from '@/hooks/useTagKindQueryToTextProps.ts'
 
 /**
  * @Description: 路由表
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-09-22 20:47:37
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-25 21:18:47
+ * @LastEditTime: 2026-12-25 22:15:19
  * @FilePath: src/router/routes.ts
  */
 export const routes: RouteRecordRaw[] = [
@@ -57,6 +58,7 @@ export const routes: RouteRecordRaw[] = [
     path: '/tags',
     name: 'tags',
     component: TagView,
+    props: useTagKindQueryToTextProps,
     children: [
       { path: '', name: 'tagDefault', redirect: '/tags/create' },
       {

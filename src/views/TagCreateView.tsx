@@ -1,32 +1,28 @@
-import { defineComponent } from 'vue'
+import { defineComponent, type PropType } from 'vue'
 import { MainLayout } from '@/components/layout/MainLayout.tsx'
 import { TagForm } from '@/modules/tags/TagForm.tsx'
 import { GoBack } from '@/components/nav/GoBack'
-import { useRoute } from 'vue-router'
+import type { TabKind } from '@/global'
 
 /**
  * @Description: 创建标签页
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 15:53:31
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-10-17 22:15:56
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-25 22:53:35
  * @FilePath: src/views/TagCreateView.tsx
  */
 export const TagCreateView = defineComponent({
   name: 'TagCreateView',
-  setup(/* _props, _ctx */) {
-    const tagKindHash = {
-      expenses: '支出',
-      incomes: '收入',
-    }
-    const route = useRoute()
-    const titleKind = route.query.kind as keyof typeof tagKindHash
-    const titleKindText = tagKindHash[titleKind] ?? ''
+  props: {
+    tagKindText: { type: String as PropType<TabKind>, required: true },
+  },
+  setup(_props, _ctx) {
     return () => (
       <MainLayout>
         {{
-          title: () => `创建${titleKindText}标签`,
-          icon: () => <GoBack />,
+          title: () => `创建${_props.tagKindText}标签`,
+          icon: () => <GoBack ifReturnToPath={false} />,
           default: () => <TagForm mode="create" />,
         }}
       </MainLayout>
