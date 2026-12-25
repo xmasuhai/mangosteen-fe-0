@@ -1,11 +1,11 @@
-import { defineComponent, toRaw, type PropType, computed } from 'vue'
+import { defineComponent, toRaw, type PropType, computed, onMounted } from 'vue'
 import { FormContainer } from '@/components/form/FormContainer.tsx'
 import { FormItem } from '@/components/form/FormItem.tsx'
 import type { FormErrorsType, FormRules } from '@/shared/validator/formValidateTypes.ts'
 import { useTagCreateStore } from '@/stores/useTagCreateStore.ts'
 import { useTagEditStore } from '@/stores/useTagEditStore.ts'
 import { useRoute, useRouter } from 'vue-router'
-import type { ResourceError, TabKind, TagParams } from '@/global'
+import type { Resource, ResourceError, TabKind, TagParams } from '@/global'
 import { hasError } from '@/shared/validator/formValidateTools'
 import { requestApiV1 } from '@/shared/request/HttpClient'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams'
@@ -24,7 +24,7 @@ type TagFormMode = 'create' | 'edit'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-17 15:55:38
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-25 18:33:35
+ * @LastEditTime: 2026-12-25 23:45:32
  * @FilePath: src/modules/tags/TagForm.tsx
  */
 export const TagForm = defineComponent({
@@ -36,11 +36,13 @@ export const TagForm = defineComponent({
   },
   setup(_props, _ctx) {
     const ifEditMode = computed(() => _props.mode === 'edit')
-    const formRules = [
-      { key: 'name', type: 'required', required: true, message: '必填' },
-      { key: 'name', type: 'pattern', regexp: /^.{1,4}$/, message: '只能填1到4个字符' },
-      { key: 'sign', type: 'required', required: true, message: '必填' },
-    ] satisfies FormRules<typeof formData>
+    const { emit: emitSuccess } = useEventWithCompLifeCycle('success', () =>
+      globalHintHandler({
+        type: 'success',
+        message: ifEditMode.value ? '编辑标签成功' : '创建标签成功',
+      }),
+    )
+
     const {
       formData,
       setData,
@@ -49,18 +51,35 @@ export const TagForm = defineComponent({
       revalidateFormItems,
     } = ifEditMode.value ? useTagEditStore() : useTagCreateStore()
 
+    const formRules = [
+      { key: 'name', type: 'required', required: true, message: '必填' },
+      { key: 'name', type: 'pattern', regexp: /^.{1,4}$/, message: '只能填1到4个字符' },
+      { key: 'sign', type: 'required', required: true, message: '必填' },
+    ] satisfies FormRules<typeof formData>
+
     const route = useRoute()
     const router = useRouter()
     // 已在路由独享守卫中拦截非法 kind 值
     const kind = route.query.kind?.toString() as TabKind
     setData({ kind })
 
-    const { emit: emitSuccess } = useEventWithCompLifeCycle('success', () =>
-      globalHintHandler({ type: 'success', message: '创建标签成功' }),
-    )
+    onMounted(async () => {
+      if (!_props.tagId || !ifEditMode.value) {
+        return
+      }
+      const response = await requestApiV1.get<Resource<TagParams>>(`/tags/${_props.tagId}`, {
+        ...genGetMockApiSearchParams({ _mock: 'tagEdit', mock: 'no', kind }, true),
+      })
+      const { name, sign } = response.data.resource
+
+      setData({ name, sign })
+
+      console.log('TagForm_______________________')
+      console.log('%c 2 --> response: ', 'color:#0f0;', response)
+      console.log('_______________________TagForm')
+    })
 
     type PostTagError = ResourceError<FormErrorsType<TagParams>>
-
     const onError = (error?: AxiosError<PostTagError>) => {
       if (!error) {
         throw error
