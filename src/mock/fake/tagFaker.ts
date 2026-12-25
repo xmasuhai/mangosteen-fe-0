@@ -1,5 +1,5 @@
 import { customFaker } from '@/mock/fake/customFaker.ts'
-import type { TagParams, TabKind } from '@/global'
+import type { TagParams, TabKind, Tag } from '@/global'
 import type { MockResourcesResponse } from '@/mock/mockType'
 
 let id: number = 0
@@ -9,10 +9,7 @@ const createId = () => {
   return id
 }
 
-export const createFakeTag = (
-  kind: TabKind = 'incomes',
-  attrs?: Partial<TagParams>,
-): TagParams => ({
+export const createFakeTag = (kind: TabKind = 'incomes', attrs?: Partial<TagParams>): Tag => ({
   id: createId(),
   name: customFaker.helpers.arrayElement([
     customFaker.food.dish(),
@@ -30,6 +27,8 @@ export const createFakeTag = (
   sign_id: createId(),
   user_id: 1,
   kind,
+  created_at: customFaker.date.past(),
+  updated_at: customFaker.date.recent(),
   ...attrs,
 })
 
@@ -48,7 +47,7 @@ export const createFakeTags = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-20 20:38:49
+ * @LastEditTime: 2026-12-25 23:37:59
  * @FilePath: src/mock/fake/tagFaker.ts
  */
 export const createItemsMockResponse = (
