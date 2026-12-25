@@ -6,6 +6,8 @@ import type { Item, TagParams, TabKind, Tag } from '@/global'
 import { useRouter } from 'vue-router'
 import { useLongPress } from '@/hooks/useLongPress.ts'
 import { useReturnToQueryStr } from '@/hooks/useReturnToQueryStr.ts'
+import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle.ts'
+import { globalHintHandler } from '@/shared/events/genNotifier.ts'
 
 export type ItemTabTag = {
   tabId: Item['kind']
@@ -20,7 +22,7 @@ export type ItemTabTag = {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-20 22:18:42
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-25 17:10:57
+ * @LastEditTime: 2026-12-25 20:58:14
  * @FilePath: src/modules/items/icon-tag/IconTagList.tsx
  */
 export const IconTagList = defineComponent({
@@ -32,6 +34,13 @@ export const IconTagList = defineComponent({
   },
   emits: ['update:selectedTagId'],
   setup(_props, _ctx) {
+    useEventWithCompLifeCycle('query-kind-guard', () =>
+      globalHintHandler({ type: 'danger', message: 'kind 传参错误' }),
+    )
+    useEventWithCompLifeCycle('query-id-guard', () =>
+      globalHintHandler({ type: 'danger', message: 'id 传参错误' }),
+    )
+
     const onSelectTag = (tagId?: number) => {
       if (!tagId) {
         return

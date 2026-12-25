@@ -20,7 +20,7 @@ import { guardRouteQueryId } from '@/router/guards/guardRouteQueryId.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-09-22 20:47:37
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-25 18:31:29
+ * @LastEditTime: 2026-12-25 20:58:56
  * @FilePath: src/router/routes.ts
  */
 export const routes: RouteRecordRaw[] = [
@@ -64,6 +64,12 @@ export const routes: RouteRecordRaw[] = [
         name: 'tagCreate',
         component: TagCreateView,
         beforeEnter: [guardRouteQueryKind],
+      },
+      {
+        path: 'edit',
+        redirect: '/edit/:id',
+        name: 'tagEditEmpty',
+        beforeEnter: [guardRouteQueryKind, guardRouteQueryId],
       },
       {
         path: 'edit/:id',
