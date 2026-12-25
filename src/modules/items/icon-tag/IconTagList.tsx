@@ -1,18 +1,11 @@
-import {
-  defineComponent,
-  type ComputedRef,
-  type PropType,
-  // onUnmounted,
-  // shallowRef,
-  // ref,
-  // type Ref,
-} from 'vue'
+import { defineComponent, type ComputedRef, type PropType } from 'vue'
 import { IconTag } from '@/modules/items/icon-tag/IconTag.tsx'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { cn } from 'cn'
-import type { Item, TagParams, TabKind } from '@/global'
+import type { Item, TagParams, TabKind, Tag } from '@/global'
 import { useRouter } from 'vue-router'
 import { useLongPress } from '@/hooks/useLongPress.ts'
+import { useReturnToQueryStr } from '@/hooks/useReturnToQueryStr.ts'
 
 export type ItemTabTag = {
   tabId: Item['kind']
@@ -27,7 +20,7 @@ export type ItemTabTag = {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-20 22:18:42
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-25 16:18:51
+ * @LastEditTime: 2026-12-25 17:10:57
  * @FilePath: src/modules/items/icon-tag/IconTagList.tsx
  */
 export const IconTagList = defineComponent({
@@ -47,63 +40,25 @@ export const IconTagList = defineComponent({
     }
 
     const router = useRouter()
+
     const goToCreateTagPage = () => {
       void router.push({ path: '/tags/create', query: { kind: _props.kind } })
     }
 
-    const { onTouchStart, onTouchEnd, onTouchMove } = useLongPress<HTMLLIElement, number>({
+    const { return_to_path_without_key } = useReturnToQueryStr()
+    const { onTouchStart, onTouchEnd, onTouchMove } = useLongPress<HTMLLIElement, Tag['id']>({
       handler: () => {
-        console.log('长按')
+        const tagId = _props.selectedTagId
+        if (!tagId) {
+          return
+        }
+        void router.push({
+          path: `/tags/edit/${tagId}`,
+          query: { kind: _props.kind, return_to: return_to_path_without_key },
+        })
       },
       onPointStart: onSelectTag,
     })
-
-    /*
-    const timerRef: Ref<number | undefined> = ref(undefined)
-    const tagItemRef = shallowRef<HTMLLIElement>()
-    const preventContextmenu = (e: MouseEvent) => {
-      e.preventDefault()
-    }
-    const clearEvent = () => {
-      tagItemRef.value?.removeEventListener('contextmenu', preventContextmenu)
-      tagItemRef.value = void 0
-    }
-    onUnmounted(clearEvent)
-    const onLongPress = () => {
-      console.log('长按')
-    }
-    const onTouchStart = (e: TouchEvent, tagId: number) => {
-      clearEvent()
-      onSelectTag(tagId)
-      tagItemRef.value = e.currentTarget as HTMLLIElement
-      timerRef.value = window.setTimeout(() => {
-        onLongPress()
-      }, 1000)
-    }
-
-    const onTouchEnd = () => {
-      clearTimeout(timerRef.value)
-      const target = tagItemRef.value
-      if (!target) {
-        return
-      }
-      target?.addEventListener('contextmenu', preventContextmenu, { passive: false })
-      target.style.userSelect = 'none'
-    }
-
-    const onTouchMove = (e: TouchEvent) => {
-      if (!e) {
-        return
-      }
-      const pointedElement = document.elementFromPoint(
-        e?.touches?.[0]?.clientX ?? 0,
-        e?.touches?.[0]?.clientY ?? 0,
-      )
-      if (!tagItemRef.value?.contains(pointedElement) && tagItemRef.value !== pointedElement) {
-        clearTimeout(timerRef.value)
-      }
-    }
-    */
 
     return () => (
       <ul
