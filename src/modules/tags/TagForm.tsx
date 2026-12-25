@@ -24,7 +24,7 @@ type TagFormMode = 'create' | 'edit'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-17 15:55:38
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-08 22:06:22
+ * @LastEditTime: 2026-12-25 18:33:35
  * @FilePath: src/modules/tags/TagForm.tsx
  */
 export const TagForm = defineComponent({
@@ -32,6 +32,7 @@ export const TagForm = defineComponent({
   props: {
     /* 仅当编辑tag时，有表单默认数据，通过 props 传入；暂时占位 */
     mode: { type: String as PropType<TagFormMode>, default: 'edit' },
+    tagId: { type: Number as PropType<number> },
   },
   setup(_props, _ctx) {
     const ifEditMode = computed(() => _props.mode === 'edit')
@@ -47,16 +48,11 @@ export const TagForm = defineComponent({
       errorHash: errors,
       revalidateFormItems,
     } = ifEditMode.value ? useTagEditStore() : useTagCreateStore()
+
     const route = useRoute()
     const router = useRouter()
+    // 已在路由独享守卫中拦截非法 kind 值
     const kind = route.query.kind?.toString() as TabKind
-    if (!kind) {
-      // TODO：实现倒计时，提示读秒跳转
-      setTimeout(() => {
-        router.push('/items/create')
-      }, 5000)
-      return () => <span>出错了，正在跳转记账页面...</span>
-    }
     setData({ kind })
 
     const { emit: emitSuccess } = useEventWithCompLifeCycle('success', () =>
@@ -69,7 +65,7 @@ export const TagForm = defineComponent({
       if (!error) {
         throw error
       }
-      responseErrorHandler({ error })
+      void responseErrorHandler({ error })
     }
 
     const onSubmit = async (e: SubmitEvent) => {
@@ -105,7 +101,7 @@ export const TagForm = defineComponent({
           error={errors.sign?.join(', ')}
         />
         <FormItem>
-          <p class="flex justify-center items-center">记账时长按即可进行编辑</p>
+          <p class="flex items-center justify-center">记账时长按即可进行编辑</p>
         </FormItem>
         <FormItem type="submit" buttonConfig={{ level: 'primary', text: '保存' }} />
         {ifEditMode.value && (

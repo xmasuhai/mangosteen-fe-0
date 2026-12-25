@@ -12,13 +12,15 @@ import { ExportView } from '@/views/ExportView.tsx'
 import { NotifyView } from '@/views/NotifyView.tsx'
 import { TechStackView } from '@/views/TechStackView.tsx'
 import { welcomeRouter } from '@/router/welcomeRouter.ts'
+import { guardRouteQueryKind } from '@/router/guards/guardRouteQueryKind.ts'
+import { guardRouteQueryId } from '@/router/guards/guardRouteQueryId.ts'
 
 /**
  * @Description: 路由表
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-09-22 20:47:37
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-11 13:10:57
+ * @LastEditTime: 2026-12-25 18:31:29
  * @FilePath: src/router/routes.ts
  */
 export const routes: RouteRecordRaw[] = [
@@ -57,8 +59,18 @@ export const routes: RouteRecordRaw[] = [
     component: TagView,
     children: [
       { path: '', name: 'tagDefault', redirect: '/tags/create' },
-      { path: 'create', name: 'tagCreate', component: TagCreateView },
-      { path: 'edit/:id', name: 'tagEdit', component: TagEditView },
+      {
+        path: 'create',
+        name: 'tagCreate',
+        component: TagCreateView,
+        beforeEnter: [guardRouteQueryKind],
+      },
+      {
+        path: 'edit/:id',
+        name: 'tagEdit',
+        component: TagEditView,
+        beforeEnter: [guardRouteQueryKind, guardRouteQueryId],
+      },
     ],
   },
 ]
