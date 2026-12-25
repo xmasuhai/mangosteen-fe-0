@@ -21,36 +21,39 @@ declare module '@svgoStore' {
     Notify = 'notify',
     Pig = 'pig',
     Radix_point = 'radix_point',
+    SalaryCalendar = 'salary-calendar',
     Sign_in = 'sign_in',
     SpinningTop = 'spinning-top',
+    TagDollar = 'tag-dollar',
     Tech_stack = 'tech_stack',
+    WorkCard = 'work-card',
   }
 
-  export type SvgIconName = 'add' | 'back-arrow' | 'backspace' | 'chart' | 'clock' | 'cloud' | 'date' | 'decimal_point' | 'export' | 'loading' | 'mangosteen' | 'menu' | 'notes' | 'notify' | 'pig' | 'radix_point' | 'sign_in' | 'spinning-top' | 'tech_stack'
+  export type SvgIconName = 'add' | 'back-arrow' | 'backspace' | 'chart' | 'clock' | 'cloud' | 'date' | 'decimal_point' | 'export' | 'loading' | 'mangosteen' | 'menu' | 'notes' | 'notify' | 'pig' | 'radix_point' | 'salary-calendar' | 'sign_in' | 'spinning-top' | 'tag-dollar' | 'tech_stack' | 'work-card'
   export type SvgIconNames = SvgIconName
 
-  export const svgIconNames: readonly ["add","back-arrow","backspace","chart","clock","cloud","date","decimal_point","export","loading","mangosteen","menu","notes","notify","pig","radix_point","sign_in","spinning-top","tech_stack"]
-  export const iconNames: readonly ["add","back-arrow","backspace","chart","clock","cloud","date","decimal_point","export","loading","mangosteen","menu","notes","notify","pig","radix_point","sign_in","spinning-top","tech_stack"]
+  export const svgIconNames: readonly ["add","back-arrow","backspace","chart","clock","cloud","date","decimal_point","export","loading","mangosteen","menu","notes","notify","pig","radix_point","salary-calendar","sign_in","spinning-top","tag-dollar","tech_stack","work-card"]
+  export const iconNames: readonly ["add","back-arrow","backspace","chart","clock","cloud","date","decimal_point","export","loading","mangosteen","menu","notes","notify","pig","radix_point","salary-calendar","sign_in","spinning-top","tag-dollar","tech_stack","work-card"]
 
-  export const svgIconIds: readonly ["icon-add","icon-back-arrow","icon-backspace","icon-chart","icon-clock","icon-cloud","icon-date","icon-decimal_point","icon-export","icon-loading","icon-mangosteen","icon-menu","icon-notes","icon-notify","icon-pig","icon-radix_point","icon-sign_in","icon-spinning-top","icon-tech_stack"]
-  export const ids: readonly ["icon-add","icon-back-arrow","icon-backspace","icon-chart","icon-clock","icon-cloud","icon-date","icon-decimal_point","icon-export","icon-loading","icon-mangosteen","icon-menu","icon-notes","icon-notify","icon-pig","icon-radix_point","icon-sign_in","icon-spinning-top","icon-tech_stack"]
+  export const svgIconIds: readonly ["icon-add","icon-back-arrow","icon-backspace","icon-chart","icon-clock","icon-cloud","icon-date","icon-decimal_point","icon-export","icon-loading","icon-mangosteen","icon-menu","icon-notes","icon-notify","icon-pig","icon-radix_point","icon-salary-calendar","icon-sign_in","icon-spinning-top","icon-tag-dollar","icon-tech_stack","icon-work-card"]
+  export const ids: readonly ["icon-add","icon-back-arrow","icon-backspace","icon-chart","icon-clock","icon-cloud","icon-date","icon-decimal_point","icon-export","icon-loading","icon-mangosteen","icon-menu","icon-notes","icon-notify","icon-pig","icon-radix_point","icon-salary-calendar","icon-sign_in","icon-spinning-top","icon-tag-dollar","icon-tech_stack","icon-work-card"]
 
-  const defaultExport: readonly ["add","back-arrow","backspace","chart","clock","cloud","date","decimal_point","export","loading","mangosteen","menu","notes","notify","pig","radix_point","sign_in","spinning-top","tech_stack"]
+  const defaultExport: readonly ["add","back-arrow","backspace","chart","clock","cloud","date","decimal_point","export","loading","mangosteen","menu","notes","notify","pig","radix_point","salary-calendar","sign_in","spinning-top","tag-dollar","tech_stack","work-card"]
   export default defaultExport
 }
 
 declare module 'virtual:svgoStore' {
   export * from '@svgoStore'
-  const defaultExport: readonly ["add","back-arrow","backspace","chart","clock","cloud","date","decimal_point","export","loading","mangosteen","menu","notes","notify","pig","radix_point","sign_in","spinning-top","tech_stack"]
+  const defaultExport: readonly ["add","back-arrow","backspace","chart","clock","cloud","date","decimal_point","export","loading","mangosteen","menu","notes","notify","pig","radix_point","salary-calendar","sign_in","spinning-top","tag-dollar","tech_stack","work-card"]
   export default defaultExport
 }
 
 declare module 'virtual:svg-icons/names' {
-  const names: readonly ["add","back-arrow","backspace","chart","clock","cloud","date","decimal_point","export","loading","mangosteen","menu","notes","notify","pig","radix_point","sign_in","spinning-top","tech_stack"]
+  const names: readonly ["add","back-arrow","backspace","chart","clock","cloud","date","decimal_point","export","loading","mangosteen","menu","notes","notify","pig","radix_point","salary-calendar","sign_in","spinning-top","tag-dollar","tech_stack","work-card"]
   export default names
 }
 
 declare module 'virtual:svg-icons/ids' {
-  const ids: readonly ["icon-add","icon-back-arrow","icon-backspace","icon-chart","icon-clock","icon-cloud","icon-date","icon-decimal_point","icon-export","icon-loading","icon-mangosteen","icon-menu","icon-notes","icon-notify","icon-pig","icon-radix_point","icon-sign_in","icon-spinning-top","icon-tech_stack"]
+  const ids: readonly ["icon-add","icon-back-arrow","icon-backspace","icon-chart","icon-clock","icon-cloud","icon-date","icon-decimal_point","icon-export","icon-loading","icon-mangosteen","icon-menu","icon-notes","icon-notify","icon-pig","icon-radix_point","icon-salary-calendar","icon-sign_in","icon-spinning-top","icon-tag-dollar","icon-tech_stack","icon-work-card"]
   export default ids
 }
