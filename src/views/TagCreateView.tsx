@@ -9,12 +9,13 @@ import type { TabKind } from '@/global'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 15:53:31
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-25 22:53:35
+ * @LastEditTime: 2026-12-25 23:09:09
  * @FilePath: src/views/TagCreateView.tsx
  */
 export const TagCreateView = defineComponent({
   name: 'TagCreateView',
   props: {
+    // 通过路由表传参 props: useTagKindQueryToTextProps 获取
     tagKindText: { type: String as PropType<TabKind>, required: true },
   },
   setup(_props, _ctx) {

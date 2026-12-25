@@ -5,9 +5,9 @@ import { computed, defineComponent, type PropType, type VNode } from 'vue'
  * @Description: label.for input.id 联动
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-21 23:10:05
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-10-22 19:34:58
- * @FilePath: src/components/form/LabelOrDivWrapper.tsx
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-25 23:47:40
+ * @FilePath: src/components/form/items/LabelOrDivWrapper.tsx
  */
 export const LabelOrDivWrapper = defineComponent({
   name: 'LabelOrDivWrapper',
@@ -17,7 +17,7 @@ export const LabelOrDivWrapper = defineComponent({
     labelFor: { type: String, default: '' },
     label: { type: String as PropType<string> },
     hasLabelColon: { type: Boolean as PropType<boolean> },
-    extraHint: { type: [String, Object] as PropType<string | VNode>, default: '', },
+    extraHint: { type: [String, Object] as PropType<string | VNode>, default: '' },
   },
   setup(_props, _ctx) {
     const labelContent = computed(() => (

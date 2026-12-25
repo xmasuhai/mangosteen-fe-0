@@ -10,12 +10,13 @@ import type { TabKind } from '@/global'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 15:54:11
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-25 22:53:22
+ * @LastEditTime: 2026-12-25 23:09:05
  * @FilePath: src/views/TagEditView.tsx
  */
 export const TagEditView = defineComponent({
   name: 'TagEditView',
   props: {
+    // 通过路由表传参 props: useTagKindQueryToTextProps 获取
     tagKindText: { type: String as PropType<TabKind>, required: true },
   },
   setup(_props, _ctx) {
