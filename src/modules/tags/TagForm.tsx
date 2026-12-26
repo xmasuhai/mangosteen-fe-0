@@ -15,6 +15,7 @@ import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle'
 import { globalHintHandler } from '@/shared/events/genNotifier'
 
 type TagFormMode = 'create' | 'edit'
+type PostTagError = ResourceError<FormErrorsType<TagParams>>
 
 /**
  * @Description: 标签表单组件
@@ -24,7 +25,7 @@ type TagFormMode = 'create' | 'edit'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-17 15:55:38
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-25 23:45:32
+ * @LastEditTime: 2026-12-26 16:04:44
  * @FilePath: src/modules/tags/TagForm.tsx
  */
 export const TagForm = defineComponent({
@@ -48,6 +49,7 @@ export const TagForm = defineComponent({
       setData,
       initData,
       errorHash: errors,
+      setError,
       revalidateFormItems,
     } = ifEditMode.value ? useTagEditStore() : useTagCreateStore()
 
@@ -62,30 +64,30 @@ export const TagForm = defineComponent({
     // 已在路由独享守卫中拦截非法 kind 值
     const kind = route.query.kind?.toString() as TabKind
     setData({ kind })
+    const onError = (error?: AxiosError<PostTagError>) => {
+      if (!error) {
+        throw error
+      }
+      void responseErrorHandler({ error, setError })
+      throw error
+    }
 
     onMounted(async () => {
       if (!_props.tagId || !ifEditMode.value) {
         return
       }
-      const response = await requestApiV1.get<Resource<TagParams>>(`/tags/${_props.tagId}`, {
-        ...genGetMockApiSearchParams({ _mock: 'tagEdit', mock: 'no', kind }, true),
-      })
+      const response = await requestApiV1
+        .get<Resource<TagParams>>(`/tags/${_props.tagId}`, {
+          ...genGetMockApiSearchParams({ /* _mock: 'tagEdit', */ mock: 'yes', kind }, true),
+        })
+        .catch(onError)
       const { name, sign } = response.data.resource
-
       setData({ name, sign })
 
       console.log('TagForm_______________________')
       console.log('%c 2 --> response: ', 'color:#0f0;', response)
       console.log('_______________________TagForm')
     })
-
-    type PostTagError = ResourceError<FormErrorsType<TagParams>>
-    const onError = (error?: AxiosError<PostTagError>) => {
-      if (!error) {
-        throw error
-      }
-      void responseErrorHandler({ error })
-    }
 
     const onSubmit = async (e: SubmitEvent) => {
       e.preventDefault()
