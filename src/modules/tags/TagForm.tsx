@@ -1,4 +1,4 @@
-import { defineComponent, toRaw, type PropType, computed, onMounted } from 'vue'
+import { defineComponent, toRaw, type PropType, computed, onMounted, reactive } from 'vue'
 import { FormContainer } from '@/components/form/FormContainer.tsx'
 import { FormItem } from '@/components/form/FormItem.tsx'
 import type { FormErrorsType, FormRules } from '@/shared/validator/formValidateTypes.ts'
@@ -13,6 +13,7 @@ import type { AxiosError } from 'axios'
 import { responseErrorHandler } from '@/shared/request/responseErrorHandler'
 import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle'
 import { globalHintHandler } from '@/shared/events/genNotifier'
+import { showConfirmDialog, type NotifyOptions } from 'vant'
 
 type TagFormMode = 'create' | 'edit'
 type PostTagError = ResourceError<FormErrorsType<TagParams>>
@@ -25,7 +26,7 @@ type PostTagError = ResourceError<FormErrorsType<TagParams>>
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-17 15:55:38
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 21:32:15
+ * @LastEditTime: 2026-12-26 22:27:40
  * @FilePath: src/modules/tags/TagForm.tsx
  */
 export const TagForm = defineComponent({
@@ -37,11 +38,12 @@ export const TagForm = defineComponent({
   },
   setup(_props, _ctx) {
     const ifEditMode = computed(() => _props.mode === 'edit')
+    const eventOptions = reactive<Partial<NotifyOptions>>({
+      type: 'success',
+      message: ifEditMode.value ? '编辑标签成功' : '创建标签成功',
+    })
     const { emit: emitSuccess } = useEventWithCompLifeCycle('success', () =>
-      globalHintHandler({
-        type: 'success',
-        message: ifEditMode.value ? '编辑标签成功' : '创建标签成功',
-      }),
+      globalHintHandler(toRaw(eventOptions)),
     )
 
     const {
@@ -92,14 +94,44 @@ export const TagForm = defineComponent({
         return
       }
 
-      const promise = ifEditMode.value && _props.tagId
-        ? requestApiV1.patch<Partial<TagParams>>(`/tags/${formData.id}`, toRaw(formData), {
-            params: genGetMockApiSearchParams({ /*_mock: 'tagEdit',*/ mock: 'yes' }, true),
-          })
-        : requestApiV1.post<Partial<TagParams>>('/tags', toRaw(formData), {
-            params: genGetMockApiSearchParams({ /*_mock: 'tagCreate',*/ mock: 'yes' }, true),
-          })
+      const promise =
+        ifEditMode.value && _props.tagId
+          ? requestApiV1.patch<Partial<TagParams>>(`/tags/${formData.id}`, toRaw(formData), {
+              params: genGetMockApiSearchParams({ /*_mock: 'tagEdit',*/ mock: 'yes' }, true),
+            })
+          : requestApiV1.post<Partial<TagParams>>('/tags', toRaw(formData), {
+              params: genGetMockApiSearchParams({ /*_mock: 'tagCreate',*/ mock: 'yes' }, true),
+            })
       await promise.catch(onError)
+      emitSuccess()
+      initData()
+      router.back()
+    }
+
+    const onDeleteTag = async () => {
+      if (!_props.tagId || !ifEditMode.value) {
+        return
+      }
+      await showConfirmDialog({
+        title: '标签删除确认',
+        message: '是否确认删除',
+      }).catch(() => {
+        Object.assign(eventOptions, {
+          type: 'warning',
+          message: '已取消删除标签',
+        })
+        emitSuccess()
+        throw new Error('取消删除标签')
+      })
+      const response = await requestApiV1
+        .delete<Resource<{ message: string }>>(`/tags/${formData.id}`, {
+          ...genGetMockApiSearchParams({ /* _mock: 'tagEdit', */ mock: 'yes', kind }, true),
+        })
+        .catch(onError)
+      Object.assign(eventOptions, {
+        type: 'success',
+        message: response?.data?.resource?.message ?? `已成功删除标签`,
+      })
       emitSuccess()
       initData()
       router.back()
@@ -126,7 +158,11 @@ export const TagForm = defineComponent({
         </FormItem>
         <FormItem type="submit" buttonConfig={{ level: 'primary', text: '保存' }} />
         {ifEditMode.value && (
-          <FormItem type="button" buttonConfig={{ level: 'danger', text: '删除标签' }} />
+          <FormItem
+            type="button"
+            buttonConfig={{ level: 'danger', text: '删除标签' }}
+            onClick={onDeleteTag}
+          />
         )}
       </FormContainer>
     )

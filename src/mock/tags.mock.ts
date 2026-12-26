@@ -11,7 +11,7 @@ import { createFakeTag, createItemsMockResponse } from '@/mock/fake/tagFaker.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-20 15:00:59
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 21:30:50
+ * @LastEditTime: 2026-12-26 22:10:17
  * @FilePath: src/mock/tags.mock.ts
  */
 export default defineMock([
@@ -107,6 +107,25 @@ export default defineMock([
       return {
         mock: true,
         resource: createFakeTag(kind, { ...body }),
+      }
+    },
+  },
+  {
+    url: withApiPrefix('/tags/:id'),
+    method: 'DELETE',
+    status: 200,
+    delay: 1800,
+    validator: (request) => request.query.mock === 'yes',
+    body(request: MockRequest): MockResourceResponse<{ message: string }> {
+      const { query, body } = request
+      const kind = (query?.kind ?? 'expenses') as TabKind
+      console.log('POST /tags_______________________')
+      console.log('%c 3 -- kind: ', 'color:#ff0;', kind)
+      console.log('%c 3 -- body: ', 'color:#ff0;', body)
+      console.log('_______________________POST /tags')
+      return {
+        mock: true,
+        resource: { message: `已成功删除标签` },
       }
     },
   },
