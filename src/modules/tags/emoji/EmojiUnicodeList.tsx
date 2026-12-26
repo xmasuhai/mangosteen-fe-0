@@ -20,7 +20,7 @@ import { getUnicodeByEmoji } from '@/shared/emoji/getUnicodeByEmoji.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-18 19:54:04
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 14:18:39
+ * @LastEditTime: 2026-12-26 15:02:56
  * @FilePath: src/modules/tags/emoji/EmojiUnicodeList.tsx
  */
 export const EmojiUnicodeList = defineComponent({
@@ -101,7 +101,7 @@ export const EmojiUnicodeList = defineComponent({
           fitScreenHeight.value,
           'grid place-items-center',
           'grid-cols-[repeat(auto-fit,minmax(10%,1fr))] grid-rows-[repeat(auto-fill,1.65em)]',
-          'px-.5em py-[.5em]',
+          'px-.5em pt-[.75em] pb-[.5em]',
           'text-22px line-height-1.5em',
         )}>
         {selectedMainTopicEmojiUnicodeList.value.map((unicode, index) => (

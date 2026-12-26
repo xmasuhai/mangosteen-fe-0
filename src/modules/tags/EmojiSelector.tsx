@@ -10,7 +10,7 @@ import { getMainTopicByEmoji } from '@/shared/emoji/getMainTopicByEmoji.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-17 22:14:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 14:39:01
+ * @LastEditTime: 2026-12-26 15:00:45
  * @FilePath: src/modules/tags/EmojiSelector.tsx
  */
 export const EmojiSelector = defineComponent({
@@ -25,14 +25,22 @@ export const EmojiSelector = defineComponent({
     const selectedMainTopic = ref<EmojiMainTopic>(getMainTopicByEmoji(_props.modelValue) || '表情')
     const selectedEmoji = ref(_props.modelValue ?? '')
     const selectedEmojiHint = ref('')
+
     const extraHintNodeCompRef = computed<VNode>(() => (
       <>
-        <span class={cn('text-24px inline-block mr-[.25em] wag')}>{selectedEmoji.value}</span>
+        <span class={cn('text-24px wag mr-[.25em] inline-block')}>{selectedEmoji.value}</span>
         <span class="text-16px animation-rainbow color-[var(--vp-c-brand-next)]">
           {selectedEmojiHint.value}
         </span>
       </>
     ))
+
+    const clearEmoji = () => {
+      selectedEmoji.value = ''
+      selectedEmojiHint.value = ''
+      _ctx.emit('update:modelValue', '')
+      _ctx.emit('update:extraHint', '')
+    }
 
     watch([selectedEmoji, selectedEmojiHint], () => {
       _ctx.emit('update:modelValue', selectedEmoji.value)
@@ -44,7 +52,8 @@ export const EmojiSelector = defineComponent({
       (newV) => {
         const initialMainTopic = getMainTopicByEmoji(newV)
         selectedEmoji.value = newV
-        if (!newV || !initialMainTopic) {
+        if (!newV || !initialMainTopic || newV === '') {
+          clearEmoji()
           return
         }
         selectedMainTopic.value = initialMainTopic
