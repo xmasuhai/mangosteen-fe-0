@@ -1,21 +1,14 @@
-import {
-  ref,
-  computed,
-  defineComponent,
-  type ComputedRef,
-  type PropType,
-  watch,
-  onBeforeUpdate,
-} from 'vue'
+import { ref, computed, defineComponent, type ComputedRef, type PropType, watch } from 'vue'
 import { cn } from 'cn'
 import { type EmojiMainTopic, emojiTopicList } from '@/const/emojiTopicList.ts'
+import { useItemRefs } from '@/hooks/useItemRefs.ts'
 
 /**
  * @Description: 颜文字主题导航
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-18 19:53:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 16:42:27
+ * @LastEditTime: 2026-12-26 17:33:03
  * @FilePath: src/modules/tags/emoji/EmojiMainTopicNav.tsx
  */
 export const EmojiMainTopicNav = defineComponent({
@@ -25,18 +18,7 @@ export const EmojiMainTopicNav = defineComponent({
   },
   emits: ['update:mainTopic'],
   setup(_props, _ctx) {
-    // 存储 DOM 元素的数组
-    const itemRefs = ref<HTMLLIElement[] | null[]>([])
-    onBeforeUpdate(() => {
-      itemRefs.value = []
-    })
-    const updateItemRefs =
-      (index: number): ((ref: HTMLLIElement) => void) =>
-      (el: HTMLLIElement) => {
-        if (!itemRefs.value) return
-        // el 可能是 Element | ComponentPublicInstance | null
-        itemRefs.value[index] = el as HTMLLIElement | null
-      }
+    const { itemRefs, updateItemRefs } = useItemRefs()
 
     const navList: ComputedRef<EmojiMainTopic[]> = computed(() =>
       emojiTopicList.map((topicItem) => topicItem.mainTopic),

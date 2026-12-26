@@ -1,16 +1,9 @@
-import {
-  computed,
-  type ComputedRef,
-  defineComponent,
-  onBeforeUpdate,
-  type PropType,
-  ref,
-  watch,
-} from 'vue'
+import { computed, type ComputedRef, defineComponent, type PropType, ref, toRef, watch } from 'vue'
 import { cn } from 'cn'
-import { type EmojiItem, safeEmojiList } from '@/const/safeEmojiList.ts'
-import { type EmojiMainTopic, type EmojiSubTopic, emojiTopicList } from '@/const/emojiTopicList.ts'
+import { type EmojiMainTopic } from '@/const/emojiTopicList.ts'
 import { getUnicodeByEmoji } from '@/shared/emoji/getUnicodeByEmoji.ts'
+import { useItemRefs } from '@/hooks/useItemRefs.ts'
+import { useEmojiUnicodeList } from '@/modules/tags/emoji/useEmojiUnicodeList.ts'
 
 /**
  * @Description: 颜文字编码列表
@@ -19,7 +12,7 @@ import { getUnicodeByEmoji } from '@/shared/emoji/getUnicodeByEmoji.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-18 19:54:04
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 16:32:47
+ * @LastEditTime: 2026-12-26 17:57:31
  * @FilePath: src/modules/tags/emoji/EmojiUnicodeList.tsx
  */
 export const EmojiUnicodeList = defineComponent({
@@ -31,19 +24,10 @@ export const EmojiUnicodeList = defineComponent({
   },
   emits: ['update:emoji', 'update:emojiHint', 'update:selectedMainTopic'],
   setup(_props, _ctx) {
-    const selectedTopicList: ComputedRef<readonly EmojiSubTopic[]> = computed(
-      () =>
-        emojiTopicList.find((topicItem) => topicItem.mainTopic === _props.selectedMainTopic)
-          ?.topics ?? [],
+    const { selectedFlattedEmojiList, selectedMainTopicEmojiUnicodeList } = useEmojiUnicodeList(
+      toRef(_props, 'selectedMainTopic'),
     )
-    const selectedFlattedEmojiList: ComputedRef<EmojiItem[]> = computed(() =>
-      safeEmojiList
-        .filter((item) => selectedTopicList.value.includes(item.topic))
-        .flatMap((item) => item.emoji_list),
-    )
-    const selectedMainTopicEmojiUnicodeList: ComputedRef<string[]> = computed(() =>
-      selectedFlattedEmojiList.value.map((item) => item.unicode),
-    )
+
     const emoji = ref(_props.emoji ?? '')
     const emojiHint: ComputedRef<string> = computed(
       () =>
@@ -57,18 +41,7 @@ export const EmojiUnicodeList = defineComponent({
       _ctx.emit('update:emojiHint', emojiHint.value)
     }
 
-    // 存储 DOM 元素的数组
-    const itemRefs = ref<HTMLLIElement[] | null[]>([])
-    onBeforeUpdate(() => {
-      itemRefs.value = []
-    })
-    const updateItemRefs =
-      (index: number): ((ref: HTMLLIElement) => void) =>
-      (el: HTMLLIElement) => {
-        if (!itemRefs.value) return
-        // el 可能是 Element | ComponentPublicInstance | null
-        itemRefs.value[index] = el as HTMLLIElement | null
-      }
+    const { itemRefs, updateItemRefs } = useItemRefs()
 
     watch(
       () => _props.emoji,
