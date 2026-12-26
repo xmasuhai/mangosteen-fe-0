@@ -11,7 +11,7 @@ import { createFakeTag, createItemsMockResponse } from '@/mock/fake/tagFaker.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-20 15:00:59
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 20:52:17
+ * @LastEditTime: 2026-12-26 21:30:50
  * @FilePath: src/mock/tags.mock.ts
  */
 export default defineMock([
@@ -50,24 +50,12 @@ export default defineMock([
     },
   },
   {
-    url: withApiPrefix('/tags'),
-    method: 'POST',
-    status: 200,
-    delay: 1800,
-    validator: (request) => request.query.mock === 'yes',
-    body({ query }: ResponseParams): MockResourceResponse<TagParams> {
-      return {
-        mock: true,
-        resource: createFakeTag(query?.kind as TabKind),
-      }
-    },
-  },
-  {
     url: withApiPrefix('/tags/:id'),
     method: 'GET',
     status: 200,
     delay: 1800,
-    validator: (request) => ['incomes', 'expenses'].includes(request.query.kind),
+    validator: (request) =>
+      request.query.mock === 'yes' && ['incomes', 'expenses'].includes(request.query.kind),
     body(request: MockRequest): MockResourceResponse<TagParams> {
       const { query } = request
       const kind = (query?.kind ?? 'expenses') as TabKind
@@ -87,6 +75,7 @@ export default defineMock([
     method: 'PATCH',
     status: 200,
     delay: 1800,
+    validator: (request) => request.query.mock === 'yes',
     body(request: MockRequest): MockResourceResponse<TagParams> {
       const { query, body } = request
       const kind = (query?.kind ?? 'expenses') as TabKind
@@ -107,11 +96,12 @@ export default defineMock([
     method: 'POST',
     status: 200,
     delay: 1800,
+    validator: (request) => request.query.mock === 'yes',
     body(request: MockRequest): MockResourceResponse<TagParams> {
       const { query, body } = request
       const kind = (query?.kind ?? 'expenses') as TabKind
       console.log('POST /tags_______________________')
-      console.log('%c 3 -- request?.params: ', 'color:#ff0;', request?.params)
+      console.log('%c 3 -- kind: ', 'color:#ff0;', kind)
       console.log('%c 3 -- body: ', 'color:#ff0;', body)
       console.log('_______________________POST /tags')
       return {

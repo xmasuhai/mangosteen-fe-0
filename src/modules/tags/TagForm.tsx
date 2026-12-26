@@ -25,7 +25,7 @@ type PostTagError = ResourceError<FormErrorsType<TagParams>>
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-17 15:55:38
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 20:53:45
+ * @LastEditTime: 2026-12-26 21:32:15
  * @FilePath: src/modules/tags/TagForm.tsx
  */
 export const TagForm = defineComponent({
@@ -91,20 +91,15 @@ export const TagForm = defineComponent({
       if (hasError(errors)) {
         return
       }
-      if (ifEditMode.value && _props.tagId) {
-        await requestApiV1
-          .patch(`/tags/${formData.id}`, toRaw(formData), {
+
+      const promise = ifEditMode.value && _props.tagId
+        ? requestApiV1.patch<Partial<TagParams>>(`/tags/${formData.id}`, toRaw(formData), {
             params: genGetMockApiSearchParams({ /*_mock: 'tagEdit',*/ mock: 'yes' }, true),
           })
-          .catch(onError)
-      } else {
-        await requestApiV1
-          .post('/tags', toRaw(formData), {
+        : requestApiV1.post<Partial<TagParams>>('/tags', toRaw(formData), {
             params: genGetMockApiSearchParams({ /*_mock: 'tagCreate',*/ mock: 'yes' }, true),
           })
-          .catch(onError)
-      }
-
+      await promise.catch(onError)
       emitSuccess()
       initData()
       router.back()
