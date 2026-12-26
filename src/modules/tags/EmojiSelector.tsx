@@ -10,7 +10,7 @@ import { getMainTopicByEmoji } from '@/shared/emoji/getMainTopicByEmoji.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-17 22:14:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 14:11:23
+ * @LastEditTime: 2026-12-26 14:39:01
  * @FilePath: src/modules/tags/EmojiSelector.tsx
  */
 export const EmojiSelector = defineComponent({
@@ -58,7 +58,7 @@ export const EmojiSelector = defineComponent({
           'b-1 text-14px rounded-[var(--input-radius)]',
           _props.hasError ? 'b-[var(--error-color)]' : 'b-[var(--input-border-color)]',
         )}>
-        <EmojiMainTopicNav emoji={_props.modelValue} v-model:mainTopic={selectedMainTopic.value} />
+        <EmojiMainTopicNav v-model:mainTopic={selectedMainTopic.value} />
         <EmojiUnicodeList
           v-model:selectedMainTopic={selectedMainTopic.value}
           v-model:emoji={selectedEmoji.value}
