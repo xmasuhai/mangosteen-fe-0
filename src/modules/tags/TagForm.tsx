@@ -25,7 +25,7 @@ type PostTagError = ResourceError<FormErrorsType<TagParams>>
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-17 15:55:38
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 16:04:44
+ * @LastEditTime: 2026-12-26 20:53:45
  * @FilePath: src/modules/tags/TagForm.tsx
  */
 export const TagForm = defineComponent({
@@ -81,12 +81,8 @@ export const TagForm = defineComponent({
           ...genGetMockApiSearchParams({ /* _mock: 'tagEdit', */ mock: 'yes', kind }, true),
         })
         .catch(onError)
-      const { name, sign } = response.data.resource
-      setData({ name, sign })
-
-      console.log('TagForm_______________________')
-      console.log('%c 2 --> response: ', 'color:#0f0;', response)
-      console.log('_______________________TagForm')
+      const { name, sign, id } = response.data.resource
+      setData({ name, sign, id })
     })
 
     const onSubmit = async (e: SubmitEvent) => {
@@ -95,11 +91,20 @@ export const TagForm = defineComponent({
       if (hasError(errors)) {
         return
       }
-      await requestApiV1
-        .post('/tags', toRaw(formData), {
-          params: genGetMockApiSearchParams({ _mock: 'tagCreate', mock: 'yes' }, true),
-        })
-        .catch(onError)
+      if (ifEditMode.value && _props.tagId) {
+        await requestApiV1
+          .patch(`/tags/${formData.id}`, toRaw(formData), {
+            params: genGetMockApiSearchParams({ /*_mock: 'tagEdit',*/ mock: 'yes' }, true),
+          })
+          .catch(onError)
+      } else {
+        await requestApiV1
+          .post('/tags', toRaw(formData), {
+            params: genGetMockApiSearchParams({ /*_mock: 'tagCreate',*/ mock: 'yes' }, true),
+          })
+          .catch(onError)
+      }
+
       emitSuccess()
       initData()
       router.back()

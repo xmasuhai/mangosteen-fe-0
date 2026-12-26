@@ -7,11 +7,11 @@ import { createFakeTag, createItemsMockResponse } from '@/mock/fake/tagFaker.ts'
 /**
  * @Description: 标签mock
  * @Description: 注意：mock文件名必须以.mock.ts结尾
- * @Description: 打印结果在终端控制台
+ * @Description: 打印结果在终端控制台，不能使用 BOM
  * @Author: xmasuhai
  * @Date: 2026-12-20 15:00:59
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 15:40:48
+ * @LastEditTime: 2026-12-26 20:52:17
  * @FilePath: src/mock/tags.mock.ts
  */
 export default defineMock([
@@ -71,13 +71,52 @@ export default defineMock([
     body(request: MockRequest): MockResourceResponse<TagParams> {
       const { query } = request
       const kind = (query?.kind ?? 'expenses') as TabKind
-      const id = request?.params?.id
+      const id = Number(request?.params?.id ?? 0)
       console.log('/tags/:id_______________________')
+      console.log('%c 3 -- request?.params: ', 'color:#ff0;', request?.params)
       console.log('%c 3 -- id: ', 'color:#ff0;', id)
       console.log('_______________________/tags/:id')
       return {
         mock: true,
         resource: createFakeTag(kind, { id }),
+      }
+    },
+  },
+  {
+    url: withApiPrefix('/tags/:id'),
+    method: 'PATCH',
+    status: 200,
+    delay: 1800,
+    body(request: MockRequest): MockResourceResponse<TagParams> {
+      const { query, body } = request
+      const kind = (query?.kind ?? 'expenses') as TabKind
+      const id = Number(request?.params?.id ?? 0)
+      console.log('PATCH /tags/:id_______________________')
+      console.log('%c 3 -- request?.params: ', 'color:#ff0;', request?.params)
+      console.log('%c 3 -- id: ', 'color:#ff0;', id)
+      console.log('%c 3 -- body: ', 'color:#ff0;', body)
+      console.log('_______________________PATCH /tags/:id')
+      return {
+        mock: true,
+        resource: createFakeTag(kind, { ...body }),
+      }
+    },
+  },
+  {
+    url: withApiPrefix('/tags'),
+    method: 'POST',
+    status: 200,
+    delay: 1800,
+    body(request: MockRequest): MockResourceResponse<TagParams> {
+      const { query, body } = request
+      const kind = (query?.kind ?? 'expenses') as TabKind
+      console.log('POST /tags_______________________')
+      console.log('%c 3 -- request?.params: ', 'color:#ff0;', request?.params)
+      console.log('%c 3 -- body: ', 'color:#ff0;', body)
+      console.log('_______________________POST /tags')
+      return {
+        mock: true,
+        resource: createFakeTag(kind, { ...body }),
       }
     },
   },
