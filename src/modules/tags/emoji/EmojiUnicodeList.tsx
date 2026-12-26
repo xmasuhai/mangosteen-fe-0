@@ -14,13 +14,12 @@ import { getUnicodeByEmoji } from '@/shared/emoji/getUnicodeByEmoji.ts'
 
 /**
  * @Description: 颜文字编码列表
- * @Description: 入参 selectedMainTopic: 选中的主题；
- * @Description: 监听入参主题变化，清空本地selectedEmojiUnicode，发布emoji、emojiHint更新事件；
- * @Description: 切换选择颜文字编码，更新本地selectedEmojiUnicode，发布emoji、emojiHint更新事件；
+ * @Description: 监听入参 emoji 变化，更新/清空 本地 emoji，发布emoji、emojiHint更新事件；
+ * @Description: 切换选择颜文字编码，更新本地 emoji，发布emoji、emojiHint更新事件；
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-18 19:54:04
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 15:02:56
+ * @LastEditTime: 2026-12-26 16:32:47
  * @FilePath: src/modules/tags/emoji/EmojiUnicodeList.tsx
  */
 export const EmojiUnicodeList = defineComponent({

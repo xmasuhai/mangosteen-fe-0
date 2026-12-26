@@ -5,7 +5,6 @@ import {
   type ComputedRef,
   type PropType,
   watch,
-  useTemplateRef,
   onBeforeUpdate,
 } from 'vue'
 import { cn } from 'cn'
@@ -16,7 +15,7 @@ import { type EmojiMainTopic, emojiTopicList } from '@/const/emojiTopicList.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-18 19:53:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 14:36:09
+ * @LastEditTime: 2026-12-26 16:42:27
  * @FilePath: src/modules/tags/emoji/EmojiMainTopicNav.tsx
  */
 export const EmojiMainTopicNav = defineComponent({
@@ -26,7 +25,6 @@ export const EmojiMainTopicNav = defineComponent({
   },
   emits: ['update:mainTopic'],
   setup(_props, _ctx) {
-    const navListRef = useTemplateRef<HTMLMenuElement>('navListRef')
     // 存储 DOM 元素的数组
     const itemRefs = ref<HTMLLIElement[] | null[]>([])
     onBeforeUpdate(() => {
@@ -59,9 +57,6 @@ export const EmojiMainTopicNav = defineComponent({
         selectedMainTopic.value = newV
         const topicIndex = navList.value.findIndex((item) => item === newV)
         selectMainTopic(newV)
-        if (!navListRef.value) {
-          return
-        }
         ;(itemRefs.value?.[topicIndex] as HTMLLIElement)?.scrollIntoView()
       },
     )
@@ -69,7 +64,6 @@ export const EmojiMainTopicNav = defineComponent({
     return () => (
       <nav class="min-h-35px">
         <menu
-          ref="navListRef"
           class={cn(
             'mx-1em scrollbar-hide flex flex-nowrap overflow-auto py-0',
             '[&>li.selected]:(text-[var(--emoji-nav-text-selected)] font-bold)',
