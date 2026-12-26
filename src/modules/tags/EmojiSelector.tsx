@@ -3,68 +3,62 @@ import { cn } from 'cn'
 import { type EmojiMainTopic } from '@/const/emojiTopicList.ts'
 import { EmojiMainTopicNav } from '@/modules/tags/emoji/EmojiMainTopicNav.tsx'
 import { EmojiUnicodeList } from '@/modules/tags/emoji/EmojiUnicodeList.tsx'
+import { getMainTopicByEmoji } from '@/shared/emoji/getMainTopicByEmoji.ts'
 
 /**
  * @Description: 颜文字选择器
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-17 22:14:34
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-10-21 20:06:05
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-26 14:11:23
  * @FilePath: src/modules/tags/EmojiSelector.tsx
  */
 export const EmojiSelector = defineComponent({
   name: 'EmojiSelector',
   props: {
-    modelValue: { type: String, default: '' },
-    hasError: { type: Boolean, default: false },
+    modelValue: { type: String as PropType<string>, default: '' },
+    hasError: { type: Boolean as PropType<boolean>, default: false },
     extraHint: { type: [String, Object] as PropType<string | VNode> },
   },
   emits: ['update:extraHint', 'update:modelValue'],
   setup(_props, _ctx) {
-    const selectedMainTopic = ref<EmojiMainTopic>('表情')
-    const selectedEmoji = ref('')
+    const selectedMainTopic = ref<EmojiMainTopic>(getMainTopicByEmoji(_props.modelValue) || '表情')
+    const selectedEmoji = ref(_props.modelValue ?? '')
     const selectedEmojiHint = ref('')
     const extraHintNodeCompRef = computed<VNode>(() => (
       <>
-        <span class="text-22px">{selectedEmoji.value}</span>
+        <span class={cn('text-24px inline-block mr-[.25em] wag')}>{selectedEmoji.value}</span>
         <span class="text-16px animation-rainbow color-[var(--vp-c-brand-next)]">
           {selectedEmojiHint.value}
         </span>
       </>
     ))
+
     watch([selectedEmoji, selectedEmojiHint], () => {
       _ctx.emit('update:modelValue', selectedEmoji.value)
       _ctx.emit('update:extraHint', extraHintNodeCompRef.value)
     })
-    const clearEmoji = () => {
-      selectedEmoji.value = ''
-      selectedEmojiHint.value = ''
-      _ctx.emit('update:modelValue', '')
-      _ctx.emit('update:extraHint', '')
-    }
 
     watch(
       () => _props.modelValue,
-      (newValue) => {
-        if (newValue === '') {
-          selectedMainTopic.value = '表情'
-          selectedEmoji.value = ''
-          selectedEmojiHint.value = ''
+      (newV) => {
+        const initialMainTopic = getMainTopicByEmoji(newV)
+        selectedEmoji.value = newV
+        if (!newV || !initialMainTopic) {
+          return
         }
+        selectedMainTopic.value = initialMainTopic
       },
     )
-    watch(selectedMainTopic, () => {
-      clearEmoji()
-    })
 
     return () => (
       <div
         class={cn(
           'min-h-[var(--input-min-height)] max-w-full flex-grow-1',
-          'b-1 rounded-[var(--input-radius)] text-14px',
+          'b-1 text-14px rounded-[var(--input-radius)]',
           _props.hasError ? 'b-[var(--error-color)]' : 'b-[var(--input-border-color)]',
         )}>
-        <EmojiMainTopicNav v-model:mainTopic={selectedMainTopic.value} />
+        <EmojiMainTopicNav emoji={_props.modelValue} v-model:mainTopic={selectedMainTopic.value} />
         <EmojiUnicodeList
           v-model:selectedMainTopic={selectedMainTopic.value}
           v-model:emoji={selectedEmoji.value}
