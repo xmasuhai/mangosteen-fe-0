@@ -6,7 +6,11 @@ export type ResponseParams<Q = Record<string, string>, B = Record<string, unknow
   body?: B
 } & { mock?: true | 'yes' }
 
-export type MockResourceResponse<T> = Resource<T> & { mock: true }
-export type MockResourcesResponse<T> = Resources<T> & { mock: true }
+export type MockResourceResponse<T, S extends Record<string, unknown> = unknwon> = Resource<T> & {
+  mock: true
+} & S
+export type MockResourcesResponse<T, S extends Record<string, unknown> = unknwon> = Resources<T> & {
+  mock: true
+} & S
 
 export type ApiMock<T extends AxiosResponse['data']> = (config: AxiosRequestConfig) => [number, T]

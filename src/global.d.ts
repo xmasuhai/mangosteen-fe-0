@@ -44,6 +44,12 @@ export type Item = {
 }
 export type ItemParams = Omit<Item, 'id' | 'user_id' | 'created_at' | 'updated_at' | 'deleted_at'>
 
+export type ItemSummary = {
+  income: number
+  expenses: number
+  balance: number
+}
+
 export type TabKind = Item['kind'] // 'incomes' | 'expenses'
 
 export type Tag = {
