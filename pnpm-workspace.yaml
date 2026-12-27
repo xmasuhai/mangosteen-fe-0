@@ -139,8 +139,8 @@ minimumReleaseAgeExclude:
   - '@volar/language-service@2.4.32 || 2.4.34 || 2.4.35'
   - '@volar/source-map@2.4.32 || 2.4.34 || 2.4.35'
   - '@volar/typescript@2.4.32 || 2.4.34 || 2.4.35'
-  - '@vue/language-core@3.4.0 || 3.4.2 || 3.4.3 || 3.4.4'
-  - vue-tsc@3.4.0 || 3.4.2 || 3.4.3 || 3.4.4
+  - '@vue/language-core@3.4.0 || 3.4.2 || 3.4.3 || 3.4.4 || 3.4.5'
+  - vue-tsc@3.4.0 || 3.4.2 || 3.4.3 || 3.4.4 || 3.4.5
   - '@types/node@26.6.12'
   - whatwg-url@17.3.2
   - pinia@4.1.1
