@@ -14,7 +14,7 @@ import { BarButton } from '@/components/BarButton.tsx'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-19 22:52:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-27 19:55:53
+ * @LastEditTime: 2026-12-27 22:58:37
  * @FilePath: src/modules/items/ItemSummary.tsx
  */
 export const ItemSummary = defineComponent({
@@ -38,7 +38,7 @@ export const ItemSummary = defineComponent({
         happened_after: _props.startDate,
         happened_before: _props.endDate,
         page: page.value + 1,
-        ...genGetMockApiSearchParams({ _mock: 'itemIndex', mock: 'no' }, true),
+        ...genGetMockApiSearchParams({ /*_mock: 'itemIndex',*/ mock: 'yes' }, true),
       })
       const { resources, pager, summary } = response.data
       items.value?.push(...resources)
@@ -47,6 +47,11 @@ export const ItemSummary = defineComponent({
       page.value += 1
     }
     onMounted(fetchItem)
+
+    const kindTextColorHash = {
+      expenses: cn('color-[var(--total-expenses)]'),
+      incomes: cn('color-[var(--total-income)]'),
+    }
 
     return () => (
       <div class="scrollbar-hide relative flex h-[calc(100vh-136px)] flex-col">
@@ -86,15 +91,15 @@ export const ItemSummary = defineComponent({
                 <div
                   class={cn(
                     'sign-wrapper',
-                    'size-48px mx-.5em my-0 rounded-[50%]',
+                    'size-48px mx-.5em my-0 rounded-[50%] text-[24px]',
                     'flex shrink-0 grow-0 items-center justify-center',
                   )}>
                   <span>{getEmojiById(item.tag_ids?.[0] ?? 0)?.emoji ?? '🐶'}</span>
                 </div>
                 <div class="mx-.25em shrink-1 grow-1">
                   <div class="flex justify-between">
-                    <span class="text-[var(--list-tag-text)]">{item.note}</span>
-                    <span class="text-[var(--list-amount-text)]">¥ {item.amount}</span>
+                    <span class={cn('text-[var(--list-tag-text)]')}>{item.note}</span>
+                    <span class={cn(kindTextColorHash[item.kind])}>¥ {item.amount}</span>
                   </div>
                   <div class="mt-.25em text-[var(--list-time-text)]">
                     {new DateTime(item.happened_at).format()}
