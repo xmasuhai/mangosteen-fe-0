@@ -5,7 +5,7 @@ export interface Resource<T = unknown> {
   resource: T
 }
 
-export interface Resources<T = unknown> {
+export interface Resources<T = unknown, S = unknown> {
   resources: T[]
   pager: {
     page: number
@@ -14,6 +14,7 @@ export interface Resources<T = unknown> {
     page_size?: number
     total?: number
   }
+  summary?: S
 }
 
 export type ResourceError<T extends Record<string, string[]>> = {
@@ -44,10 +45,10 @@ export type Item = {
 }
 export type ItemParams = Omit<Item, 'id' | 'user_id' | 'created_at' | 'updated_at' | 'deleted_at'>
 
-export type ItemSummary = {
-  income: number
-  expenses: number
-  balance: number
+export type ItemsSummary = {
+  income?: number
+  expenses?: number
+  balance?: number
 }
 
 export type TabKind = Item['kind'] // 'incomes' | 'expenses'

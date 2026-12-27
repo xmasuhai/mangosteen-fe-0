@@ -7,10 +7,10 @@ import { createItemsMockResponse } from '@/mock/fake/itemFaker.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-18 19:49:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-27 18:03:59
+ * @LastEditTime: 2026-12-27 19:39:01
  * @FilePath: src/mock/mockItemIndex.ts
  */
-export const mockItemIndex: ApiMock<MockResourcesResponse<Item> | object> = (config) => {
+export const mockItemIndex: ApiMock<MockResourcesResponse<Item>> = (config) => {
   const { kind, page } = config.params
   const per_page = 25
   const count = 26

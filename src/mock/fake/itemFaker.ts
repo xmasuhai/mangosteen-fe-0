@@ -1,4 +1,4 @@
-import type { Item, ItemParams, ItemSummary, TabKind } from '@/global'
+import type { Item, ItemParams, ItemsSummary, TabKind } from '@/global'
 import type { MockResourceResponse, MockResourcesResponse, ResponseParams } from '../mockType'
 import { customFaker } from './customFaker'
 
@@ -62,14 +62,14 @@ export const createPostItemResponse = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-27 18:12:49
+ * @LastEditTime: 2026-12-27 19:44:48
  * @FilePath: src/mock/fake/itemFaker.ts
  */
 export const createItemsMockResponse = (
   { page = 1, perPage = 10, count = 10 },
   kind: TabKind = 'expenses',
   attrs?: Partial<ItemParams>,
-): MockResourcesResponse<Item, { summary: ItemSummary }> => {
+): MockResourcesResponse<Item, { summary: ItemsSummary }> => {
   const sentCount = (page - 1) * perPage
   const rest = count - sentCount
   return {
