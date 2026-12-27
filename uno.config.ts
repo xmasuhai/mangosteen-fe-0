@@ -7,22 +7,19 @@ import {
   PresetOrFactoryAwaitable,
   transformerAttributifyJsx,
 } from 'unocss'
-import {presetWind4} from '@unocss/preset-wind4'
+import { presetWind4 } from '@unocss/preset-wind4'
 import { cn } from 'cn'
 
 /**
  * @Description: unoCss配置
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-09-24 22:27:09
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-11-03 21:27:32
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-27 19:19:36
  * @FilePath: uno.config.ts
  */
 export const unoConfig = defineConfig({
-  presets: [
-    presetWind4() as PresetOrFactoryAwaitable<object>,
-    presetAttributify(),
-  ],
+  presets: [presetWind4() as PresetOrFactoryAwaitable<object>, presetAttributify()],
   preflights: [
     {
       getCSS: () => `
@@ -31,8 +28,8 @@ export const unoConfig = defineConfig({
           inherits: true;      /* 允许向下继承计算后的结果 */
           initial-value: 1;
         }
-      `
-    }
+      `,
+    },
   ],
   transformers: [
     // 支持 where:(a b c) 这种分组写法
@@ -45,11 +42,10 @@ export const unoConfig = defineConfig({
   variants: [
     // where:xxx -> :where(.where\:xxx) { ... }，优先级 0,0,0
     (matcher) => {
-      if (!matcher.startsWith('where:'))
-        return matcher
+      if (!matcher.startsWith('where:')) return matcher
       return {
         matcher: matcher.slice(6),
-        selector: s => `:where(${s})`,
+        selector: (s) => `:where(${s})`,
       }
     },
   ],
@@ -65,7 +61,7 @@ export const unoConfig = defineConfig({
       iPhone16ProMax: '956px',
     }
 
-    return ({
+    return {
       ...theme,
       // presetWind4
       breakpoint,
@@ -73,7 +69,7 @@ export const unoConfig = defineConfig({
       breakpoints: breakpoint,
       verticalBreakpoint,
       verticalBreakpoints: verticalBreakpoint,
-    })
+    }
   },
   theme: {
     colors: {
@@ -84,20 +80,26 @@ export const unoConfig = defineConfig({
   },
   rules: [
     ['animate-rainbow', { animation: 'rainbow 8s linear infinite' }],
-    [/^scrollbar-hide$/, () => ({
-      'scrollbar-width': 'none',
-    })],
-    [/^scrollbar-default$/, () => ({
-      'scrollbar-width': 'auto',
-    })],
-    [ 'h-screen', { height: 'var(--safe-screen-height)', }, ],
+    [
+      /^scrollbar-hide$/,
+      () => ({
+        'scrollbar-width': 'none',
+      }),
+    ],
+    [
+      /^scrollbar-default$/,
+      () => ({
+        'scrollbar-width': 'auto',
+      }),
+    ],
+    ['h-screen', { height: 'var(--safe-screen-height)' }],
   ],
   shortcuts: {
     // 将 UnoCSS 的原子类映射到你 SCSS 里定义好的 .animation-rainbow 类
     'animate-rainbow': 'animation-rainbow',
     'primary-btn': cn(
       'w-100% h-48px b-none rounded-8px text-center',
-      'bg-[var(--button-primary-color)] color-[var(--button-primary-text-color)]'
+      'bg-[var(--button-primary-color)] color-[var(--button-primary-text-color)]',
     ),
     disabled: 'bg-[var(--button-bg-default)] pointer-events-none cursor-not-allowed',
     /* 表单相关 */
@@ -107,16 +109,16 @@ export const unoConfig = defineConfig({
     'form-item-content-sc': 'flex w-full gap-x-[1em]',
     'form-item-error-sc': cn(
       'block w-full min-h-18px',
-      'vertical-mid text-12px color-[var(--error-color)]'
+      'vertical-mid text-12px color-[var(--error-color)]',
     ),
     'form-input-text-sc': cn(
       'w-full h-[48px] px-1em leading-2em py-.5em',
       'b-1 b-[var(--main)] rounded-.5em text-18px',
-      'focus:(shadow-[inset_0_0_3px_var(--main)] outline-none)'
+      'focus:(shadow-[inset_0_0_3px_var(--main)] outline-none)',
     ),
     'form-btn-sc': cn(
       'h-[48px] w-full b-unset rounded-.5em',
-      'bg-[var(--main)] color-white text-18px'
+      'bg-[var(--main)] color-white text-18px',
     ),
   },
 })
