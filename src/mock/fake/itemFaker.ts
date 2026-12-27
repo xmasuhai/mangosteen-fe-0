@@ -1,4 +1,4 @@
-import type { Item, ItemParams, ItemsSummary, TabKind } from '@/global'
+import type { Item, ItemParams, ItemsSummaryResource, TabKind } from '@/global'
 import type { MockResourceResponse, MockResourcesResponse, ResponseParams } from '../mockType'
 import { customFaker } from './customFaker'
 
@@ -8,6 +8,11 @@ const createId = () => {
   id += 1
   return id
 }
+
+export const fakeItemKind = () => customFaker.helpers.arrayElement(['incomes', 'expenses'])
+export const fakeItemKinder = () => ({
+  kind: customFaker.helpers.arrayElement(['incomes', 'expenses']),
+})
 
 export const createFakeItem = (kind: TabKind = 'expenses', attrs?: Record<string, unknown>) => ({
   id: createId(),
@@ -40,11 +45,13 @@ export const createFakeItems = ({
   n,
   kind,
   attrs,
+  genAttrs,
 }: {
   n: number
   kind: TabKind
   attrs?: Partial<ItemParams>
-}) => Array.from({ length: n }, () => createFakeItem(kind, attrs))
+  genAttrs?: () => Partial<ItemParams>
+}) => Array.from({ length: n }, () => createFakeItem(kind, { ...attrs, ...genAttrs?.() }))
 
 export const createPostItemResponse = ({
   // query,
@@ -52,7 +59,7 @@ export const createPostItemResponse = ({
 }: ResponseParams<{ mock: 'yes' }, ItemParams>): MockResourceResponse<Item> => ({
   mock: true,
   resource: {
-    ...createFakeItem(),
+    ...createFakeItem(body?.kind ?? 'incomes'),
     ...body,
   } as Item,
 })
@@ -62,28 +69,30 @@ export const createPostItemResponse = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-27 19:44:48
+ * @LastEditTime: 2026-12-27 22:54:43
  * @FilePath: src/mock/fake/itemFaker.ts
  */
 export const createItemsMockResponse = (
   { page = 1, perPage = 10, count = 10 },
   kind: TabKind = 'expenses',
   attrs?: Partial<ItemParams>,
-): MockResourcesResponse<Item, { summary: ItemsSummary }> => {
+  genAttrs?: () => Partial<ItemParams>,
+): MockResourcesResponse<Item, ItemsSummaryResource> => {
   const sentCount = (page - 1) * perPage
   const rest = count - sentCount
   return {
     mock: true,
-    resources: rest > 0 ? createFakeItems({ n: Math.min(rest, perPage), kind, attrs }) : [],
+    resources:
+      rest > 0 ? createFakeItems({ n: Math.min(rest, perPage), kind, attrs, genAttrs }) : [],
     pager: {
       page,
       per_page: perPage,
       count,
     },
     summary: {
-      income: 9900,
-      expenses: 9900,
-      balance: 0,
+      income: Number(customFaker.commerce.price({ min: 1_00_00, max: 1_0000_00, dec: 0 })),
+      expenses: Number(customFaker.commerce.price({ min: 1_00, max: 1_000_00, dec: 0 })),
+      balance: Number(customFaker.commerce.price({ min: 1_0_00, max: 1_000_00, dec: 0 })),
     },
   }
 }

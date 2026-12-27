@@ -6,10 +6,16 @@ export type ResponseParams<Q = Record<string, string>, B = Record<string, unknow
   body?: B
 } & { mock?: true | 'yes' }
 
-export type MockResourceResponse<T, S extends Record<string, unknown> = unknwon> = Resource<T> & {
+export type MockResourceResponse<
+  T,
+  S extends { [k: string]: unknown } | Record<string, unknown> = unknwon,
+> = Resource<T> & {
   mock: true
 } & S
-export type MockResourcesResponse<T, S extends Record<string, unknown> = unknwon> = Resources<T> & {
+export type MockResourcesResponse<
+  T,
+  S extends { [k: string]: unknown } | Record<string, unknown> = unknwon,
+> = Resources<T> & {
   mock: true
 } & S
 
