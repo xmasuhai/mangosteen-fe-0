@@ -1,0 +1,62 @@
+import { defineComponent, type PropType } from 'vue'
+import { FloatButton } from '@/components/FloatButton.tsx'
+import { useRouter } from 'vue-router'
+import type { Item, ItemsSummary, Resources } from '@/global'
+import { requestApiV1 } from '@/shared/request/HttpClient.ts'
+import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
+import { BarButton } from '@/components/BarButton.tsx'
+import { useItems } from '@/modules/items/summary-list/useItems.ts'
+import { ItemSummary } from './ItemSummary'
+import { ItemList } from '@/modules/items/summary-list/ItemList.tsx'
+
+/**
+ * @Description: 记账总览账目列表组件
+ * @Author: xmasuhai <xmasuhai@163.com>
+ * @Date: 2026-10-19 22:52:49
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-27 23:43:20
+ * @FilePath: src/modules/items/summary-list/ItemSummaryList.tsx
+ */
+export const ItemSummaryList = defineComponent({
+  name: 'ItemSummaryList',
+  props: {
+    startDate: { type: String as PropType<string>, required: true },
+    endDate: { type: String as PropType<string>, required: true },
+  },
+  setup(_props, _ctx) {
+    const router = useRouter()
+    const toCreateItemView = async () => {
+      await router.push({ path: '/items/create' })
+    }
+
+    const { items, itemsSummary, ifHasMore, fetchItem } = useItems((page) =>
+      requestApiV1.get<Resources<Item, ItemsSummary>>('/items', {
+        happened_after: _props.startDate,
+        happened_before: _props.endDate,
+        page: page + 1,
+        ...genGetMockApiSearchParams({ /* _mock: 'itemIndex', */ mock: 'yes' }, true),
+      }),
+    )
+
+    return () => (
+      <div class="scrollbar-hide relative flex h-[calc(100vh-136px)] flex-col">
+        <ItemSummary itemsSummary={itemsSummary} />
+
+        <div class="scrollbar-hide max-h-[calc(100%-112px)] shrink-1 grow-1 overflow-auto">
+          <ItemList items={items.value} />
+
+          <div class="m-y-[1.5em] flex max-w-[100%] justify-center">
+            <BarButton
+              text={ifHasMore.value ? '加载更多' : '没有更多'}
+              disabled={!ifHasMore.value}
+              onClick={fetchItem}
+              class="m-x-[2em] w-[8em]"
+            />
+          </div>
+        </div>
+
+        <FloatButton class="bottom-1em right-1em fixed" onClick={toCreateItemView} iconName="add" />
+      </div>
+    )
+  },
+})
