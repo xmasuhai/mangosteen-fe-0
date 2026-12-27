@@ -11,6 +11,9 @@ type EmojiItem = {
 }
 
 export const getEmojiById = (id: number): EmojiItem => {
+  // id 取模 1665 不大于 1665
+  id = id <= 1665 ? id : id % 1665
+
   const emojiItem = safeEmojiList.find((item) =>
     item.emoji_list.find((emoji) => emoji.index === id),
   )
