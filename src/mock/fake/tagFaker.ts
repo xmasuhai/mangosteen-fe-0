@@ -47,10 +47,10 @@ export const createFakeTags = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-25 23:37:59
+ * @LastEditTime: 2026-12-27 18:02:11
  * @FilePath: src/mock/fake/tagFaker.ts
  */
-export const createItemsMockResponse = (
+export const createTagsMockResponse = (
   { page = 1, perPage = 10, count = 10 },
   kind: TabKind = 'expenses',
   attrs?: Partial<TagParams>,

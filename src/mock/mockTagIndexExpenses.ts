@@ -1,13 +1,13 @@
 import type { ApiMock, MockResourcesResponse } from '@/mock/mockType'
 import type { TagParams } from '@/global'
-import { createItemsMockResponse } from '@/mock/fake/tagFaker.ts'
+import { createTagsMockResponse } from '@/mock/fake/tagFaker.ts'
 
 /**
  * @Description: 查询支出标签
  * @Author: xmasuhai
  * @Date: 2026-12-18 19:49:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-21 11:38:21
+ * @LastEditTime: 2026-12-27 18:02:11
  * @FilePath: src/mock/mockTagIndexExpenses.ts
  */
 export const mockTagIndexExpenses: ApiMock<MockResourcesResponse<TagParams>> = (config) => {
@@ -15,5 +15,5 @@ export const mockTagIndexExpenses: ApiMock<MockResourcesResponse<TagParams>> = (
   const { kind, page } = config.params
   const perPage = 30
   const count = 31
-  return [200, createItemsMockResponse({ page, perPage, count }, kind)]
+  return [200, createTagsMockResponse({ page, perPage, count }, kind)]
 }
