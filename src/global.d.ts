@@ -53,8 +53,8 @@ export type GetItemParams = {
 }
 
 export type ItemsSummary = {
-  income?: number
   expenses?: number
+  incomes?: number
   balance?: number
 }
 
