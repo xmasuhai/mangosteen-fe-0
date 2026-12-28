@@ -1,4 +1,4 @@
-import { defineComponent, type PropType } from 'vue'
+import { computed, defineComponent, type PropType } from 'vue'
 import { cn } from 'cn'
 import type { ItemsSummary } from '@/global'
 import { Money } from '@/components/format/Money.tsx'
@@ -8,7 +8,7 @@ import { Money } from '@/components/format/Money.tsx'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-27 23:33:13
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 16:50:11
+ * @LastEditTime: 2026-12-28 20:54:10
  * @FilePath: src/modules/items/summary-list/ItemSummary.tsx
  */
 export const ItemSummary = defineComponent({
@@ -17,28 +17,38 @@ export const ItemSummary = defineComponent({
     itemsSummary: { type: Object as PropType<ItemsSummary> },
   },
   setup(_props, _ctx) {
+    const summaryList = computed(() => [
+      {
+        title: '收入',
+        amount: _props.itemsSummary?.incomes,
+        colorClass: cn('color-[var(--total-income)]'),
+      },
+      {
+        title: '支出',
+        amount: _props.itemsSummary?.expenses,
+        colorClass: cn('color-[var(--total-expenses)]'),
+      },
+      {
+        title: '净收入',
+        amount: _props.itemsSummary?.balance,
+        colorClass: cn('color-[var(--total-text)]'),
+      },
+    ])
+
     return () => (
       <ul
         class={cn(
           'bg-[var(--total-bg)] text-[var(--total-text)]',
           'flex shrink-0 grow-0 justify-between',
           'm-1em px-1em rounded-[var(--button-radius)] py-0',
-          'children:(p-[1em] flex-col) text-center',
+          'children:(p-[1em] flex flex-col flex-nowrap) text-center',
         )}>
-        <li class="color-[var(--total-income)] flex">
-          <span>收入</span>
-          <Money amount={_props.itemsSummary?.income} />
-        </li>
-
-        <li class="color-[var(--total-expenses)] flex">
-          <span>支出</span>
-          <Money amount={_props.itemsSummary?.expenses} />
-        </li>
-
-        <li class="color-[var(--total-text)] flex">
-          <span>净收入</span>
-          <Money amount={_props.itemsSummary?.balance} />
-        </li>
+        {summaryList.value.map((item) => (
+          <li class={item.colorClass}>
+            <span>{item.title}</span>
+            <Money amount={item.amount} />
+          </li>
+        ))}
       </ul>
     )
   },
