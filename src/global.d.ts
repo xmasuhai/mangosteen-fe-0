@@ -87,3 +87,10 @@ export type JSONValue =
   | null
   | { [key: string]: JSONValue }
   | JSONValue[]
+
+export interface DateTab {
+  tabName: string
+  tabId: 'thisMonth' | 'lastMonth' | 'thisYear' | 'customDateRange'
+  start?: string | undefined
+  end?: string | undefined
+}

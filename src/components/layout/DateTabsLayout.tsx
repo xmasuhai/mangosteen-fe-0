@@ -4,13 +4,7 @@ import { SwitchTabs } from '@/components/tab/SwitchTabs.tsx'
 import { ItemTab } from '@/components/tab/ItemTab.tsx'
 import { CustomDateRangeOverlay } from '@/modules/items/CustomDateRangeOverlay.tsx'
 import { DateTime } from '@/shared/dateTime.ts'
-
-interface DateTab {
-  tabName: string
-  tabId: 'thisMonth' | 'lastMonth' | 'thisYear' | 'customDateRange'
-  start?: string | undefined
-  end?: string | undefined
-}
+import type { DateTab } from '@/global'
 
 /**
  * @Description: 日期选项卡布局
@@ -20,7 +14,7 @@ interface DateTab {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-24 14:14:48
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 15:12:21
+ * @LastEditTime: 2026-12-28 23:00:23
  * @FilePath: src/components/layout/DateTabsLayout.tsx
  */
 export const DateTabsLayout = defineComponent({
