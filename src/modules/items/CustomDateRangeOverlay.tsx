@@ -1,15 +1,17 @@
-import { defineComponent, type PropType, ref, useModel } from 'vue'
+import { defineComponent, type PropType, reactive, ref, useModel } from 'vue'
 import { Overlay } from 'vant'
 import { FormContainer } from '@/components/form/FormContainer.tsx'
 import { FormItem } from '@/components/form/FormItem.tsx'
 import cssVars from '@/assets/styles/vars.module.scss'
+import { DateTime } from '@/shared/dateTime.ts'
+import type { DateTab } from '@/global'
 
 /**
  * @Description: 自定义日期范围弹出框
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 18:16:07
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 22:31:35
+ * @LastEditTime: 2026-12-28 23:06:23
  * @FilePath: src/modules/items/CustomDateRangeOverlay.tsx
  */
 export const CustomDateRangeOverlay = defineComponent({
@@ -27,17 +29,27 @@ export const CustomDateRangeOverlay = defineComponent({
     const lastEndDate = ref(_props.customEndDate)
     const customStartDate = useModel(_props, 'customStartDate')
     const customEndDate = useModel(_props, 'customEndDate')
+
+    const tempDate = reactive<Pick<DateTab, 'start' | 'end'>>({
+      start: new DateTime().format(),
+      end: new DateTime().format(),
+    })
+
     const onSubmitCustomDateRange = (e: SubmitEvent) => {
       e.preventDefault()
       visibleValue.value = false
-      lastStarDate.value = customStartDate.value
-      lastEndDate.value = customEndDate.value
+      lastStarDate.value = tempDate.start ?? ''
+      lastEndDate.value = tempDate.end ?? ''
+      customStartDate.value = lastStarDate.value
+      customEndDate.value = lastEndDate.value
     }
+
     const onCancelCustomDateRange = () => {
       visibleValue.value = false
       customStartDate.value = lastStarDate.value
       customEndDate.value = lastEndDate.value
     }
+
     const startDateVisibleRef = ref(false)
     const endDateVisibleRef = ref(false)
     return () => (
@@ -57,13 +69,13 @@ export const CustomDateRangeOverlay = defineComponent({
               <FormItem
                 type="date"
                 label="开始时间"
-                v-model={customStartDate.value}
+                v-model={tempDate.start}
                 v-model:visibleValue={startDateVisibleRef.value}
               />
               <FormItem
                 type="date"
                 label="结束时间"
-                v-model={customEndDate.value}
+                v-model={tempDate.end}
                 v-model:visibleValue={endDateVisibleRef.value}
               />
               <footer class="flex flex-nowrap justify-between mt-1em children:(w-[calc(50%-.5em)])">

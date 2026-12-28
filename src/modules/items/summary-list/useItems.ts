@@ -11,7 +11,7 @@ type BalanceFetcher = () => Promise<AxiosResponse<ItemsSummaryResource>>
  * @Author: xmasuhai
  * @Date: 2026-12-27 23:13:24
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 21:07:13
+ * @LastEditTime: 2026-12-28 23:12:47
  * @FilePath: src/modules/items/summary-list/useItems.ts
  */
 export const useItems = (itemFetcher: ItemFetcher, balanceFetcher: BalanceFetcher) => {
@@ -24,6 +24,16 @@ export const useItems = (itemFetcher: ItemFetcher, balanceFetcher: BalanceFetche
     incomes: 0,
     balance: 0,
   })
+  const resetData = () => {
+    pageRef.value = 0
+    perPageRef.value = 0
+    countRef.value = 0
+    items.value = []
+    itemsBalance.expenses = 0
+    itemsBalance.incomes = 0
+    itemsBalance.balance = 0
+  }
+
   const fetchItem = async () => {
     const response = await itemFetcher(pageRef.value)
     const { resources, pager, summary } = response.data
@@ -48,7 +58,11 @@ export const useItems = (itemFetcher: ItemFetcher, balanceFetcher: BalanceFetche
     }
   }
 
-  onMounted(() => Promise.all([fetchItem(), fetchBalance()]).catch(onCustomDateError))
+  const fetchData = async () => {
+    await Promise.all([fetchItem(), fetchBalance()]).catch(onCustomDateError)
+  }
+
+  onMounted(fetchData)
 
   return {
     pageRef,
@@ -59,5 +73,7 @@ export const useItems = (itemFetcher: ItemFetcher, balanceFetcher: BalanceFetche
     fetchItem,
     fetchBalance,
     ifHasMore,
+    resetData,
+    fetchData,
   }
 }

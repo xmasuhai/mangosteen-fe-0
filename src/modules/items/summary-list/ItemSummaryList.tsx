@@ -1,6 +1,6 @@
-import { defineComponent, type PropType } from 'vue'
+import { defineComponent, type PropType, watch } from 'vue'
 import { FloatButton } from '@/components/FloatButton.tsx'
-import { useRouter } from 'vue-router'
+import { RouterLink } from 'vue-router'
 import type { Item, ItemsSummaryResource, Resources } from '@/global'
 import { requestApiV1 } from '@/shared/request/HttpClient.ts'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
@@ -15,7 +15,7 @@ import { ErrorCustomDate } from '@/shared/request/RequestErrors.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-19 22:52:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 21:14:25
+ * @LastEditTime: 2026-12-28 23:13:21
  * @FilePath: src/modules/items/summary-list/ItemSummaryList.tsx
  */
 export const ItemSummaryList = defineComponent({
@@ -25,12 +25,6 @@ export const ItemSummaryList = defineComponent({
     endDate: { type: String as PropType<string | undefined>, default: undefined },
   },
   setup(_props, _ctx) {
-    const router = useRouter()
-
-    const toCreateItemView = async () => {
-      await router.push({ path: '/items/create' })
-    }
-
     const itemFetcher = (page: number) => {
       if (!_props.startDate && !_props.endDate) {
         return Promise.reject(new ErrorCustomDate('自定义日期区间未选择时间范围'))
@@ -53,7 +47,18 @@ export const ItemSummaryList = defineComponent({
       })
     }
 
-    const { items, itemsBalance, ifHasMore, fetchItem } = useItems(itemFetcher, balanceFetcher)
+    const { items, itemsBalance, ifHasMore, fetchItem, resetData, fetchData } = useItems(
+      itemFetcher,
+      balanceFetcher,
+    )
+
+    watch(
+      () => [_props.startDate, _props.endDate],
+      async () => {
+        resetData()
+        await fetchData()
+      },
+    )
 
     return () => (
       <div class="scrollbar-hide relative flex h-[calc(100vh-136px)] flex-col">
@@ -72,7 +77,9 @@ export const ItemSummaryList = defineComponent({
           </div>
         </div>
 
-        <FloatButton class="bottom-1em right-1em fixed" onClick={toCreateItemView} iconName="add" />
+        <RouterLink to="/items/create">
+          <FloatButton class="bottom-1em right-1em fixed" iconName="add" />
+        </RouterLink>
       </div>
     )
   },
