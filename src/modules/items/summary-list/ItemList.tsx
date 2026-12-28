@@ -1,15 +1,16 @@
 import { defineComponent, type PropType } from 'vue'
 import { cn } from 'cn'
 import { getEmojiById } from '@/shared/emoji/getEmojiById.ts'
-import { DateTime } from '@/shared/dateTime.ts'
 import type { Item } from '@/global'
+import { Money } from '@/components/format/Money.tsx'
+import { DateTimeZone } from '@/components/format/DateTimeZone.tsx'
 
 /**
  * @Description: 账目列表
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-27 23:32:58
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-27 23:46:50
+ * @LastEditTime: 2026-12-28 17:31:37
  * @FilePath: src/modules/items/summary-list/ItemList.tsx
  */
 export const ItemList = defineComponent({
@@ -45,10 +46,10 @@ export const ItemList = defineComponent({
             <div class="mx-.25em shrink-1 grow-1">
               <div class="flex justify-between">
                 <span class={cn('text-[var(--list-tag-text)]')}>{item.note}</span>
-                <span class={cn(kindTextColorHash[item.kind])}>¥ {item.amount}</span>
+                <Money amount={item.amount} class={cn(kindTextColorHash[item.kind])} />
               </div>
               <div class="mt-.25em text-[var(--list-time-text)]">
-                {new DateTime(item.happened_at).format()}
+                <DateTimeZone value={item.happened_at} />
               </div>
             </div>
           </li>

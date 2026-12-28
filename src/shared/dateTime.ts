@@ -10,8 +10,8 @@
  * @Usage: new Time().subtract(1, 'month')
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-15 17:03:26
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-10-21 19:14:11
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-28 17:29:32
  * @FilePath: src/shared/dateTime.ts
  */
 export class DateTime {
@@ -53,10 +53,10 @@ export class DateTime {
   }
   genDateStr(defaultDateValue: Date = new Date()): string {
     return [
-    `${defaultDateValue.getFullYear()}`,
-    `${defaultDateValue.getMonth() + 1}`,
-    `${defaultDateValue.getDate()}`,
-  ].join('-')
+      `${defaultDateValue.getFullYear()}`,
+      `${defaultDateValue.getMonth() + 1}`,
+      `${defaultDateValue.getDate()}`,
+    ].join('-')
   }
   getOriginDate() {
     return new DateTime(this.#date)
@@ -127,7 +127,7 @@ export class DateTime {
         date.setMilliseconds(date.getMilliseconds() + amount)
         break
       default:
-        throw new Error(`Invalid unit: ${unit}`)
+        throw new Error(`Invalid unit: ${unit as string}`)
     }
     return new DateTime(date)
   }
@@ -162,7 +162,7 @@ export class DateTime {
         date.setMilliseconds(date.getMilliseconds() - amount)
         break
       default:
-        throw new Error(`Invalid unit: ${unit}`)
+        throw new Error(`Invalid unit: ${unit as string}`)
     }
     return new DateTime(date)
   }

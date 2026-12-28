@@ -1,13 +1,14 @@
 import { defineComponent, type PropType } from 'vue'
 import { cn } from 'cn'
 import type { ItemsSummary } from '@/global'
+import { Money } from '@/components/format/Money.tsx'
 
 /**
  * @Description: 收支概览
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-27 23:33:13
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-27 23:46:31
+ * @LastEditTime: 2026-12-28 16:50:11
  * @FilePath: src/modules/items/summary-list/ItemSummary.tsx
  */
 export const ItemSummary = defineComponent({
@@ -26,17 +27,17 @@ export const ItemSummary = defineComponent({
         )}>
         <li class="color-[var(--total-income)] flex">
           <span>收入</span>
-          <span>¥ {_props.itemsSummary?.income}</span>
+          <Money amount={_props.itemsSummary?.income} />
         </li>
 
         <li class="color-[var(--total-expenses)] flex">
           <span>支出</span>
-          <span>¥ {_props.itemsSummary?.expenses}</span>
+          <Money amount={_props.itemsSummary?.expenses} />
         </li>
 
         <li class="color-[var(--total-text)] flex">
           <span>净收入</span>
-          <span>¥ {_props.itemsSummary?.balance}</span>
+          <Money amount={_props.itemsSummary?.balance} />
         </li>
       </ul>
     )
