@@ -8,8 +8,8 @@ import { DateTime } from '@/shared/dateTime.ts'
 interface DateTab {
   tabName: string
   tabId: 'thisMonth' | 'lastMonth' | 'thisYear' | 'customDateRange'
-  start: string
-  end: string
+  start?: string | undefined
+  end?: string | undefined
 }
 
 /**
@@ -19,8 +19,8 @@ interface DateTab {
  * @Description: 自定义日期范围选项卡点击后，弹出自定义日期范围弹窗；自定义日期范围确认后，更新默认插槽渲染的日期范围
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-24 14:14:48
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-10-24 21:07:15
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-28 15:12:21
  * @FilePath: src/components/layout/DateTabsLayout.tsx
  */
 export const DateTabsLayout = defineComponent({
@@ -30,10 +30,7 @@ export const DateTabsLayout = defineComponent({
   },
   setup(_props, _ctx) {
     const currentDate = new DateTime()
-    const customDate = reactive({
-      start: currentDate.getOriginDate()?.format() || '',
-      end: currentDate.getOriginDate()?.format() || '',
-    })
+    const customDate = reactive<Pick<DateTab, 'start' | 'end'>>({})
     const itemTabList: ComputedRef<DateTab[]> = computed(() => [
       {
         tabName: '本月',
@@ -71,7 +68,7 @@ export const DateTabsLayout = defineComponent({
           title: () => `${_props.title}`,
           icon: () => _ctx.slots?.icon?.(),
           default: () => (
-            <div class="h-full flex flex-col">
+            <div class="flex h-full flex-col">
               <SwitchTabs
                 v-model:selectedTabId={selectedTabIdRef.value}
                 onUpdate:selectedTabId={openCustomDateRange}

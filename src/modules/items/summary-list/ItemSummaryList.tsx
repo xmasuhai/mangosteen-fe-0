@@ -14,14 +14,14 @@ import { ItemList } from '@/modules/items/summary-list/ItemList.tsx'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-19 22:52:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-27 23:43:20
+ * @LastEditTime: 2026-12-28 15:38:36
  * @FilePath: src/modules/items/summary-list/ItemSummaryList.tsx
  */
 export const ItemSummaryList = defineComponent({
   name: 'ItemSummaryList',
   props: {
-    startDate: { type: String as PropType<string>, required: true },
-    endDate: { type: String as PropType<string>, required: true },
+    startDate: { type: String as PropType<string | undefined>, default: undefined },
+    endDate: { type: String as PropType<string | undefined>, default: undefined },
   },
   setup(_props, _ctx) {
     const router = useRouter()
@@ -29,14 +29,17 @@ export const ItemSummaryList = defineComponent({
       await router.push({ path: '/items/create' })
     }
 
-    const { items, itemsSummary, ifHasMore, fetchItem } = useItems((page) =>
-      requestApiV1.get<Resources<Item, ItemsSummary>>('/items', {
-        happened_after: _props.startDate,
-        happened_before: _props.endDate,
+    const { items, itemsSummary, ifHasMore, fetchItem } = useItems((page: number) => {
+      if (!_props.startDate && !_props.endDate) {
+        return Promise.reject({ message: '自定义日期区间未选择时间范围' })
+      }
+      return requestApiV1.get<Resources<Item, ItemsSummary>>('/items', {
+        happened_after: _props.startDate!,
+        happened_before: _props.endDate!,
         page: page + 1,
         ...genGetMockApiSearchParams({ /* _mock: 'itemIndex', */ mock: 'yes' }, true),
-      }),
-    )
+      })
+    })
 
     return () => (
       <div class="scrollbar-hide relative flex h-[calc(100vh-136px)] flex-col">
