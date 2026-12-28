@@ -8,8 +8,8 @@ import cssVars from '@/assets/styles/vars.module.scss'
  * @Description: 自定义日期范围弹出框
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 18:16:07
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-10-26 14:27:07
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-28 22:31:35
  * @FilePath: src/modules/items/CustomDateRangeOverlay.tsx
  */
 export const CustomDateRangeOverlay = defineComponent({
@@ -48,7 +48,7 @@ export const CustomDateRangeOverlay = defineComponent({
         class="flex items-center justify-center bg-[var(--overlay-mask-bg)]">
         <div
           onClick={(e: MouseEvent) => e.stopPropagation()}
-          class="bg-[var(--overlay-bg)] w-80vw h-[clamp(320px,35vh,400px)]">
+          class="bg-[var(--overlay-bg)] w-80vw h-[clamp(360px,36vh,400px)]">
           <header class="bg-[var(--main)] text-[var(--dialog-header-text)] py-12px px-1em">
             请选择时间
           </header>
@@ -72,9 +72,7 @@ export const CustomDateRangeOverlay = defineComponent({
                   onClick={onCancelCustomDateRange}
                   buttonConfig={{ level: 'default', text: '取 消' }}
                 />
-                <FormItem
-                  type="submit"
-                  buttonConfig={{ level: 'primary', text: '确 认' }} />
+                <FormItem type="submit" buttonConfig={{ level: 'primary', text: '确 认' }} />
               </footer>
             </FormContainer>
           </main>

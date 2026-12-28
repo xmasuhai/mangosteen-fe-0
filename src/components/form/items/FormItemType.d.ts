@@ -1,5 +1,5 @@
 export type FormItemType = 'input' | 'emoji' | 'validateCodeSend' | 'optionSelector'
-export type InputType = 'text' | 'password' | 'email' | 'number'
+export type InputType = 'text' | 'password' | 'email' | 'number' | 'date'
 export interface SelectorOption<U = string> {
   label: string
   value: U
