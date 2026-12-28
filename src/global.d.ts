@@ -29,6 +29,21 @@ export type User = {
   updated_at: ISOString
 }
 
+// 标签信息
+export type Tag = {
+  id: number
+  user_id: number
+  kind: TabKind
+  name: string
+  sign: string
+  sign_id: number
+  created_at: ISOString
+  updated_at: ISOString
+  deleted_at?: ISOString
+}
+type TagBasic = 'id' | 'name' | 'sign' | 'sign_id' | 'kind' | 'user_id'
+export type TagParams = Pick<Tag, TagBasic>
+
 // 账目信息
 export type Item = {
   id: number
@@ -41,7 +56,7 @@ export type Item = {
   created_at: ISOString
   updated_at: ISOString
   deleted_at?: ISOString
-  // tags?: []
+  tags?: Tag[]
 }
 export type ItemParams = Omit<Item, 'id' | 'user_id' | 'created_at' | 'updated_at' | 'deleted_at'>
 
@@ -64,20 +79,6 @@ export interface ItemsSummaryResource {
 }
 
 export type TabKind = Item['kind'] // 'incomes' | 'expenses'
-
-export type Tag = {
-  id: number
-  user_id: number
-  kind: TabKind
-  name: string
-  sign: string
-  sign_id: number
-  created_at: ISOString
-  updated_at: ISOString
-  deleted_at?: ISOString
-}
-type TagBasic = 'id' | 'name' | 'sign' | 'sign_id' | 'kind' | 'user_id'
-export type TagParams = Pick<Tag, TagBasic>
 
 export type JSONValue =
   | string

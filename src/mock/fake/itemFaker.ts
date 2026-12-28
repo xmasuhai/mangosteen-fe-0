@@ -1,6 +1,7 @@
 import type { Item, ItemParams, ItemsSummaryResource, TabKind } from '@/global'
 import type { MockResourceResponse, MockResourcesResponse, ResponseParams } from '../mockType'
 import { customFaker } from './customFaker'
+import { createFakeTag } from '@/mock/fake/tagFaker.ts'
 
 let id: number = 0
 
@@ -19,6 +20,7 @@ export const createFakeItem = (kind: TabKind = 'expenses', attrs?: Record<string
   user_id: createId(),
   amount: Number(customFaker.commerce.price({ min: 1_00, max: 1_0000_00, dec: 0 })),
   tag_ids: [createId()],
+  tags: [createFakeTag()],
   happened_at: customFaker.date.recent(),
   created_at: customFaker.date.past(),
   updated_at: customFaker.date.recent(),
@@ -69,7 +71,7 @@ export const createPostItemResponse = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 21:03:05
+ * @LastEditTime: 2026-12-28 21:58:18
  * @FilePath: src/mock/fake/itemFaker.ts
  */
 export const createItemsMockResponse = (

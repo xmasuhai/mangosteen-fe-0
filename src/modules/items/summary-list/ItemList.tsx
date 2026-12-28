@@ -1,6 +1,5 @@
 import { defineComponent, type PropType } from 'vue'
 import { cn } from 'cn'
-import { getEmojiById } from '@/shared/emoji/getEmojiById.ts'
 import type { Item } from '@/global'
 import { Money } from '@/components/format/Money.tsx'
 import { DateTimeZone } from '@/components/format/DateTimeZone.tsx'
@@ -10,7 +9,7 @@ import { DateTimeZone } from '@/components/format/DateTimeZone.tsx'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-27 23:32:58
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 17:31:37
+ * @LastEditTime: 2026-12-28 22:05:07
  * @FilePath: src/modules/items/summary-list/ItemList.tsx
  */
 export const ItemList = defineComponent({
@@ -41,11 +40,11 @@ export const ItemList = defineComponent({
                 'size-48px mx-.5em my-0 rounded-[50%] text-[24px]',
                 'flex shrink-0 grow-0 items-center justify-center',
               )}>
-              <span>{getEmojiById(item.tag_ids?.[0] ?? 0)?.emoji ?? '🐶'}</span>
+              <span>{item.tags?.[0]?.sign}</span>
             </div>
             <div class="mx-.25em shrink-1 grow-1">
               <div class="flex justify-between">
-                <span class={cn('text-[var(--list-tag-text)]')}>{item.note}</span>
+                <span class={cn('text-[var(--list-tag-text)]')}>{item.tags?.[0]?.name}</span>
                 <Money amount={item.amount} class={cn(kindTextColorHash[item.kind])} />
               </div>
               <div class="mt-.25em text-[var(--list-time-text)]">
