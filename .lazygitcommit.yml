@@ -1,0 +1,31 @@
+# LazyGit Commit 项目规范。复制到项目或 Git 仓库根目录后，去掉文件名末尾的 .example。
+# 所有字段都可省略。不要在这里填写密钥、服务地址或隐私配置。
+
+# 提交语言。默认沿用插件设置，取消下一行注释可指定简体中文。
+# language: zh-CN
+
+# 允许的提交类型。可自定义 1 至 64 个小写英文字母组成的类型名。
+types:
+  - feat      # 新功能
+  - fix       # 修复问题
+  - docs      # 文档
+  - style     # 代码格式
+  - refactor  # 重构
+  - perf      # 性能
+  - test      # 测试
+  - build     # 构建
+  - ci        # 持续集成
+  - chore     # 日常维护
+  - revert    # 回退
+
+commit:
+  # 目前仅支持 Conventional Commits。
+  format: conventional
+  # 设为 true 时，标题必须包含范围，例如 fix(ui): 修复按钮错位。
+  requireScope: false
+  # 默认不限制范围。取消注释后请改成团队实际使用的模块名。
+  # scopes: [api, ui, core]
+  # 标题总长度包含类型与范围，可设为 1 至 500 的整数。
+  maxSubjectLength: 72
+  # 设为 true 时需附加正文，仅有 Refs 任务编号不算正文。
+  requireBody: false
