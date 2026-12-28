@@ -8,13 +8,14 @@ import { BarButton } from '@/components/BarButton.tsx'
 import { useItems } from '@/modules/items/summary-list/useItems.ts'
 import { ItemSummary } from './ItemSummary'
 import { ItemList } from '@/modules/items/summary-list/ItemList.tsx'
+import { ErrorCustomDate } from '@/shared/request/RequestErrors.ts'
 
 /**
  * @Description: 记账总览账目列表组件
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-19 22:52:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 15:38:36
+ * @LastEditTime: 2026-12-28 16:43:18
  * @FilePath: src/modules/items/summary-list/ItemSummaryList.tsx
  */
 export const ItemSummaryList = defineComponent({
@@ -31,7 +32,7 @@ export const ItemSummaryList = defineComponent({
 
     const { items, itemsSummary, ifHasMore, fetchItem } = useItems((page: number) => {
       if (!_props.startDate && !_props.endDate) {
-        return Promise.reject({ message: '自定义日期区间未选择时间范围' })
+        return Promise.reject(new ErrorCustomDate('自定义日期区间未选择时间范围'))
       }
       return requestApiV1.get<Resources<Item, ItemsSummary>>('/items', {
         happened_after: _props.startDate!,

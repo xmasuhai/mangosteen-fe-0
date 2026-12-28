@@ -18,7 +18,7 @@ export const getEmojiById = (id: number): EmojiItem => {
     item.emoji_list.find((emoji) => emoji.index === id),
   )
   if (!emojiItem) {
-    throw new Error('emoji not found by getEmojiById')
+    throw new Error(`emoji not found by getEmojiById, id: ${id}`)
   }
   const emoji = emojiItem?.emoji_list.find((emoji) => emoji.index === id)?.emoji ?? ''
   const emojiUnicode = emojiItem?.emoji_list.find((emoji) => emoji.index === id)?.unicode ?? ''

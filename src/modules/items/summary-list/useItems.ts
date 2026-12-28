@@ -1,6 +1,7 @@
 import type { AxiosResponse } from 'axios'
 import type { Item, ItemsSummary, Resources } from '@/global'
 import { computed, onMounted, reactive, ref } from 'vue'
+import { ErrorCustomDate } from '@/shared/request/RequestErrors.ts'
 
 type Fetcher = (page: number) => Promise<AxiosResponse<Resources<Item, ItemsSummary>>>
 
@@ -9,7 +10,7 @@ type Fetcher = (page: number) => Promise<AxiosResponse<Resources<Item, ItemsSumm
  * @Author: xmasuhai
  * @Date: 2026-12-27 23:13:24
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-27 23:45:43
+ * @LastEditTime: 2026-12-28 16:44:53
  * @FilePath: src/modules/items/summary-list/useItems.ts
  */
 export const useItems = (fetch: Fetcher) => {
@@ -30,8 +31,12 @@ export const useItems = (fetch: Fetcher) => {
   const ifHasMore = computed(
     () => (pageRef.value - 1) * perPageRef.value + items.value.length < countRef.value,
   )
-  onMounted(fetchItem)
-
+  const onCustomDateError = (error: unknown) => {
+    if (error instanceof ErrorCustomDate) {
+      console.log('%c 未选择日期范围，用户可以自定义', 'color:#997FFF;')
+    }
+  }
+  onMounted(() => fetchItem().catch(onCustomDateError))
   return {
     pageRef,
     perPageRef,
