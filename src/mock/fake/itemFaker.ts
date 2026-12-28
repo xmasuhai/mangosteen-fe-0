@@ -69,7 +69,7 @@ export const createPostItemResponse = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-27 22:54:43
+ * @LastEditTime: 2026-12-28 21:03:05
  * @FilePath: src/mock/fake/itemFaker.ts
  */
 export const createItemsMockResponse = (
@@ -77,7 +77,7 @@ export const createItemsMockResponse = (
   kind: TabKind = 'expenses',
   attrs?: Partial<ItemParams>,
   genAttrs?: () => Partial<ItemParams>,
-): MockResourcesResponse<Item, ItemsSummaryResource> => {
+): MockResourcesResponse<Item> => {
   const sentCount = (page - 1) * perPage
   const rest = count - sentCount
   return {
@@ -89,10 +89,15 @@ export const createItemsMockResponse = (
       per_page: perPage,
       count,
     },
-    summary: {
-      income: Number(customFaker.commerce.price({ min: 1_00_00, max: 1_0000_00, dec: 0 })),
-      expenses: Number(customFaker.commerce.price({ min: 1_00, max: 1_000_00, dec: 0 })),
-      balance: Number(customFaker.commerce.price({ min: 1_0_00, max: 1_000_00, dec: 0 })),
-    },
   }
 }
+
+export const createBalanceMockResponse = (): MockResourceResponse<null, ItemsSummaryResource> => ({
+  mock: true,
+  resource: null,
+  summary: {
+    incomes: Number(customFaker.commerce.price({ min: 1_00_00, max: 1_0000_00, dec: 0 })),
+    expenses: Number(customFaker.commerce.price({ min: 1_00, max: 1_000_00, dec: 0 })),
+    balance: Number(customFaker.commerce.price({ min: 1_0_00, max: 1_000_00, dec: 0 })),
+  },
+})

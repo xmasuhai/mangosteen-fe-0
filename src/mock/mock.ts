@@ -7,6 +7,8 @@ import { mockItemIndex } from '@/mock/mockItemIndex.ts'
 import { mockTagIndexExpenses } from '@/mock/mockTagIndexExpenses.ts'
 import { mockTagIndexIncomes } from '@/mock/mockTagIndexIncomes.ts'
 import { mockTagEdit } from '@/mock/mockTagEdit.ts'
+import { mockItemBalance } from '@/mock/mockItemBalance.ts'
+import { mockItemSummary } from '@/mock/mockItemSummary.ts'
 
 /**
  * @Description: 篡改 response 和 error.response
@@ -14,7 +16,7 @@ import { mockTagEdit } from '@/mock/mockTagEdit.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-18 19:50:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-25 23:26:03
+ * @LastEditTime: 2026-12-28 20:35:02
  * @FilePath: src/mock/mock.ts
  */
 export const mock = (response: AxiosResponse) => {
@@ -46,6 +48,12 @@ export const mock = (response: AxiosResponse) => {
       return true
     case 'itemIndex':
       ;[response.status, response.data] = mockItemIndex(response.config)
+      return true
+    case 'itemBalance':
+      ;[response.status, response.data] = mockItemBalance(response.config)
+      return true
+    case 'itemSummary':
+      ;[response.status, response.data] = mockItemSummary(response.config)
       return true
     default:
       return false
