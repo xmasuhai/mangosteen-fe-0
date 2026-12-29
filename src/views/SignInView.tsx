@@ -34,7 +34,7 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-29 15:17:09
+ * @LastEditTime: 2026-12-29 16:30:42
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
@@ -43,6 +43,7 @@ export const SignInView = defineComponent({
     const { formData, errorHash: errors, revalidateFormItems } = useSignInStore()
 
     const { emit } = useEventWithCompLifeCycle('validate', validationCodeListener)
+    useEventWithCompLifeCycle('request-error-hint', validationCodeListener)
 
     const validateEmail = () => {
       const rules = formRules.filter(

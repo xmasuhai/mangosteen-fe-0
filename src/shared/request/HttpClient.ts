@@ -10,7 +10,7 @@ type PostConfig = Omit<AxiosRequestConfig, 'url' | 'method' | 'data'>
 type PatchConfig = Omit<AxiosRequestConfig, 'url' | 'method' | 'data'>
 type DeleteConfig = Omit<AxiosRequestConfig, 'url' | 'method' | 'params'>
 
-const { emit } = useGlobalHintsBus()
+const { emit } = useGlobalHintsBus('request-error-hint')
 
 export class HttpClient {
   readonly #baseURL: string
@@ -111,12 +111,12 @@ defaultHttpClient.instance.interceptors.response.use(
 defaultHttpClient.instance.interceptors.response.use(
   (response) => response,
   async (error) => {
-    const axiosError = error as AxiosError
+    const axiosError = error as AxiosError<{ reason: string }>
     const errorHandler = () =>
       emit({
         type: 'danger',
         position: 'top',
-        message: axiosError.response?.statusText,
+        message: axiosError.response?.statusText ?? axiosError.response?.data?.reason ?? '请求失败',
       })
     await responseErrorHandler({ error, errorHandler })
     // throw error
