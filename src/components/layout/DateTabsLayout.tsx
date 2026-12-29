@@ -14,13 +14,14 @@ import type { DateTab } from '@/global'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-24 14:14:48
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 23:00:23
+ * @LastEditTime: 2026-12-29 18:21:03
  * @FilePath: src/components/layout/DateTabsLayout.tsx
  */
 export const DateTabsLayout = defineComponent({
   name: 'DateTabsLayout',
   props: {
     title: { type: String as PropType<string>, default: '' },
+    ifRerenderOnSwitch: { type: Boolean, default: false },
   },
   setup(_props, _ctx) {
     const currentDate = new DateTime()
@@ -64,6 +65,7 @@ export const DateTabsLayout = defineComponent({
           default: () => (
             <div class="flex h-full flex-col">
               <SwitchTabs
+                ifForceUpdateContent={_props.ifRerenderOnSwitch}
                 v-model:selectedTabId={selectedTabIdRef.value}
                 onUpdate:selectedTabId={openCustomDateRange}
                 class="[&>nav>menu>li]:(text-start grow-0)">

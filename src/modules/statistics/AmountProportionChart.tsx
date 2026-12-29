@@ -5,8 +5,8 @@ import * as echarts from 'echarts'
  * @Description: 金额比例图表
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-26 13:54:13
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-10-26 15:23:21
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-29 18:09:45
  * @FilePath: src/modules/statistics/AmountProportionChart.tsx
  */
 export const AmountProportionChart = defineComponent({
@@ -14,6 +14,7 @@ export const AmountProportionChart = defineComponent({
   setup(_props, _ctx) {
     const pieChartRef = ref<HTMLDivElement>()
     onMounted(() => {
+      if (!pieChartRef.value) return
       const pieChart = echarts.init(pieChartRef.value)
       pieChart.setOption({
         grid: { left: 0, right: 0, top: 0, bottom: 0 },

@@ -8,21 +8,15 @@ import { TagAmountRank } from '@/modules/statistics/TagAmountRank.tsx'
  * @Description: 组件描述
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 22:55:11
- * @LastEditors: xmasuhai <xmasuhai@163.com>
- * @LastEditTime: 2026-10-26 13:50:09
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2026-12-29 18:06:26
  * @FilePath: src/modules/statistics/ChartsSummary.tsx
  */
 export const ChartsSummary = defineComponent({
   name: 'ChartsSummary',
   props: {
-    startDate: {
-      type: String as PropType<string>,
-      required: true,
-    },
-    endDate: {
-      type: String as PropType<string>,
-      required: true,
-    },
+    startDate: { type: String as PropType<string> },
+    endDate: { type: String as PropType<string> },
   },
   setup(_props, _ctx) {
     const kindOptions = Object.freeze([
@@ -42,9 +36,7 @@ export const ChartsSummary = defineComponent({
         />
 
         <DateAmountChart />
-
         <AmountProportionChart />
-
         <TagAmountRank />
       </div>
     )
