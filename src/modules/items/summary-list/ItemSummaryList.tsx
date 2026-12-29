@@ -15,7 +15,7 @@ import { ErrorCustomDate } from '@/shared/request/RequestErrors.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-19 22:52:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 23:13:21
+ * @LastEditTime: 2026-12-28 23:24:40
  * @FilePath: src/modules/items/summary-list/ItemSummaryList.tsx
  */
 export const ItemSummaryList = defineComponent({
@@ -40,6 +40,7 @@ export const ItemSummaryList = defineComponent({
       if (!_props.startDate && !_props.endDate) {
         return Promise.reject(new ErrorCustomDate('自定义日期区间未选择时间范围'))
       }
+
       return requestApiV1.get<ItemsSummaryResource>('/items/balance', {
         happened_before: _props.endDate!,
         happened_after: _props.startDate!,
