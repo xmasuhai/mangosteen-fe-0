@@ -152,6 +152,8 @@ minimumReleaseAgeExclude:
   - eslint-plugin-vue@10.14.0
   - axios@1.23.0
   - '@rolldown/binding-wasm32-wasi@1.6.0'
+  - '@antfu/eslint-config@11.0.0'
+  - '@vitest/eslint-plugin@1.6.30'
 overrides:
   typescript: npm:typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2
   'semver@^7': '^7.8.6'
