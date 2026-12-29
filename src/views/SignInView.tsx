@@ -13,7 +13,7 @@ import { validationCodeListener } from '@/components/form/items/events/validatio
 import { useRoute, useRouter } from 'vue-router'
 import type { AxiosError } from 'axios'
 import { responseErrorHandler } from '@/shared/request/responseErrorHandler.ts'
-import { refreshMe } from '@/apis/v1/me.ts'
+import { requestMePromise, refreshMe } from '@/apis/v1/me.ts'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
 import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle'
 
@@ -34,7 +34,7 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-24 16:27:19
+ * @LastEditTime: 2026-12-29 15:17:09
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
@@ -56,8 +56,22 @@ export const SignInView = defineComponent({
       responseErrorHandler({ error, setError })
     const route = useRoute()
     const router = useRouter()
+    /* 路由恢复（保留原查询参数）与跳转逻辑（默认跳转地址为首页'/'） */
+    const return_to = route.query.return_to?.toString()
+
     const onSubmit = async (e: SubmitEvent) => {
       e.preventDefault()
+      const { ifAlreadySignIn } = await requestMePromise!
+        .then(() => {
+          emit({ type: 'success', message: '您已登录' })
+          return { ifAlreadySignIn: true }
+        })
+        .catch(() => ({ ifAlreadySignIn: false }))
+      if (ifAlreadySignIn) {
+        void router.replace(return_to ?? '/')
+        return
+      }
+
       revalidateFormItems(formData, formRules, errors)
       if (hasError(errors)) {
         return
@@ -69,13 +83,10 @@ export const SignInView = defineComponent({
         .catch(onSubmitError)
       window.localStorage.setItem('jwt', response.data.jwt)
       emit({ type: 'success', message: '登录成功' })
-
-      /* 路由恢复（保留原查询参数）与跳转逻辑（默认跳转地址为首页'/'） */
-      const return_to = route.query.return_to?.toString() ?? '/'
       // 成功登录后，再请求获取用户信息，验证 jwt 是否有效；
       // 有效则跳转回return_to；无效则仅提示登录失败
       void refreshMe()
-      void router.replace(return_to)
+      void router.replace(return_to ?? '/')
 
       /*
       await refreshMe().then(
