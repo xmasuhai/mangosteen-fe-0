@@ -1,5 +1,16 @@
-import type { Item, ItemParams, ItemsSummaryResource, TabKind } from '@/global'
-import type { MockResourceResponse, MockResourcesResponse, ResponseParams } from '../mockType'
+import type {
+  Item,
+  ItemParams,
+  ItemsSummaryByHappenedAt,
+  ItemsSummaryResource,
+  TabKind,
+} from '@/global'
+import type {
+  MockResourceResponse,
+  MockResourcesResponse,
+  MockResponse,
+  ResponseParams,
+} from '../mockType'
 import { customFaker } from './customFaker'
 import { createFakeTag } from '@/mock/fake/tagFaker.ts'
 
@@ -71,7 +82,7 @@ export const createPostItemResponse = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-30 21:08:04
+ * @LastEditTime: 2026-12-30 22:37:26
  * @FilePath: src/mock/fake/itemFaker.ts
  */
 export const createItemsMockResponse = (
@@ -123,3 +134,15 @@ export const genLineChartItems = (n: number) =>
         Number(customFaker.commerce.price({ min: 8_00, max: 800_00, dec: 0 })),
       ] satisfies [string, number],
   )
+
+export const genLineChartItemsSummary = (n: number) =>
+  Array.from({ length: n }, (_, i) => ({
+    happened_at: genFakeRefDate(i + 1),
+    amount: Number(customFaker.commerce.price({ min: 8_00, max: 800_00, dec: 0 })),
+  })) satisfies ItemsSummaryByHappenedAt['groups']
+
+export const createItemsSummaryHappenMockResponse = (): MockResponse<ItemsSummaryByHappenedAt> => ({
+  mock: true,
+  groups: genLineChartItemsSummary(31),
+  summary: Number(customFaker.commerce.price({ min: 1_000_00, max: 1_0000_00, dec: 0 })),
+})
