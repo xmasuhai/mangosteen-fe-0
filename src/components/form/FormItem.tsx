@@ -30,6 +30,8 @@ interface FormItemProps {
   onClick?: () => void
   onChange?: () => void
   placeholder?: string
+  ifOneLineLabel?: boolean
+  maxWidth?: string
   // 以下类型待使用泛型 体操动态控制
   disabled?: boolean
   email?: string
@@ -48,7 +50,7 @@ interface ButtonConfig {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-21 17:14:39
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-09 17:20:25
+ * @LastEditTime: 2026-12-30 16:14:34
  * @FilePath: src/components/form/FormItem.tsx
  */
 export const FormItem = defineComponent<FormItemProps>({
@@ -65,6 +67,8 @@ export const FormItem = defineComponent<FormItemProps>({
     error: { type: String as PropType<string> },
     hasErrorPlaceholder: { type: Boolean as PropType<boolean>, default: false },
     placeholder: { type: String as PropType<string>, default: '' },
+    ifOneLineLabel: { type: Boolean as PropType<boolean>, default: false },
+    maxWidth: { type: String as PropType<string>, default: '' },
     // TODO: 以下类型待使用泛型组件-动态控制
     disabled: { type: Boolean, default: false },
     email: { type: String as PropType<string>, default: '' },
@@ -164,11 +168,10 @@ export const FormItem = defineComponent<FormItemProps>({
     })
 
     return () => (
-      <div class="form-item-sc">
+      <div class={cn('form-item-sc', _props.ifOneLineLabel ? 'flex-row' : 'flex-col')}>
         {/* 标签 */}
         {_props.label && (
           <LabelOrDivWrapper
-            ifUseLabelTag={getIfNeedLabelFor.value}
             labelFor={getLabelFor.value}
             label={_props.label}
             hasLabelColon={_props.hasLabelColon}
@@ -177,7 +180,9 @@ export const FormItem = defineComponent<FormItemProps>({
         )}
 
         {/* 内容 */}
-        <div class={cn('form-item-content-sc', 'grow-1 children:grow-1')}>
+        <div
+          style={{ maxWidth: _props.maxWidth ? _props.maxWidth : '100%' }}
+          class={cn('form-item-content-sc', 'grow-1 children:grow-1')}>
           {itemTypeSwitchContent.value}
         </div>
 

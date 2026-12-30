@@ -3,13 +3,14 @@ import { FormItem } from '@/components/form/FormItem.tsx'
 import { DateAmountChart } from '@/modules/statistics/DateAmountChart.tsx'
 import { AmountProportionChart } from '@/modules/statistics/AmountProportionChart.tsx'
 import { TagAmountRank } from '@/modules/statistics/TagAmountRank.tsx'
+import { cn } from 'cn'
 
 /**
  * @Description: 组件描述
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 22:55:11
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-29 18:06:26
+ * @LastEditTime: 2026-12-30 15:09:29
  * @FilePath: src/modules/statistics/ChartsSummary.tsx
  */
 export const ChartsSummary = defineComponent({
@@ -26,14 +27,19 @@ export const ChartsSummary = defineComponent({
     const kindRef = ref('expenses')
 
     return () => (
-      <div class="mx-1em overflow-y-auto">
-        <FormItem
-          label="类型"
-          type="select"
-          v-model={kindRef.value}
-          options={kindOptions}
-          class="mb-1.5em"
-        />
+      <div class="overflow-y-auto">
+        {/* 类型选择器 */}
+        <div class={cn('form-sc mt-1em px-1.5em w-full')}>
+          <FormItem
+            label="类型"
+            type="select"
+            v-model={kindRef.value}
+            options={kindOptions}
+            ifOneLineLabel={true}
+            maxWidth="12em"
+            class="mb-1.5em"
+          />
+        </div>
 
         <DateAmountChart />
         <AmountProportionChart />
