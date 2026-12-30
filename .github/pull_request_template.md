@@ -43,7 +43,7 @@ Please provide a detailed description of your pull request, explaining what it s
 (The content between the double dash lines (--) should be replaced with a brief description of the pull request, and the double dash lines (--) should be removed as well.)
 --
 
-# Reference issues (Required)
+# Reference issues (optional)
 
 --
 Include the relevant issue(s) ID(s) here with a hashtag (#) followed by the number. For example #1.
