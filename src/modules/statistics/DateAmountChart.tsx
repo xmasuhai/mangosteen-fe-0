@@ -1,9 +1,9 @@
-import { defineComponent, onMounted, type PropType, ref } from 'vue'
+import { computed, defineComponent, onMounted, type PropType, ref, shallowRef, watch } from 'vue'
 import * as echarts from 'echarts'
 import { DateTime } from '@/shared/dateTime.ts'
 import { amountMagnification } from '@/shared/format/amountMagnification.ts'
 import { padZero } from '@/shared/format/padZero.ts'
-import { type DefaultLabelFormatterCallbackParams, type EChartsOption } from 'echarts'
+import { type DefaultLabelFormatterCallbackParams, type ECharts, type EChartsOption } from 'echarts'
 import type { OptionDataValue } from 'echarts/types/src/util/types.js'
 import type { TopLevelFormatterParams } from 'echarts/types/dist/shared'
 
@@ -47,7 +47,7 @@ const echartsOption: EChartsOption = {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-26 13:52:08
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-30 20:51:19
+ * @LastEditTime: 2026-12-30 23:09:23
  * @FilePath: src/modules/statistics/DateAmountChart.tsx
  */
 export const DateAmountChart = defineComponent({
@@ -57,27 +57,39 @@ export const DateAmountChart = defineComponent({
   },
   setup(_props, _ctx) {
     const lineChartRef = ref<HTMLDivElement>()
-    onMounted(() => {
-      if (!lineChartRef.value) return
-      const lineChart = echarts.init(lineChartRef.value)
-      lineChart.setOption({
-        ...echartsOption,
-        series: [
-          {
-            data: _props.chartData,
-            type: 'line',
-            emphasis: {
-              focus: 'series',
-              scale: 2,
-              blurScope: 'series',
-              itemStyle: {
-                borderWidth: 3,
-              },
+    const lineChart = shallowRef<ECharts>()
+    const chartSeries = computed(() => ({
+      series: [
+        {
+          data: _props.chartData,
+          type: 'line',
+          emphasis: {
+            focus: 'series',
+            scale: 2,
+            blurScope: 'series',
+            itemStyle: {
+              borderWidth: 3,
             },
           },
-        ],
+        },
+      ],
+    }))
+    onMounted(() => {
+      if (!lineChartRef.value) return
+      lineChart.value = echarts.init(lineChartRef.value)
+      lineChart.value.setOption({
+        ...echartsOption,
+        ...chartSeries.value,
       })
     })
+
+    watch(
+      () => _props.chartData,
+      () => {
+        if (!lineChartRef.value) return
+        lineChart.value?.setOption(chartSeries.value)
+      },
+    )
 
     return () => (
       <div ref={lineChartRef} class="h-128px max-h-240px max-w-440px mb-1em w-full"></div>
