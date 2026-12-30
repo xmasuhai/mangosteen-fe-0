@@ -20,4 +20,8 @@ export type MockResourcesResponse<
   mock: true
 } & S
 
+export type MockResponse<T = unknown> = T & {
+  mock: true
+}
+
 export type ApiMock<T extends AxiosResponse['data']> = (config: AxiosRequestConfig) => [number, T]

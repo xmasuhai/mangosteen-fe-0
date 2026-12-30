@@ -5,7 +5,7 @@ export interface Resource<T = unknown> {
   resource: T
 }
 
-export interface Resources<T = unknown, S = unknown> {
+export interface Resources<T = unknown> {
   resources: T[]
   pager: {
     page: number
@@ -14,7 +14,6 @@ export interface Resources<T = unknown, S = unknown> {
     page_size?: number
     total?: number
   }
-  summary?: S
 }
 
 export type ResourceError<T extends Record<string, string[]>> = {
@@ -95,19 +94,30 @@ export interface DateTab {
   end?: string | undefined
 }
 
-export interface lineChartsItem {
+export interface ILineChartsItem {
   x: number | string
   y: number
 }
 
-export interface pieChartsItem {
+export interface IPieChartsItem {
   name: string
   value: number
 }
 
-export interface RankChartItem {
+export interface IRankChartItem {
   id: number
   tag: { sign: string; name: string; tag_id: number }
   amount: number
   percent: number
 }
+
+export type SummaryByGroups<T = Record<string, unknown>> = Array<T & { amount: number }>
+
+export type ItemsSummaryByGroups<T = Record<string, unknown>> = {
+  groups: SummaryByGroups<T>
+  summary: number
+}
+
+export type ItemsSummaryByHappenedAt = ItemsSummaryByGroups<{ happened_at: string }>
+
+// export type ItemsSummaryByTagId = ItemsSummaryByGroups<{ tag_id: number }>
