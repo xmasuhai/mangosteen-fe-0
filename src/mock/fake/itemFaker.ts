@@ -71,7 +71,7 @@ export const createPostItemResponse = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 21:58:18
+ * @LastEditTime: 2026-12-30 21:08:04
  * @FilePath: src/mock/fake/itemFaker.ts
  */
 export const createItemsMockResponse = (
@@ -103,3 +103,23 @@ export const createBalanceMockResponse = (): MockResourceResponse<null, ItemsSum
     balance: Number(customFaker.commerce.price({ min: 1_0_00, max: 1_000_00, dec: 0 })),
   },
 })
+
+export const genFakeRefDate = (day: number | string = 1) => {
+  if (Number(day) < 10) {
+    day = `0${day}`
+  }
+  if (Number(day) > 31) {
+    throw new Error('day must be less than 32')
+  }
+  return `2026-12-${day}`.concat('T00:00:00.000Z')
+}
+
+export const genLineChartItems = (n: number) =>
+  Array.from(
+    { length: n },
+    (_, i) =>
+      [
+        genFakeRefDate(i + 1),
+        Number(customFaker.commerce.price({ min: 8_00, max: 800_00, dec: 0 })),
+      ] satisfies [string, number],
+  )
