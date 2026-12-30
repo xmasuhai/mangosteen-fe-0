@@ -1824,22 +1824,6 @@ packages:
       vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
       vue: ^3.2.25 || ^3.6.0-rc.15
 
-  '@vitest/eslint-plugin@1.6.29':
-    resolution: {integrity: sha512-nojyFLAi37+aRzr7S4bQwi5fTygSxxf+FrqZukMRk3xaEUf+hBHgjQfqb/2J3nsAa1bXmPe025SyCSHAr7wPaQ==}
-    engines: {node: '>=22'}
-    peerDependencies:
-      '@typescript-eslint/eslint-plugin': '*'
-      eslint: '>=8.57.0'
-      typescript: '>=6.0.0'
-      vitest: '*'
-    peerDependenciesMeta:
-      '@typescript-eslint/eslint-plugin':
-        optional: true
-      typescript:
-        optional: true
-      vitest:
-        optional: true
-
   '@vitest/eslint-plugin@1.6.30':
     resolution: {integrity: sha512-PC8rqzXAoXGp3e9ScM6zglCh6zCKhv1ta9i/VqEWkzYcb+JLnfhrgL3dGh2LdW4GgDzpTIVcOkhT8ghPyX1XfQ==}
     engines: {node: '>=22'}
@@ -5044,7 +5028,7 @@ snapshots:
       '@stylistic/eslint-plugin': 6.1.1(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))
       '@typescript-eslint/eslint-plugin': 8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
       '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
-      '@vitest/eslint-plugin': 1.6.29(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@1.8.2))(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@2.3.0)(sass@2.3.0)(yaml@2.9.1)))
+      '@vitest/eslint-plugin': 1.6.30(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@1.8.2))(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@2.3.0)(sass@2.3.0)(yaml@2.9.1)))
       ansis: 4.6.1
       cac: 7.1.1
       eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
@@ -5369,7 +5353,7 @@ snapshots:
   '@es-joy/jsdoccomment@0.92.0':
     dependencies:
       '@types/estree': 1.0.11
-      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/types': 8.77.0
       comment-parser: 1.4.7
       esquery: 1.7.0
       jsdoc-type-pratt-parser: 9.0.1
@@ -5377,7 +5361,7 @@ snapshots:
   '@es-joy/jsdoccomment@1.2.13':
     dependencies:
       '@types/estree': 1.0.11
-      '@typescript-eslint/types': 8.76.0
+      '@typescript-eslint/types': 8.77.0
       comment-parser: 1.4.11
       esquery: 1.7.0
       jsdoc-type-pratt-parser: 9.5.1
@@ -5874,8 +5858,8 @@ snapshots:
 
   '@stylistic/eslint-plugin@6.1.1(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))':
     dependencies:
-      '@typescript-eslint/types': 8.76.0
-      '@typescript-eslint/visitor-keys': 8.76.0
+      '@typescript-eslint/types': 8.77.0
+      '@typescript-eslint/visitor-keys': 8.77.0
       espree: 11.2.0
       picomatch: 4.0.7
     optionalDependencies:
@@ -6370,20 +6354,6 @@ snapshots:
       '@rolldown/pluginutils': 1.1.2
       vite: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@2.3.0)(sass@2.3.0)(yaml@2.9.1)
       vue: 3.5.48(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
-
-  '@vitest/eslint-plugin@1.6.29(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@1.8.2))(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@2.3.0)(sass@2.3.0)(yaml@2.9.1)))':
-    dependencies:
-      '@typescript-eslint/scope-manager': 8.76.0
-      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
-      eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
-    optionalDependencies:
-      '@typescript-eslint/eslint-plugin': 8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
-      typescript: typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2
-      vitest: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@1.8.2))(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@2.3.0)(sass@2.3.0)(yaml@2.9.1))
-    transitivePeerDependencies:
-      - '@typescript/native'
-      - supports-color
-      - tsrs
 
   '@vitest/eslint-plugin@1.6.30(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@1.8.2))(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(sass-embedded@2.3.0)(sass@2.3.0)(yaml@2.9.1)))':
     dependencies:
@@ -7266,7 +7236,7 @@ snapshots:
       '@es-joy/escodegen': 5.0.1
       '@es-joy/jsdoccomment': 1.2.13
       '@es-joy/resolve.exports': 1.2.0
-      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
       are-docs-informative: 0.1.2
       comment-parser: 1.4.11
       debug: 4.4.3(supports-color@10.2.2)
@@ -7324,8 +7294,8 @@ snapshots:
 
   eslint-plugin-perfectionist@5.14.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2):
     dependencies:
-      '@typescript-eslint/types': 8.76.0
-      '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
+      '@typescript-eslint/types': 8.77.0
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2)
       natural-orderby: 5.0.0
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)

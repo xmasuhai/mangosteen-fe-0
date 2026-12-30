@@ -72,7 +72,7 @@
     "start-server-and-test": "3.0.13",
     "svgo": "4.1.0",
     "svgstore": "3.0.1",
-    "typescript": "npm:typescript-native-bridge@6.0.3-bridge.23.tsgo.7.0.2",
+    "typescript": "npm:typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.3",
     "unocss": "66.15.0",
     "unplugin-auto-import": "21.1.0",
     "unplugin-vue-components": "32.1.0",
