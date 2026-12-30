@@ -1,8 +1,5 @@
-###
-# @Description:
-# @Author: xmasuhai
-# @Date: 2026-12-27 10:51:17
-# @LastEditors: xmasuhai
-# @LastEditTime: 2026-12-27 10:51:17
-# @FilePath: .github/ISSUE_TEMPLATE/config.yml
-###
+blank_issues_enabled: false
+contact_links:
+  - name: Git Etiquette
+    url: https://github.com/LeDuble/Git-Etiquette/
+    about: This page contains documentation on how to use the Git Etiquette.
