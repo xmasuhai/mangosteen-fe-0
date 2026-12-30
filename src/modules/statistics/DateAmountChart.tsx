@@ -1,42 +1,86 @@
-import { defineComponent, onMounted, ref } from 'vue'
+import { defineComponent, onMounted, type PropType, ref } from 'vue'
 import * as echarts from 'echarts'
+import { DateTime } from '@/shared/dateTime.ts'
+import { amountMagnification } from '@/shared/format/amountMagnification.ts'
+import { padZero } from '@/shared/format/padZero.ts'
+import { type DefaultLabelFormatterCallbackParams, type EChartsOption } from 'echarts'
+import type { OptionDataValue } from 'echarts/types/src/util/types.js'
+import type { TopLevelFormatterParams } from 'echarts/types/dist/shared'
+
+const echartsOption: EChartsOption = {
+  grid: [{ left: 16, top: 20, right: 16, bottom: 20 }],
+  tooltip: {
+    show: true,
+    confine: true,
+    trigger: 'axis',
+    formatter: (params: TopLevelFormatterParams) => {
+      const [item] = params as DefaultLabelFormatterCallbackParams[]
+      const [x, y] = item!.data as OptionDataValue[]
+      return `${new DateTime(new Date(x as string)).format('YYYY年MM月DD日')} ￥${padZero(amountMagnification(y as number, 100))}`
+    },
+  },
+  xAxis: {
+    type: 'category',
+    boundaryGap: false,
+    max: 31,
+    axisLabel: {
+      formatter: (value: string) => new DateTime(new Date(value)).format('MM-DD'),
+    },
+  },
+  yAxis: {
+    show: true,
+    type: 'value',
+    splitLine: {
+      show: true,
+      lineStyle: {
+        type: 'dashed',
+      },
+    },
+    axisLabel: {
+      show: false,
+    },
+  },
+}
 
 /**
  * @Description: 日期金额图表
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-26 13:52:08
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-29 18:23:22
+ * @LastEditTime: 2026-12-30 20:51:19
  * @FilePath: src/modules/statistics/DateAmountChart.tsx
  */
 export const DateAmountChart = defineComponent({
   name: 'DateAmountChart',
+  props: {
+    chartData: { type: Array as PropType<[string, number][]>, default: () => [] },
+  },
   setup(_props, _ctx) {
     const lineChartRef = ref<HTMLDivElement>()
     onMounted(() => {
-      console.log('DateAmountChart onMounted_______________________')
-      console.log('_______________________DateAmountChart onMounted')
       if (!lineChartRef.value) return
       const lineChart = echarts.init(lineChartRef.value)
       lineChart.setOption({
-        grid: { left: 0, right: 0, top: 0, bottom: 0 },
-        tooltip: {},
-        xAxis: {
-          data: ['衬衫', '羊毛衫', '雪纺衫', '裤子', '高跟鞋', '袜子'],
-        },
-        yAxis: {},
+        ...echartsOption,
         series: [
           {
-            name: '销量',
+            data: _props.chartData,
             type: 'line',
-            data: [5, 20, 36, 10, 10, 20],
+            emphasis: {
+              focus: 'series',
+              scale: 2,
+              blurScope: 'series',
+              itemStyle: {
+                borderWidth: 3,
+              },
+            },
           },
         ],
       })
     })
 
     return () => (
-      <div ref={lineChartRef} class="h-128px w-full max-h-240px max-w-440px mb-1em"></div>
+      <div ref={lineChartRef} class="h-128px max-h-240px max-w-440px mb-1em w-full"></div>
     )
   },
 })
