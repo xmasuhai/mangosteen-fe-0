@@ -1,7 +1,7 @@
 import { defineMock, type MockRequest } from 'vite-plugin-mock-dev-server'
 import { withApiPrefix } from '@/mock/withApiPrefix.ts'
 import type { Resources, TagParams, TabKind } from '@/global'
-import type { MockResourceResponse, ResponseParams } from '@/mock/mockType'
+import type { MockResourceResponse, MockRequestParams } from '@/mock/mockType'
 import { createFakeTag, createTagsMockResponse } from '@/mock/fake/tagFaker.ts'
 
 /**
@@ -11,7 +11,7 @@ import { createFakeTag, createTagsMockResponse } from '@/mock/fake/tagFaker.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-20 15:00:59
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-27 18:02:11
+ * @LastEditTime: 2026-12-31 12:37:36
  * @FilePath: src/mock/tags.mock.ts
  */
 export default defineMock([
@@ -21,7 +21,7 @@ export default defineMock([
     status: 200,
     delay: 1800,
     validator: (request) => request.query.kind === 'expenses',
-    body({ query }: ResponseParams): Resources<TagParams> {
+    body({ query }: MockRequestParams): Resources<TagParams> {
       return createTagsMockResponse(
         {
           page: Number.parseInt(query?.page ?? '1', 10) || 1,
@@ -38,7 +38,7 @@ export default defineMock([
     status: 200,
     delay: 1800,
     validator: (request) => request.query.kind === 'incomes',
-    body({ query }: ResponseParams): Resources<TagParams> {
+    body({ query }: MockRequestParams): Resources<TagParams> {
       return createTagsMockResponse(
         {
           page: Number.parseInt(query?.page ?? '1', 10) || 1,

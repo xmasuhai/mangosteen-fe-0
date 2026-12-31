@@ -1,7 +1,7 @@
 import { defineComponent, type PropType, watch } from 'vue'
 import { FloatButton } from '@/components/FloatButton.tsx'
 import { RouterLink } from 'vue-router'
-import type { Item, ItemsSummaryResource, Resources } from '@/global'
+import type { Item, ItemsBalanceResource, Resources } from '@/global'
 import { requestApiV1 } from '@/shared/request/HttpClient.ts'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
 import { BarButton } from '@/components/BarButton.tsx'
@@ -15,7 +15,7 @@ import { ErrorCustomDate } from '@/shared/request/RequestErrors.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-19 22:52:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 23:24:40
+ * @LastEditTime: 2026-12-31 12:34:29
  * @FilePath: src/modules/items/summary-list/ItemSummaryList.tsx
  */
 export const ItemSummaryList = defineComponent({
@@ -41,7 +41,7 @@ export const ItemSummaryList = defineComponent({
         return Promise.reject(new ErrorCustomDate('自定义日期区间未选择时间范围'))
       }
 
-      return requestApiV1.get<ItemsSummaryResource>('/items/balance', {
+      return requestApiV1.get<ItemsBalanceResource>('/items/balance', {
         happened_before: _props.endDate!,
         happened_after: _props.startDate!,
         ...genGetMockApiSearchParams({ /* _mock: 'itemBalance', */ mock: 'yes' }, true),

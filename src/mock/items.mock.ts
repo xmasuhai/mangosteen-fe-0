@@ -1,14 +1,28 @@
 import { defineMock } from 'vite-plugin-mock-dev-server'
 import { withApiPrefix } from './withApiPrefix'
-import type { GetItemParams, Item, ItemParams, ItemsSummaryResource, Resource } from '@/global'
+import type {
+  GetItemsParams,
+  GetItemsSummaryParams,
+  Item,
+  ItemParams,
+  ItemsBalanceResource,
+  ItemsSummaryByHappenedAt,
+  Resource,
+} from '@/global'
 import {
   createBalanceMockResponse,
   createItemsMockResponse,
+  createItemsSummaryHappenMockResponse,
   createPostItemResponse,
   fakeItemKind,
   fakeItemKinder,
 } from './fake/itemFaker'
-import type { MockResourceResponse, MockResourcesResponse, ResponseParams } from './mockType'
+import type {
+  MockResourceResponse,
+  MockResourcesResponse,
+  MockRequestParams,
+  MockResponse,
+} from './mockType'
 
 export default defineMock([
   {
@@ -17,7 +31,7 @@ export default defineMock([
     status: 200,
     delay: 800,
     validator: (request) => request.query.mock === 'yes',
-    body({ query, body }: ResponseParams<{ mock: 'yes' }, ItemParams>): Resource<Item> {
+    body({ query, body }: MockRequestParams<{ mock: 'yes' }, ItemParams>): Resource<Item> {
       console.log('defineMock POST /items_______________________')
       console.log('query', query)
       console.log('body', body)
@@ -31,7 +45,10 @@ export default defineMock([
     status: 200,
     delay: 1800,
     validator: (request) => request.query.mock === 'yes',
-    body({ query, body }: ResponseParams<GetItemParams, ItemParams>): MockResourcesResponse<Item> {
+    body({
+      query,
+      body,
+    }: MockRequestParams<GetItemsParams, ItemParams>): MockResourcesResponse<Item> {
       const page = query?.page ?? 1
       const per_page = 25
       const count = 26
@@ -54,14 +71,34 @@ export default defineMock([
     body({
       query,
       body,
-    }: ResponseParams<
-      Pick<GetItemParams, 'happened_before' | 'happened_after'>
-    >): MockResourceResponse<null, ItemsSummaryResource> {
+    }: MockRequestParams<
+      Pick<GetItemsParams, 'happened_before' | 'happened_after'>
+    >): MockResourceResponse<null, ItemsBalanceResource> {
       const balance = createBalanceMockResponse()
       console.log('defineMock GET /items/balance_______________________')
       console.log('query', query)
       console.log('body', body)
       console.log('_______________________defineMock GET /items/balance')
+      return balance
+    },
+  },
+  // summary group_by happened_at
+  {
+    url: withApiPrefix('/items/summary'),
+    method: 'GET',
+    status: 200,
+    delay: 800,
+    validator: (request) =>
+      request.query.mock === 'yes' && request.query.group_by === 'happened_at',
+    body({
+      query,
+      body,
+    }: MockRequestParams<GetItemsSummaryParams>): MockResponse<ItemsSummaryByHappenedAt> {
+      const balance = createItemsSummaryHappenMockResponse()
+      console.log('defineMock GET /items/summary group_by happened_at_______________________')
+      console.log('query', query)
+      console.log('body', body)
+      console.log('_______________________defineMock GET /items/summary group_by happened_at')
       return balance
     },
   },

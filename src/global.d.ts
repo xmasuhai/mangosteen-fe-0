@@ -59,21 +59,27 @@ export type Item = {
 }
 export type ItemParams = Omit<Item, 'id' | 'user_id' | 'created_at' | 'updated_at' | 'deleted_at'>
 
-export type GetItemParams = {
+export type GetItemsParams = {
   page: number
   happened_after: string
   happened_before: string
   kind?: Item['kind']
 }
+export type GetItemsSummaryParams = {
+  happened_after: string
+  happened_before: string
+  kind?: Item['kind']
+  group_by?: 'happened_at' | 'tag_id'
+}
 
-export type ItemsSummary = {
+export type ItemsBalance = {
   expenses?: number
   incomes?: number
   balance?: number
 }
 
-export interface ItemsSummaryResource {
-  summary: ItemsSummary
+export interface ItemsBalanceResource {
+  summary: ItemsBalance
   [k: string]: unknown
 }
 

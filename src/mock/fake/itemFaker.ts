@@ -2,14 +2,14 @@ import type {
   Item,
   ItemParams,
   ItemsSummaryByHappenedAt,
-  ItemsSummaryResource,
+  ItemsBalanceResource,
   TabKind,
 } from '@/global'
 import type {
   MockResourceResponse,
   MockResourcesResponse,
   MockResponse,
-  ResponseParams,
+  MockRequestParams,
 } from '../mockType'
 import { customFaker } from './customFaker'
 import { createFakeTag } from '@/mock/fake/tagFaker.ts'
@@ -69,7 +69,7 @@ export const createFakeItems = ({
 export const createPostItemResponse = ({
   // query,
   body,
-}: ResponseParams<{ mock: 'yes' }, ItemParams>): MockResourceResponse<Item> => ({
+}: MockRequestParams<{ mock: 'yes' }, ItemParams>): MockResourceResponse<Item> => ({
   mock: true,
   resource: {
     ...createFakeItem(body?.kind ?? 'incomes'),
@@ -82,7 +82,7 @@ export const createPostItemResponse = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-30 22:37:26
+ * @LastEditTime: 2026-12-31 12:37:36
  * @FilePath: src/mock/fake/itemFaker.ts
  */
 export const createItemsMockResponse = (
@@ -105,7 +105,7 @@ export const createItemsMockResponse = (
   }
 }
 
-export const createBalanceMockResponse = (): MockResourceResponse<null, ItemsSummaryResource> => ({
+export const createBalanceMockResponse = (): MockResourceResponse<null, ItemsBalanceResource> => ({
   mock: true,
   resource: null,
   summary: {

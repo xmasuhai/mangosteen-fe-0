@@ -1,6 +1,6 @@
 import { computed, defineComponent, type PropType } from 'vue'
 import { cn } from 'cn'
-import type { ItemsSummary } from '@/global'
+import type { ItemsBalance } from '@/global'
 import { Money } from '@/components/format/Money.tsx'
 
 /**
@@ -8,13 +8,13 @@ import { Money } from '@/components/format/Money.tsx'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-27 23:33:13
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 20:54:10
+ * @LastEditTime: 2026-12-31 12:34:29
  * @FilePath: src/modules/items/summary-list/ItemSummary.tsx
  */
 export const ItemSummary = defineComponent({
   name: 'ItemSummary',
   props: {
-    itemsSummary: { type: Object as PropType<ItemsSummary> },
+    itemsSummary: { type: Object as PropType<ItemsBalance> },
   },
   setup(_props, _ctx) {
     const summaryList = computed(() => [

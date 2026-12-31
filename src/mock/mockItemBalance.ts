@@ -1,5 +1,5 @@
 import type { ApiMock, MockResourceResponse } from '@/mock/mockType'
-import type { ItemsSummaryResource } from '@/global'
+import type { ItemsBalanceResource } from '@/global'
 import { createBalanceMockResponse } from '@/mock/fake/itemFaker.ts'
 
 /**
@@ -7,10 +7,10 @@ import { createBalanceMockResponse } from '@/mock/fake/itemFaker.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-18 19:49:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 21:05:25
+ * @LastEditTime: 2026-12-31 12:34:29
  * @FilePath: src/mock/mockItemBalance.ts
  */
-export const mockItemBalance: ApiMock<MockResourceResponse<null, ItemsSummaryResource>> = (
+export const mockItemBalance: ApiMock<MockResourceResponse<null, ItemsBalanceResource>> = (
   _config,
 ) => {
   const balance = createBalanceMockResponse()
