@@ -5,16 +5,18 @@ import { AmountProportionChart } from '@/modules/statistics/AmountProportionChar
 import { TagAmountRank } from '@/modules/statistics/TagAmountRank.tsx'
 import { cn } from 'cn'
 import { requestApiV1 } from '@/shared/request/HttpClient.ts'
-import type { ItemsSummaryByHappenedAt, SummaryByGroups } from '@/global'
+import type { ItemsSummaryByHappenedAt, SummaryByGroupsHappenedAt } from '@/global'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
-import { DateTime, getDaysBetweenTwoDates } from '@/shared/dateTime.ts'
+import { getDaysBetweenTwoDates } from '@/shared/dateTime.ts'
+import { genLineChartDataWithinOneMonth } from '@/modules/statistics/helpers/genLineChartDataWithinOneMonth.ts'
+import { genLineChartDataAnnual } from '@/modules/statistics/helpers/genLineChartDataAnnual.ts'
 
 /**
  * @Description: 统计图表
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 22:55:11
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-31 18:25:19
+ * @LastEditTime: 2027-01-01 00:01:05
  * @FilePath: src/modules/statistics/ChartsSummary.tsx
  */
 export const ChartsSummary = defineComponent({
@@ -29,7 +31,7 @@ export const ChartsSummary = defineComponent({
       { value: 'incomes', label: '收入' },
     ])
     const kindRef = ref('expenses')
-    const lineChartRawData = ref<SummaryByGroups<{ happened_at: string }>>([])
+    const lineChartRawData = ref<SummaryByGroupsHappenedAt>([])
     const lineChartData = computed<[string, number][]>(() => {
       if (!_props.startDate || !_props.endDate) {
         return []
@@ -39,25 +41,16 @@ export const ChartsSummary = defineComponent({
       // 判断是否超过一个月，如果超过一个月则，则后端返回为每月月末的数据
       const ifDayWithinOneMonthData = days <= 31
       return ifDayWithinOneMonthData
-        ? (Array.from({ length: days }, (_, index) => {
-            const dateKey = new DateTime(_props.startDate)
-              .add(index, 'day')
-              .getRawDate()
-              .toISOString()
-            const amount =
-              lineChartRawData.value.find((item) => item.happened_at === dateKey)?.amount ?? 0
-            return [dateKey, amount]
-          }) as [string, number][])
-        : (Array.from({ length: 12 }, (_, index) => {
-            const dateKey = new DateTime(_props.startDate)
-              .add(index, 'month')
-              .add(1, 'month')
-              .subtract(1, 'day')
-              .format()
-            const amount =
-              lineChartRawData.value.find((item) => item.happened_at.includes(dateKey))?.amount ?? 0
-            return [dateKey, amount]
-          }) as [string, number][])
+        ? genLineChartDataWithinOneMonth({
+            startDate: _props.startDate,
+            days,
+            lineChartRawData: lineChartRawData.value,
+          })
+        : genLineChartDataAnnual({
+            startDate: _props.startDate,
+            days: 12,
+            lineChartRawData: lineChartRawData.value,
+          })
     })
 
     onMounted(async () => {

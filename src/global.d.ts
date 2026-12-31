@@ -118,6 +118,8 @@ export interface IRankChartItem {
 }
 
 export type SummaryByGroups<T = Record<string, unknown>> = Array<T & { amount: number }>
+export type SummaryByGroupsHappenedAt = SummaryByGroups<{ happened_at: string }>
+export type SummaryByGroupsTagId = SummaryByGroups<{ tag_id: string }>
 
 export type ItemsSummaryByGroups<T = Record<string, unknown>> = {
   groups: SummaryByGroups<T>
