@@ -11,7 +11,7 @@
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-15 17:03:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 17:29:32
+ * @LastEditTime: 2026-12-31 15:37:02
  * @FilePath: src/shared/dateTime.ts
  */
 export class DateTime {
@@ -39,17 +39,15 @@ export class DateTime {
     const second = this.#date.getSeconds()
     // sss
     const millisecond = this.#date.getMilliseconds()
-    return (
-      pattern
-        .replace(/YYYY/g, year.toString())
-        // 使用 padStart 长度不足则补零
-        .replace(/MM/g, month.toString().padStart(2, '0'))
-        .replace(/DD/g, day.toString().padStart(2, '0'))
-        .replace(/HH/g, hour.toString().padStart(2, '0'))
-        .replace(/mm/g, minute.toString().padStart(2, '0'))
-        .replace(/ss/g, second.toString().padStart(2, '0'))
-        .replace(/sss/g, millisecond.toString().padStart(3, '0'))
-    )
+    return pattern
+      .replace(/YYYY/g, year.toString())
+      // 使用 padStart 长度不足则补零
+      .replace(/MM/g, month.toString().padStart(2, '0'))
+      .replace(/DD/g, day.toString().padStart(2, '0'))
+      .replace(/HH/g, hour.toString().padStart(2, '0'))
+      .replace(/mm/g, minute.toString().padStart(2, '0'))
+      .replace(/ss/g, second.toString().padStart(2, '0'))
+      .replace(/sss/g, millisecond.toString().padStart(3, '0'))
   }
   genDateStr(defaultDateValue: Date = new Date()): string {
     return [
@@ -75,6 +73,9 @@ export class DateTime {
   }
   getRawDate() {
     return this.#date // 'Thu Mar 02 2000 00:00:00 GMT+0800 (中国标准时间)'
+  }
+  getTimeStamp() {
+    return this.#date.getTime()
   }
   add(
     amount: number,
@@ -167,3 +168,6 @@ export class DateTime {
     return new DateTime(date)
   }
 }
+
+// 864000 ms
+export const OneDayMilliseconds = 24 * 60 * 60 * 1000
