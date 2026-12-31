@@ -14,7 +14,7 @@ import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.t
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 22:55:11
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-30 23:04:26
+ * @LastEditTime: 2026-12-31 12:44:02
  * @FilePath: src/modules/statistics/ChartsSummary.tsx
  */
 export const ChartsSummary = defineComponent({
@@ -41,7 +41,7 @@ export const ChartsSummary = defineComponent({
         happened_before: _props.endDate,
         kind: kindRef.value,
         group_by: 'happened_at',
-        ...genGetMockApiSearchParams({ _mock: 'itemSummary', mock: 'yes' }, true),
+        ...genGetMockApiSearchParams({ /* _mock: 'itemSummary', */ mock: 'yes' }, true),
       })
       lineChartRawData.value = response.data.groups
       console.log('itemSummary happened_at_______________________')
