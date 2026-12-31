@@ -1,4 +1,12 @@
-import { computed, defineComponent, onMounted, type PropType, ref, shallowRef, watch } from 'vue'
+import {
+  computed,
+  defineComponent,
+  onMounted,
+  type PropType,
+  shallowRef,
+  useTemplateRef,
+  watch,
+} from 'vue'
 import * as echarts from 'echarts'
 import { DateTime } from '@/shared/dateTime.ts'
 import { amountMagnification } from '@/shared/format/amountMagnification.ts'
@@ -47,7 +55,7 @@ const echartsOption: EChartsOption = {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-26 13:52:08
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-30 23:09:23
+ * @LastEditTime: 2026-12-31 14:07:05
  * @FilePath: src/modules/statistics/DateAmountChart.tsx
  */
 export const DateAmountChart = defineComponent({
@@ -56,8 +64,8 @@ export const DateAmountChart = defineComponent({
     chartData: { type: Array as PropType<[string, number][]>, default: () => [] },
   },
   setup(_props, _ctx) {
-    const lineChartRef = ref<HTMLDivElement>()
-    const lineChart = shallowRef<ECharts>()
+    const lineChartDomRef = useTemplateRef<HTMLDivElement>('lineChartRef')
+    const lineChartInstance = shallowRef<ECharts>()
     const chartSeries = computed(() => ({
       series: [
         {
@@ -75,9 +83,9 @@ export const DateAmountChart = defineComponent({
       ],
     }))
     onMounted(() => {
-      if (!lineChartRef.value) return
-      lineChart.value = echarts.init(lineChartRef.value)
-      lineChart.value.setOption({
+      if (!lineChartDomRef.value) return
+      lineChartInstance.value = echarts.init(lineChartDomRef.value)
+      lineChartInstance.value.setOption({
         ...echartsOption,
         ...chartSeries.value,
       })
@@ -86,13 +94,13 @@ export const DateAmountChart = defineComponent({
     watch(
       () => _props.chartData,
       () => {
-        if (!lineChartRef.value) return
-        lineChart.value?.setOption(chartSeries.value)
+        if (!lineChartDomRef.value) return
+        lineChartInstance.value?.setOption(chartSeries.value)
       },
     )
 
     return () => (
-      <div ref={lineChartRef} class="h-128px max-h-240px max-w-440px mb-1em w-full"></div>
+      <div ref="lineChartRef" class="h-128px max-h-240px max-w-440px mb-1em w-full"></div>
     )
   },
 })
