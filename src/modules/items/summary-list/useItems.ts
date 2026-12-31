@@ -11,7 +11,7 @@ type BalanceFetcher = () => Promise<AxiosResponse<ItemsSummaryResource>>
  * @Author: xmasuhai
  * @Date: 2026-12-27 23:13:24
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 23:12:47
+ * @LastEditTime: 2026-12-31 12:17:15
  * @FilePath: src/modules/items/summary-list/useItems.ts
  */
 export const useItems = (itemFetcher: ItemFetcher, balanceFetcher: BalanceFetcher) => {
@@ -24,6 +24,7 @@ export const useItems = (itemFetcher: ItemFetcher, balanceFetcher: BalanceFetche
     incomes: 0,
     balance: 0,
   })
+
   const resetData = () => {
     pageRef.value = 0
     perPageRef.value = 0
@@ -36,12 +37,11 @@ export const useItems = (itemFetcher: ItemFetcher, balanceFetcher: BalanceFetche
 
   const fetchItem = async () => {
     const response = await itemFetcher(pageRef.value)
-    const { resources, pager, summary } = response.data
+    const { resources, pager } = response.data
     items.value.push(...resources)
     pageRef.value += 1
     perPageRef.value = pager.per_page
     countRef.value = pager.count
-    Object.assign(itemsBalance, summary)
   }
   const ifHasMore = computed(
     () => (pageRef.value - 1) * perPageRef.value + items.value.length < countRef.value,
