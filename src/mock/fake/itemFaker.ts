@@ -23,6 +23,7 @@ const createId = () => {
 }
 
 export const fakeItemKind = () => customFaker.helpers.arrayElement(['incomes', 'expenses'])
+
 export const fakeItemKinder = () => ({
   kind: customFaker.helpers.arrayElement(['incomes', 'expenses']),
 })
@@ -83,7 +84,7 @@ export const createPostItemResponse = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-31 17:28:28
+ * @LastEditTime: 2026-12-31 18:46:12
  * @FilePath: src/mock/fake/itemFaker.ts
  */
 export const createItemsMockResponse = (
@@ -126,7 +127,7 @@ export const genFakeRefDate = (day: number | string = 1) => {
   return `2026-12-${day}`.concat('T00:00:00.000Z')
 }
 
-export const genFakeRefMonthEndDate = (month: number | string = 1) => {
+export const genFakeRefMonthFirstDate = (month: number | string = 1) => {
   if (Number(month) < 10) {
     month = `0${month}`
   }
@@ -151,27 +152,28 @@ export const genLineChartItems = (n: number) =>
       ] satisfies [string, number],
   )
 
-export const genLineChartItemsSummary = (n: number) =>
+export const genLineChartItemsSummaryMonthlyGroupByHappenedAt = (n: number) =>
   Array.from({ length: n }, (_, i) => ({
     happened_at: genFakeRefDate(i + 1),
     amount: Number(customFaker.commerce.price({ min: 8_00, max: 800_00, dec: 0 })),
   })) satisfies ItemsSummaryByHappenedAt['groups']
 
-export const genLineChartItemsSummaryYear = () =>
+export const genLineChartItemsSummaryAnnualGroupByHappenedAt = () =>
   Array.from({ length: 12 }, (_, i) => ({
-    happened_at: genFakeRefMonthEndDate(i + 1),
+    happened_at: genFakeRefMonthFirstDate(i + 1),
     amount: Number(customFaker.commerce.price({ min: 8_00, max: 800_00, dec: 0 })),
   })) satisfies ItemsSummaryByHappenedAt['groups']
 
-export const createItemsSummaryHappenMockResponse = (): MockResponse<ItemsSummaryByHappenedAt> => ({
-  mock: true,
-  groups: genLineChartItemsSummary(31),
-  summary: Number(customFaker.commerce.price({ min: 1_000_00, max: 1_0000_00, dec: 0 })),
-})
-
-export const createItemsSummaryHappenOfThisYearMockResponse =
+export const createItemsSummaryMonthlyGroupByHappenedAtMockResponse =
   (): MockResponse<ItemsSummaryByHappenedAt> => ({
     mock: true,
-    groups: genLineChartItemsSummaryYear(),
+    groups: genLineChartItemsSummaryMonthlyGroupByHappenedAt(31),
+    summary: Number(customFaker.commerce.price({ min: 1_000_00, max: 1_0000_00, dec: 0 })),
+  })
+
+export const createItemsSummaryAnnualGroupByHappenedAtMockResponse =
+  (): MockResponse<ItemsSummaryByHappenedAt> => ({
+    mock: true,
+    groups: genLineChartItemsSummaryAnnualGroupByHappenedAt(),
     summary: Number(customFaker.commerce.price({ min: 1_000_00, max: 1_0000_00, dec: 0 })),
   })

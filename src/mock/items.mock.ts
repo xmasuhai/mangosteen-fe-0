@@ -12,8 +12,8 @@ import type {
 import {
   createBalanceMockResponse,
   createItemsMockResponse,
-  createItemsSummaryHappenMockResponse,
-  createItemsSummaryHappenOfThisYearMockResponse,
+  createItemsSummaryMonthlyGroupByHappenedAtMockResponse,
+  createItemsSummaryAnnualGroupByHappenedAtMockResponse,
   createPostItemResponse,
   fakeItemKind,
   fakeItemKinder,
@@ -99,11 +99,11 @@ export default defineMock([
       const startDate = query?.happened_after
       const endDate = query?.happened_before
       const days = getDaysBetweenTwoDates(startDate!, endDate!)
-      // 判断是否超过一个月，如果超过一个月则，则后端返回为每月月末的数据
+      // 判断是否超过一个月，如果超过一个月则，则返回为每月月末的数据
       const ifDayWithinOneMonthData = days <= 31
       const balance = ifDayWithinOneMonthData
-        ? createItemsSummaryHappenMockResponse()
-        : createItemsSummaryHappenOfThisYearMockResponse()
+        ? createItemsSummaryMonthlyGroupByHappenedAtMockResponse()
+        : createItemsSummaryAnnualGroupByHappenedAtMockResponse()
       console.log('defineMock GET /items/summary group_by happened_at_______________________')
       console.log('query', query)
       console.log('body', body)

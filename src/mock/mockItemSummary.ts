@@ -1,12 +1,12 @@
 import type { ApiMock, MockResourcesResponse } from '@/mock/mockType'
-import { createItemsSummaryHappenMockResponse } from '@/mock/fake/itemFaker.ts'
+import { createItemsSummaryMonthlyGroupByHappenedAtMockResponse } from '@/mock/fake/itemFaker.ts'
 
 /**
  * @Description: mock 账目图表统计
  * @Author: xmasuhai
  * @Date: 2026-12-18 19:49:49
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-30 22:47:34
+ * @LastEditTime: 2026-12-31 18:45:40
  * @FilePath: src/mock/mockItemSummary.ts
  */
 export const mockItemSummary: ApiMock<MockResourcesResponse<Record<string, string>>> = (
@@ -19,5 +19,5 @@ export const mockItemSummary: ApiMock<MockResourcesResponse<Record<string, strin
   console.log('%c 4 --> kind: ', 'color:#f00;', kind)
   console.log('_______________________mockItemIndex')
 
-  return [200, createItemsSummaryHappenMockResponse()]
+  return [200, createItemsSummaryMonthlyGroupByHappenedAtMockResponse()]
 }
