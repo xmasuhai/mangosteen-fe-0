@@ -5,7 +5,7 @@ export interface Resource<T = unknown> {
   resource: T
 }
 
-export interface Resources<T = unknown, S = unknown> {
+export interface Resources<T = unknown> {
   resources: T[]
   pager: {
     page: number
@@ -14,7 +14,6 @@ export interface Resources<T = unknown, S = unknown> {
     page_size?: number
     total?: number
   }
-  summary?: S
 }
 
 export type ResourceError<T extends Record<string, string[]>> = {
@@ -60,21 +59,27 @@ export type Item = {
 }
 export type ItemParams = Omit<Item, 'id' | 'user_id' | 'created_at' | 'updated_at' | 'deleted_at'>
 
-export type GetItemParams = {
+export type GetItemsParams = {
   page: number
   happened_after: string
   happened_before: string
   kind?: Item['kind']
 }
+export type GetItemsSummaryParams = {
+  happened_after: string
+  happened_before: string
+  kind?: Item['kind']
+  group_by?: 'happened_at' | 'tag_id'
+}
 
-export type ItemsSummary = {
+export type ItemsBalance = {
   expenses?: number
   incomes?: number
   balance?: number
 }
 
-export interface ItemsSummaryResource {
-  summary: ItemsSummary
+export interface ItemsBalanceResource {
+  summary: ItemsBalance
   [k: string]: unknown
 }
 
@@ -94,3 +99,33 @@ export interface DateTab {
   start?: string | undefined
   end?: string | undefined
 }
+
+export interface ILineChartsItem {
+  x: number | string
+  y: number
+}
+
+export interface IPieChartsItem {
+  name: string
+  value: number
+}
+
+export interface IRankChartItem {
+  id: number
+  tag: { sign: string; name: string; tag_id: number }
+  amount: number
+  percent: number
+}
+
+export type SummaryByGroups<T = Record<string, unknown>> = Array<T & { amount: number }>
+export type SummaryByGroupsHappenedAt = SummaryByGroups<{ happened_at: string }>
+export type SummaryByGroupsTagId = SummaryByGroups<{ tag_id: string }>
+
+export type ItemsSummaryByGroups<T = Record<string, unknown>> = {
+  groups: SummaryByGroups<T>
+  summary: number
+}
+
+export type ItemsSummaryByHappenedAt = ItemsSummaryByGroups<{ happened_at: string }>
+
+// export type ItemsSummaryByTagId = ItemsSummaryByGroups<{ tag_id: number }>

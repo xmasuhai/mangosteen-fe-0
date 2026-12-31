@@ -1,16 +1,22 @@
-import { defineComponent, type PropType, ref } from 'vue'
+import { computed, defineComponent, onMounted, type PropType, ref } from 'vue'
 import { FormItem } from '@/components/form/FormItem.tsx'
 import { DateAmountChart } from '@/modules/statistics/DateAmountChart.tsx'
 import { AmountProportionChart } from '@/modules/statistics/AmountProportionChart.tsx'
 import { TagAmountRank } from '@/modules/statistics/TagAmountRank.tsx'
 import { cn } from 'cn'
+import { requestApiV1 } from '@/shared/request/HttpClient.ts'
+import type { ItemsSummaryByHappenedAt, SummaryByGroupsHappenedAt } from '@/global'
+import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
+import { getDaysBetweenTwoDates } from '@/shared/dateTime.ts'
+import { genLineChartDataWithinOneMonth } from '@/modules/statistics/helpers/genLineChartDataWithinOneMonth.ts'
+import { genLineChartDataAnnual } from '@/modules/statistics/helpers/genLineChartDataAnnual.ts'
 
 /**
- * @Description: 组件描述
+ * @Description: 统计图表
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 22:55:11
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-30 15:09:29
+ * @LastEditTime: 2027-01-01 00:01:05
  * @FilePath: src/modules/statistics/ChartsSummary.tsx
  */
 export const ChartsSummary = defineComponent({
@@ -25,6 +31,39 @@ export const ChartsSummary = defineComponent({
       { value: 'incomes', label: '收入' },
     ])
     const kindRef = ref('expenses')
+    const lineChartRawData = ref<SummaryByGroupsHappenedAt>([])
+    const lineChartData = computed<[string, number][]>(() => {
+      if (!_props.startDate || !_props.endDate) {
+        return []
+      }
+
+      const days = getDaysBetweenTwoDates(_props.startDate, _props.endDate)
+      // 判断是否超过一个月，如果超过一个月则，则后端返回为每月月末的数据
+      const ifDayWithinOneMonthData = days <= 31
+      return ifDayWithinOneMonthData
+        ? genLineChartDataWithinOneMonth({
+            startDate: _props.startDate,
+            days,
+            lineChartRawData: lineChartRawData.value,
+          })
+        : genLineChartDataAnnual({
+            startDate: _props.startDate,
+            days: 12,
+            lineChartRawData: lineChartRawData.value,
+          })
+    })
+
+    onMounted(async () => {
+      if (!_props.startDate || !_props.endDate) return
+      const response = await requestApiV1.get<ItemsSummaryByHappenedAt>('/items/summary', {
+        happened_after: _props.startDate,
+        happened_before: _props.endDate,
+        kind: kindRef.value,
+        group_by: 'happened_at',
+        ...genGetMockApiSearchParams({ /* _mock: 'itemSummary', */ mock: 'yes' }, true),
+      })
+      lineChartRawData.value = response.data.groups
+    })
 
     return () => (
       <div class="overflow-y-auto">
@@ -40,8 +79,7 @@ export const ChartsSummary = defineComponent({
             class="mb-1.5em"
           />
         </div>
-
-        <DateAmountChart />
+        <DateAmountChart chartData={lineChartData.value} />
         <AmountProportionChart />
         <TagAmountRank />
       </div>

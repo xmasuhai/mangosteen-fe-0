@@ -1,7 +1,19 @@
-import type { Item, ItemParams, ItemsSummaryResource, TabKind } from '@/global'
-import type { MockResourceResponse, MockResourcesResponse, ResponseParams } from '../mockType'
+import type {
+  Item,
+  ItemParams,
+  ItemsSummaryByHappenedAt,
+  ItemsBalanceResource,
+  TabKind,
+} from '@/global'
+import type {
+  MockResourceResponse,
+  MockResourcesResponse,
+  MockResponse,
+  MockRequestParams,
+} from '../mockType'
 import { customFaker } from './customFaker'
 import { createFakeTag } from '@/mock/fake/tagFaker.ts'
+import { DateTime } from '@/shared/dateTime.ts'
 
 let id: number = 0
 
@@ -11,6 +23,7 @@ const createId = () => {
 }
 
 export const fakeItemKind = () => customFaker.helpers.arrayElement(['incomes', 'expenses'])
+
 export const fakeItemKinder = () => ({
   kind: customFaker.helpers.arrayElement(['incomes', 'expenses']),
 })
@@ -58,7 +71,7 @@ export const createFakeItems = ({
 export const createPostItemResponse = ({
   // query,
   body,
-}: ResponseParams<{ mock: 'yes' }, ItemParams>): MockResourceResponse<Item> => ({
+}: MockRequestParams<{ mock: 'yes' }, ItemParams>): MockResourceResponse<Item> => ({
   mock: true,
   resource: {
     ...createFakeItem(body?.kind ?? 'incomes'),
@@ -71,7 +84,7 @@ export const createPostItemResponse = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 21:58:18
+ * @LastEditTime: 2026-12-31 18:46:12
  * @FilePath: src/mock/fake/itemFaker.ts
  */
 export const createItemsMockResponse = (
@@ -94,7 +107,7 @@ export const createItemsMockResponse = (
   }
 }
 
-export const createBalanceMockResponse = (): MockResourceResponse<null, ItemsSummaryResource> => ({
+export const createBalanceMockResponse = (): MockResourceResponse<null, ItemsBalanceResource> => ({
   mock: true,
   resource: null,
   summary: {
@@ -103,3 +116,64 @@ export const createBalanceMockResponse = (): MockResourceResponse<null, ItemsSum
     balance: Number(customFaker.commerce.price({ min: 1_0_00, max: 1_000_00, dec: 0 })),
   },
 })
+
+export const genFakeRefDate = (day: number | string = 1) => {
+  if (Number(day) < 10) {
+    day = `0${day}`
+  }
+  if (Number(day) > 31) {
+    throw new Error('day must be less than 32')
+  }
+  return `2026-12-${day}`.concat('T00:00:00.000Z')
+}
+
+export const genFakeRefMonthFirstDate = (month: number | string = 1) => {
+  if (Number(month) < 10) {
+    month = `0${month}`
+  }
+  if (Number(month) > 12) {
+    throw new Error('month must be less than 12')
+  }
+  return new DateTime(`2026-${month}-01`)
+    .add(1, 'month')
+    .subtract(1, 'second')
+    .getRawDate()
+    .toISOString()
+  //.concat('T00:00:00.000Z')
+}
+
+export const genLineChartItems = (n: number) =>
+  Array.from(
+    { length: n },
+    (_, i) =>
+      [
+        genFakeRefDate(i + 1),
+        Number(customFaker.commerce.price({ min: 8_00, max: 800_00, dec: 0 })),
+      ] satisfies [string, number],
+  )
+
+export const genLineChartItemsSummaryMonthlyGroupByHappenedAt = (n: number) =>
+  Array.from({ length: n }, (_, i) => ({
+    happened_at: genFakeRefDate(i + 1),
+    amount: Number(customFaker.commerce.price({ min: 8_00, max: 800_00, dec: 0 })),
+  })) satisfies ItemsSummaryByHappenedAt['groups']
+
+export const genLineChartItemsSummaryAnnualGroupByHappenedAt = () =>
+  Array.from({ length: 12 }, (_, i) => ({
+    happened_at: genFakeRefMonthFirstDate(i + 1),
+    amount: Number(customFaker.commerce.price({ min: 8_00, max: 800_00, dec: 0 })),
+  })) satisfies ItemsSummaryByHappenedAt['groups']
+
+export const createItemsSummaryMonthlyGroupByHappenedAtMockResponse =
+  (): MockResponse<ItemsSummaryByHappenedAt> => ({
+    mock: true,
+    groups: genLineChartItemsSummaryMonthlyGroupByHappenedAt(31),
+    summary: Number(customFaker.commerce.price({ min: 1_000_00, max: 1_0000_00, dec: 0 })),
+  })
+
+export const createItemsSummaryAnnualGroupByHappenedAtMockResponse =
+  (): MockResponse<ItemsSummaryByHappenedAt> => ({
+    mock: true,
+    groups: genLineChartItemsSummaryAnnualGroupByHappenedAt(),
+    summary: Number(customFaker.commerce.price({ min: 1_000_00, max: 1_0000_00, dec: 0 })),
+  })
