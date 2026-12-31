@@ -15,7 +15,7 @@ import { type DefaultLabelFormatterCallbackParams, type ECharts, type EChartsOpt
 import type { OptionDataValue } from 'echarts/types/src/util/types.js'
 import type { TopLevelFormatterParams } from 'echarts/types/dist/shared'
 
-const echartsOption: EChartsOption = {
+const genEchartsOption = (dataLength: number = 31): EChartsOption => ({
   grid: [{ left: 0, top: 20, right: 8, bottom: 20 }],
   tooltip: {
     show: true,
@@ -30,8 +30,9 @@ const echartsOption: EChartsOption = {
   xAxis: {
     type: 'category',
     boundaryGap: true,
-    max: 31,
+    max: dataLength - 1,
     axisLabel: {
+      showMaxLabel: true,
       formatter: (value: string) => new DateTime(new Date(value)).format('MM-DD'),
     },
   },
@@ -48,14 +49,14 @@ const echartsOption: EChartsOption = {
       show: false,
     },
   },
-}
+})
 
 /**
  * @Description: 日期金额图表
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-26 13:52:08
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-31 15:39:46
+ * @LastEditTime: 2026-12-31 18:29:34
  * @FilePath: src/modules/statistics/DateAmountChart.tsx
  */
 export const DateAmountChart = defineComponent({
@@ -86,7 +87,7 @@ export const DateAmountChart = defineComponent({
       if (!lineChartDomRef.value) return
       lineChartInstance.value = echarts.init(lineChartDomRef.value)
       lineChartInstance.value.setOption({
-        ...echartsOption,
+        ...genEchartsOption(_props.chartData.length),
         ...chartSeries.value,
       })
     })
