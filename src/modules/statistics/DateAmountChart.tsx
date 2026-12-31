@@ -16,7 +16,7 @@ import type { OptionDataValue } from 'echarts/types/src/util/types.js'
 import type { TopLevelFormatterParams } from 'echarts/types/dist/shared'
 
 const echartsOption: EChartsOption = {
-  grid: [{ left: 16, top: 20, right: 16, bottom: 20 }],
+  grid: [{ left: 0, top: 20, right: 8, bottom: 20 }],
   tooltip: {
     show: true,
     confine: true,
@@ -29,7 +29,7 @@ const echartsOption: EChartsOption = {
   },
   xAxis: {
     type: 'category',
-    boundaryGap: false,
+    boundaryGap: true,
     max: 31,
     axisLabel: {
       formatter: (value: string) => new DateTime(new Date(value)).format('MM-DD'),
@@ -55,7 +55,7 @@ const echartsOption: EChartsOption = {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-26 13:52:08
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-31 14:07:05
+ * @LastEditTime: 2026-12-31 15:39:46
  * @FilePath: src/modules/statistics/DateAmountChart.tsx
  */
 export const DateAmountChart = defineComponent({
