@@ -11,7 +11,7 @@
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-15 17:03:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-31 15:37:02
+ * @LastEditTime: 2026-12-31 16:59:51
  * @FilePath: src/shared/dateTime.ts
  */
 export class DateTime {
@@ -171,3 +171,9 @@ export class DateTime {
 
 // 864000 ms
 export const OneDayMilliseconds = 24 * 60 * 60 * 1000
+
+export const getDaysBetweenTwoDates = (startDate: string | Date, endDate: string | Date) => {
+  const diffTimeStamp =
+    new DateTime(endDate).getTimeStamp() - new DateTime(startDate).getTimeStamp()
+  return Math.ceil(diffTimeStamp / OneDayMilliseconds) + 1
+}

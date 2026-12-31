@@ -13,6 +13,7 @@ import type {
 } from '../mockType'
 import { customFaker } from './customFaker'
 import { createFakeTag } from '@/mock/fake/tagFaker.ts'
+import { DateTime } from '@/shared/dateTime.ts'
 
 let id: number = 0
 
@@ -82,7 +83,7 @@ export const createPostItemResponse = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-31 12:37:36
+ * @LastEditTime: 2026-12-31 17:28:28
  * @FilePath: src/mock/fake/itemFaker.ts
  */
 export const createItemsMockResponse = (
@@ -125,6 +126,21 @@ export const genFakeRefDate = (day: number | string = 1) => {
   return `2026-12-${day}`.concat('T00:00:00.000Z')
 }
 
+export const genFakeRefMonthEndDate = (month: number | string = 1) => {
+  if (Number(month) < 10) {
+    month = `0${month}`
+  }
+  if (Number(month) > 12) {
+    throw new Error('month must be less than 12')
+  }
+  return new DateTime(`2026-${month}-01`)
+    .add(1, 'month')
+    .subtract(1, 'second')
+    .getRawDate()
+    .toISOString()
+  //.concat('T00:00:00.000Z')
+}
+
 export const genLineChartItems = (n: number) =>
   Array.from(
     { length: n },
@@ -141,8 +157,21 @@ export const genLineChartItemsSummary = (n: number) =>
     amount: Number(customFaker.commerce.price({ min: 8_00, max: 800_00, dec: 0 })),
   })) satisfies ItemsSummaryByHappenedAt['groups']
 
+export const genLineChartItemsSummaryYear = () =>
+  Array.from({ length: 12 }, (_, i) => ({
+    happened_at: genFakeRefMonthEndDate(i + 1),
+    amount: Number(customFaker.commerce.price({ min: 8_00, max: 800_00, dec: 0 })),
+  })) satisfies ItemsSummaryByHappenedAt['groups']
+
 export const createItemsSummaryHappenMockResponse = (): MockResponse<ItemsSummaryByHappenedAt> => ({
   mock: true,
   groups: genLineChartItemsSummary(31),
   summary: Number(customFaker.commerce.price({ min: 1_000_00, max: 1_0000_00, dec: 0 })),
 })
+
+export const createItemsSummaryHappenOfThisYearMockResponse =
+  (): MockResponse<ItemsSummaryByHappenedAt> => ({
+    mock: true,
+    groups: genLineChartItemsSummaryYear(),
+    summary: Number(customFaker.commerce.price({ min: 1_000_00, max: 1_0000_00, dec: 0 })),
+  })

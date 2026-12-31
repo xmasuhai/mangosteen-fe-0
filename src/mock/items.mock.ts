@@ -13,6 +13,7 @@ import {
   createBalanceMockResponse,
   createItemsMockResponse,
   createItemsSummaryHappenMockResponse,
+  createItemsSummaryHappenOfThisYearMockResponse,
   createPostItemResponse,
   fakeItemKind,
   fakeItemKinder,
@@ -23,6 +24,7 @@ import type {
   MockRequestParams,
   MockResponse,
 } from './mockType'
+import { getDaysBetweenTwoDates } from '@/shared/dateTime.ts'
 
 export default defineMock([
   {
@@ -94,10 +96,19 @@ export default defineMock([
       query,
       body,
     }: MockRequestParams<GetItemsSummaryParams>): MockResponse<ItemsSummaryByHappenedAt> {
-      const balance = createItemsSummaryHappenMockResponse()
+      const startDate = query?.happened_after
+      const endDate = query?.happened_before
+      const days = getDaysBetweenTwoDates(startDate!, endDate!)
+      // 判断是否超过一个月，如果超过一个月则，则后端返回为每月月末的数据
+      const ifDayWithinOneMonthData = days <= 31
+      const balance = ifDayWithinOneMonthData
+        ? createItemsSummaryHappenMockResponse()
+        : createItemsSummaryHappenOfThisYearMockResponse()
       console.log('defineMock GET /items/summary group_by happened_at_______________________')
       console.log('query', query)
       console.log('body', body)
+      console.log('days', days)
+      console.log('balance', balance)
       console.log('_______________________defineMock GET /items/summary group_by happened_at')
       return balance
     },
