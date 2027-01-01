@@ -1,4 +1,4 @@
-import { computed, defineComponent, onMounted, type PropType, ref } from 'vue'
+import { computed, defineComponent, onMounted, type PropType, ref, watch } from 'vue'
 import { FormItem } from '@/components/form/FormItem.tsx'
 import { DateAmountChart } from '@/modules/statistics/DateAmountChart.tsx'
 import { AmountProportionChart } from '@/modules/statistics/AmountProportionChart.tsx'
@@ -26,7 +26,7 @@ import type {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 22:55:11
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-01 15:27:04
+ * @LastEditTime: 2027-01-01 18:42:33
  * @FilePath: src/modules/statistics/ChartsSummary.tsx
  */
 export const ChartsSummary = defineComponent({
@@ -84,30 +84,43 @@ export const ChartsSummary = defineComponent({
       })),
     )
 
-    onMounted(async () => {
-      if (!_props.startDate || !_props.endDate) return
+    const requestLineChartData = async () => {
+      // lineChartRawData.value = []
       const response = await requestApiV1.get<ItemsSummaryByHappenedAt>('/items/summary', {
-        happened_after: _props.startDate,
-        happened_before: _props.endDate,
+        happened_after: _props.startDate!,
+        happened_before: _props.endDate!,
         kind: kindRef.value,
         group_by: 'happened_at',
         ...genGetMockApiSearchParams({ /* _mock: 'itemSummary', */ mock: 'yes' }, true),
       })
       lineChartRawData.value = response.data.groups
-    })
+    }
 
-    onMounted(async () => {
-      if (!_props.startDate || !_props.endDate) return
+    const requestPieChartAndProgressBar = async () => {
+      // pieChartRawData.value = []
+      // tagAmountRankRawData.value = []
       const response = await requestApiV1.get<ItemsSummaryByTagId>('/items/summary', {
-        happened_after: _props.startDate,
-        happened_before: _props.endDate,
+        happened_after: _props.startDate!,
+        happened_before: _props.endDate!,
         kind: kindRef.value,
         group_by: 'tag_id',
         ...genGetMockApiSearchParams({ /* _mock: 'itemSummary', */ mock: 'yes' }, true),
       })
       pieChartRawData.value = response.data.groups
       tagAmountRankRawData.value = response.data.groups
+    }
+
+    onMounted(() => {
+      if (!_props.startDate || !_props.endDate) return
+      void Promise.all([requestLineChartData(), requestPieChartAndProgressBar()])
     })
+
+    watch(
+      () => kindRef.value,
+      () => {
+        void Promise.all([requestLineChartData(), requestPieChartAndProgressBar()])
+      },
+    )
 
     return () => (
       <div class="overflow-y-auto">

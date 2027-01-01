@@ -11,7 +11,7 @@ import { ProgressSkeleton } from '@/modules/statistics/tag-amount-rank/ProgressS
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-26 13:54:47
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-01 17:08:30
+ * @LastEditTime: 2027-01-01 18:32:16
  * @FilePath: src/modules/statistics/TagAmountRank.tsx
  */
 export const TagAmountRank = defineComponent({
@@ -47,7 +47,7 @@ export const TagAmountRank = defineComponent({
                 </div>
 
                 {/* 进度条 */}
-                <ProgressBar />
+                <ProgressBar percent={percent} />
               </div>
             </div>
           ))}
