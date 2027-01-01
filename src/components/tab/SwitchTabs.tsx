@@ -11,7 +11,7 @@ import { useKeepScrollPosition } from '@/hooks/useKeepScrollPosition.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 17:39:38
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-21 14:51:15
+ * @LastEditTime: 2027-01-01 11:33:41
  * @FilePath: src/components/tab/SwitchTabs.tsx
  */
 export const SwitchTabs = defineComponent({
@@ -40,6 +40,7 @@ export const SwitchTabs = defineComponent({
     }
 
     return () => {
+      /* 此处代码每次渲染都会执行 */
       // 支持插槽使用map遍历生成的文档片段
       const defaultSlotTabs = genDefaultSlotTabs(_ctx.slots?.default?.() ?? [])
       const ifAllItemTab = defaultSlotTabs.every(
