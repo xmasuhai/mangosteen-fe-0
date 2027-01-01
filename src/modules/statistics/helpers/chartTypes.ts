@@ -5,7 +5,7 @@ import type { SummaryByGroupsHappenedAt, Tag } from '@/global'
  * @Author: xmasuhai
  * @Date: 2026-12-31 23:54:50
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-01 12:46:36
+ * @LastEditTime: 2027-01-01 15:15:22
  * @FilePath: src/modules/statistics/helpers/chartTypes.ts
  */
 
@@ -16,13 +16,13 @@ export interface LineChartDataParams {
   lineChartRawData: SummaryByGroupsHappenedAt
 }
 
-export type LineChartsDataType = [string, number][]
+export type LineChartsDataType = [string, number]
 
-export type PieChartsItemType = Array<{
+export interface IPieChartsItemType {
   name: string
   tag: Tag
   value: number
-}>
+}
 
 export interface IRankChartItem {
   id: number

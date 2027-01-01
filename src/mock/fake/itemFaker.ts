@@ -85,7 +85,7 @@ export const createPostItemResponse = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-01 12:30:01
+ * @LastEditTime: 2027-01-01 15:29:48
  * @FilePath: src/mock/fake/itemFaker.ts
  */
 export const createItemsMockResponse = (
@@ -197,6 +197,7 @@ export const genLineChartItemsSummaryGroupByTagId = (n: number, kind: TabKind) =
       tag_id: tag.id,
       tag,
       amount: Number(customFaker.commerce.price({ min: 8_00, max: 800_00, dec: 0 })),
+      percent: Number(customFaker.number.float({ min: 10, max: 25, fractionDigits: 2 })),
     }
   })
 
