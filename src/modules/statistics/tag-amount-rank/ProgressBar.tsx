@@ -9,7 +9,7 @@ import s from './ProgressBar.module.scss'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2027-01-01 16:40:57
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-01 17:09:06
+ * @LastEditTime: 2027-01-01 17:23:11
  * @FilePath: src/modules/statistics/tag-amount-rank/ProgressBar.tsx
  */
 export const ProgressBar = defineComponent({
@@ -18,11 +18,12 @@ export const ProgressBar = defineComponent({
     return () => (
       <div class="bar h-.5em rounded-.25em mt-.25em relative overflow-clip bg-[var(--bar-bg)]">
         <progress
+          max={100}
           class={cn(
             'bar_inner',
             s.progress,
             'absolute top-0 left-0',
-            `h-full w-[var(--width-percent)]`,
+            'h-full w-[var(--width-percent,0%)]',
             `bg-[oklch(70%_0.15_calc(var(--sibling-idx)*70))]`,
           )}
         />
