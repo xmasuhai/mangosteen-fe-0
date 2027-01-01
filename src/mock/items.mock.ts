@@ -125,7 +125,7 @@ export default defineMock([
     url: withApiPrefix('/items/summary'),
     method: 'GET',
     status: 200,
-    delay: 8000,
+    delay: 1800,
     validator: (request) => request.query.mock === 'yes' && request.query.group_by === 'tag_id',
     body({
       query,

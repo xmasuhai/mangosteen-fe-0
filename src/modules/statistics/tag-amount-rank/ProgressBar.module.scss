@@ -1,0 +1,46 @@
+/**
+ * @Description: 进度条样式
+ * @Author: xmasuhai
+ * @Date: 2027-01-01 16:55:42
+ * @LastEditors: xmasuhai
+ * @LastEditTime: 2027-01-01 17:01:42
+ * @FilePath: src/modules/statistics/tag-amount-rank/ProgressBar.module.scss
+ */
+
+$progress-bar-color: #e5e7eb;
+$progress-fill-color: oklch(70% 0.15 calc(var(--sibling-idx) * 70));
+
+progress {
+  /* 1. 清除默认样式 */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+
+  /* 2. 设置尺寸与圆角 */
+  width: 240px;
+  height: 10px;
+  border: none; /* 去除 Firefox 默认边框 */
+  border-radius: 9999px;
+  overflow: hidden; /* 确保内部进度条不超出圆角 */
+
+  /* 3. Firefox 的轨道背景色直接写在主选择器上 */
+  background-color: $progress-bar-color;
+}
+
+/* Chrome / Safari / Edge：设置轨道背景色 */
+progress::-webkit-progress-bar {
+  background-color: $progress-fill-color;
+  border-radius: 9999px;
+}
+
+/* Chrome / Safari / Edge：设置已完成进度的内部填充颜色 */
+progress::-webkit-progress-value {
+  background-color: $progress-bar-color;
+  border-radius: 9999px;
+}
+
+/* Firefox：设置已完成进度的内部填充颜色 */
+progress::-moz-progress-bar {
+  background-color: $progress-fill-color;
+  border-radius: 9999px;
+}
