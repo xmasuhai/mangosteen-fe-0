@@ -5,13 +5,14 @@ import { FormItem } from '@/components/form/FormItem.tsx'
 import cssVars from '@/assets/styles/vars.module.scss'
 import { DateTime } from '@/shared/dateTime.ts'
 import type { DateTab } from '@/global'
+import { cn } from 'cn'
 
 /**
  * @Description: 自定义日期范围弹出框
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 18:16:07
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-28 23:06:23
+ * @LastEditTime: 2027-01-01 23:28:01
  * @FilePath: src/modules/items/CustomDateRangeOverlay.tsx
  */
 export const CustomDateRangeOverlay = defineComponent({
@@ -57,11 +58,17 @@ export const CustomDateRangeOverlay = defineComponent({
         z-index={zIndexFloatOverlay}
         show={visibleValue.value}
         onClick={onCancelCustomDateRange}
+        teleport="body"
         class="flex items-center justify-center bg-[var(--overlay-mask-bg)]">
         <div
           onClick={(e: MouseEvent) => e.stopPropagation()}
-          class="bg-[var(--overlay-bg)] w-80vw h-[clamp(360px,36vh,400px)]">
-          <header class="bg-[var(--main)] text-[var(--dialog-header-text)] py-12px px-1em">
+          class="bg-[var(--overlay-bg)] w-80vw h-[clamp(360px,36vh,400px)] rounded-4">
+          <header
+            class={cn(
+              'py-12px px-1em rounded-t-4 b-1px b-[var(--main)]',
+              'bg-[var(--main)] text-[var(--dialog-header-text)]',
+              'translate-y-[-1px]',
+            )}>
             请选择时间
           </header>
           <main>
@@ -78,7 +85,7 @@ export const CustomDateRangeOverlay = defineComponent({
                 v-model={tempDate.end}
                 v-model:visibleValue={endDateVisibleRef.value}
               />
-              <footer class="flex flex-nowrap justify-between mt-1em children:(w-[calc(50%-.5em)])">
+              <footer class="flex flex-row flex-nowrap justify-between mt-1em gap-[.5em] children:(w-[calc(50%-.5em)])">
                 <FormItem
                   type="button"
                   onClick={onCancelCustomDateRange}
