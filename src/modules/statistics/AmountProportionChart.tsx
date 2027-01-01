@@ -1,50 +1,89 @@
-import { defineComponent, onMounted, ref } from 'vue'
+import {
+  computed,
+  defineComponent,
+  onMounted,
+  shallowRef,
+  useTemplateRef,
+  watch,
+  type PropType,
+} from 'vue'
 import * as echarts from 'echarts'
+import type { ECharts, EChartsOption } from 'echarts'
+import { padZero } from '@/shared/format/padZero.ts'
+import type { PieChartsItemType } from '@/modules/statistics/helpers/chartTypes.ts'
+import type { CallbackDataParams, TopLevelFormatterParams } from 'echarts/types/dist/shared'
+
+const defaultOption: EChartsOption = {
+  grid: { left: 0, right: 0, top: 0, bottom: 0 },
+  tooltip: {
+    trigger: 'item',
+    confine: true,
+    formatter: (params: TopLevelFormatterParams) => {
+      if (!params) {
+        return ''
+      }
+      if (Array.isArray(params)) {
+        params = params[0] as CallbackDataParams
+      }
+      const value = padZero(((params.value as number) ?? 0) / 100)
+      const percent = (params.percent as number) ?? 0
+      const marker = (params.marker as string)?.toString() ?? ''
+      return `<span>${marker}${params.name}： <br/> &yen; ${value} 元 <br/> 占比 ${percent} % </span>`
+    },
+  },
+}
 
 /**
  * @Description: 金额比例图表
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-26 13:54:13
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-29 18:09:45
+ * @LastEditTime: 2027-01-01 13:40:52
  * @FilePath: src/modules/statistics/AmountProportionChart.tsx
  */
 export const AmountProportionChart = defineComponent({
   name: 'AmountProportionChart',
+  props: {
+    chartData: { type: Array as PropType<PieChartsItemType>, default: () => [] },
+  },
   setup(_props, _ctx) {
-    const pieChartRef = ref<HTMLDivElement>()
-    onMounted(() => {
-      if (!pieChartRef.value) return
-      const pieChart = echarts.init(pieChartRef.value)
-      pieChart.setOption({
-        grid: { left: 0, right: 0, top: 0, bottom: 0 },
-        tooltip: {
-          trigger: 'item',
-        },
-        series: [
-          {
-            name: 'Access From',
-            type: 'pie',
-            radius: '50%',
-            data: [
-              { value: 1048, name: 'Search Engine' },
-              { value: 735, name: 'Direct' },
-              { value: 580, name: 'Email' },
-              { value: 484, name: 'Union Ads' },
-              { value: 300, name: 'Video Ads' },
-            ],
-            emphasis: {
-              itemStyle: {
-                shadowBlur: 10,
-                shadowOffsetX: 0,
-                shadowColor: 'rgba(0, 0, 0, 0.5)',
-              },
+    const pieChartDomRef = useTemplateRef<HTMLDivElement>('pieChartDomRef')
+    const pieChartInstance = shallowRef<ECharts>()
+    const chartSeries = computed(() => ({
+      series: [
+        {
+          // name: '标签占比',
+          type: 'pie',
+          radius: '60%',
+          data: _props.chartData,
+          emphasis: {
+            itemStyle: {
+              shadowBlur: 10,
+              shadowOffsetX: 0,
+              shadowColor: 'rgba(0, 0, 0, 0.5)',
             },
           },
-        ],
+        },
+      ],
+    }))
+    onMounted(() => {
+      if (!pieChartDomRef.value) return
+      pieChartInstance.value = echarts.init(pieChartDomRef.value)
+
+      pieChartInstance.value.setOption({
+        ...defaultOption,
+        ...chartSeries.value,
       })
     })
-
-    return () => <div ref={pieChartRef} class="h-65vw w-full max-h-320px max-w-440px mb-1em"></div>
+    watch(
+      () => _props.chartData,
+      () => {
+        if (!pieChartDomRef.value) return
+        pieChartInstance.value?.setOption(chartSeries.value)
+      },
+    )
+    return () => (
+      <div ref="pieChartDomRef" class="h-65vw w-full max-h-320px max-w-440px mb-1em"></div>
+    )
   },
 })

@@ -14,6 +14,7 @@ import { padZero } from '@/shared/format/padZero.ts'
 import { type DefaultLabelFormatterCallbackParams, type ECharts, type EChartsOption } from 'echarts'
 import type { OptionDataValue } from 'echarts/types/src/util/types.js'
 import type { TopLevelFormatterParams } from 'echarts/types/dist/shared'
+import type { LineChartsDataType } from '@/modules/statistics/helpers/chartTypes.ts'
 
 const genEchartsOption = (dataLength: number = 31): EChartsOption => ({
   grid: [{ left: 0, top: 20, right: 8, bottom: 20 }],
@@ -23,8 +24,9 @@ const genEchartsOption = (dataLength: number = 31): EChartsOption => ({
     trigger: 'axis',
     formatter: (params: TopLevelFormatterParams) => {
       const [item] = params as DefaultLabelFormatterCallbackParams[]
+      const marker = (item?.marker as string) ?? ''
       const [x, y] = item!.data as OptionDataValue[]
-      return `${new DateTime(new Date(x as string)).format('YYYY年MM月DD日')} ￥${padZero(amountMagnification(y as number, 100))}`
+      return `${marker}${new DateTime(new Date(x as string)).format('YYYY年MM月DD日')} ￥${padZero(amountMagnification(y as number, 100))}`
     },
   },
   xAxis: {
@@ -56,13 +58,13 @@ const genEchartsOption = (dataLength: number = 31): EChartsOption => ({
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-26 13:52:08
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-31 18:29:34
+ * @LastEditTime: 2027-01-01 13:42:52
  * @FilePath: src/modules/statistics/DateAmountChart.tsx
  */
 export const DateAmountChart = defineComponent({
   name: 'DateAmountChart',
   props: {
-    chartData: { type: Array as PropType<[string, number][]>, default: () => [] },
+    chartData: { type: Array as PropType<LineChartsDataType>, default: () => [] },
   },
   setup(_props, _ctx) {
     const lineChartDomRef = useTemplateRef<HTMLDivElement>('lineChartRef')
@@ -99,7 +101,6 @@ export const DateAmountChart = defineComponent({
         lineChartInstance.value?.setOption(chartSeries.value)
       },
     )
-
     return () => (
       <div ref="lineChartRef" class="h-128px max-h-240px max-w-440px mb-1em w-full"></div>
     )
