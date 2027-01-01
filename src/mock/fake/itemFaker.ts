@@ -4,6 +4,7 @@ import type {
   ItemsSummaryByHappenedAt,
   ItemsBalanceResource,
   TabKind,
+  ItemsSummaryByTagId,
 } from '@/global'
 import type {
   MockResourceResponse,
@@ -84,7 +85,7 @@ export const createPostItemResponse = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-01 11:23:45
+ * @LastEditTime: 2027-01-01 12:30:01
  * @FilePath: src/mock/fake/itemFaker.ts
  */
 export const createItemsMockResponse = (
@@ -188,3 +189,22 @@ export const createItemsSummaryAnnualGroupByHappenedAtMockResponse =
     groups: genLineChartItemsSummaryAnnualGroupByHappenedAt(),
     summary: Number(customFaker.commerce.price({ min: 1_000_00, max: 1_0000_00, dec: 0 })),
   })
+
+export const genLineChartItemsSummaryGroupByTagId = (n: number, kind: TabKind) =>
+  Array.from({ length: n }, (_, i) => {
+    const tag = createFakeTag(kind, { id: i + 1 })
+    return {
+      tag_id: tag.id,
+      tag,
+      amount: Number(customFaker.commerce.price({ min: 8_00, max: 800_00, dec: 0 })),
+    }
+  })
+
+export const createItemsSummaryGroupByTagIdMockResponse = (
+  n: number,
+  kind: TabKind,
+): MockResponse<ItemsSummaryByTagId> => ({
+  mock: true,
+  groups: genLineChartItemsSummaryGroupByTagId(n, kind),
+  summary: Number(customFaker.commerce.price({ min: 1_000_00, max: 1_0000_00, dec: 0 })),
+})

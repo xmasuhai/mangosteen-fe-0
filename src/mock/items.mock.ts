@@ -103,7 +103,7 @@ export default defineMock([
       const ifThisMonth = thisMonth === Number(startDate?.split('-')[1])
       // 判断是否超过一个月，如果超过一个月则，则返回为每月月末的数据
       const ifDayWithinOneMonthData = days <= 31
-      const balance = ifDayWithinOneMonthData
+      const responseData = ifDayWithinOneMonthData
         ? createItemsSummaryMonthlyGroupByHappenedAtMockResponse(days, ifThisMonth)
         : createItemsSummaryAnnualGroupByHappenedAtMockResponse()
       console.log('defineMock GET /items/summary group_by happened_at_______________________')
@@ -111,9 +111,9 @@ export default defineMock([
       console.log('query', query)
       console.log('body', body)
       console.log('days', days)
-      console.log('balance', balance)
+      console.log('responseData', responseData)
       console.log('_______________________defineMock GET /items/summary group_by happened_at')
-      return balance
+      return responseData
     },
   },
 ])
