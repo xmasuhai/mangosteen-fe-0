@@ -84,7 +84,7 @@ export const createPostItemResponse = ({
  * @Author: xmasuhai
  * @Date: 2026-12-19 23:57:34
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-31 18:46:12
+ * @LastEditTime: 2027-01-01 11:23:45
  * @FilePath: src/mock/fake/itemFaker.ts
  */
 export const createItemsMockResponse = (
@@ -117,14 +117,23 @@ export const createBalanceMockResponse = (): MockResourceResponse<null, ItemsBal
   },
 })
 
-export const genFakeRefDate = (day: number | string = 1) => {
+const thisYear = new Date().getFullYear().toString()
+const lastYear = new DateTime().subtract(1, 'year').getRawDate().getFullYear().toString()
+const thisMonth = new Date().getMonth() + 1
+const lastMonth = new DateTime().subtract(1, 'month').getRawDate().getMonth() + 1
+export const genFakeRefDate = (day: number | string = 1, ifThisMonth = true) => {
+  let monthStr: number | string = ifThisMonth ? thisMonth : lastMonth
+  if (monthStr < 10) {
+    monthStr = `0${monthStr}`
+  }
+  const yearStr = ifThisMonth ? thisYear : lastYear
   if (Number(day) < 10) {
     day = `0${day}`
   }
   if (Number(day) > 31) {
     throw new Error('day must be less than 32')
   }
-  return `2026-12-${day}`.concat('T00:00:00.000Z')
+  return `${yearStr}-${monthStr}-${day}`.concat('T00:00:00.000Z')
 }
 
 export const genFakeRefMonthFirstDate = (month: number | string = 1) => {
@@ -134,7 +143,7 @@ export const genFakeRefMonthFirstDate = (month: number | string = 1) => {
   if (Number(month) > 12) {
     throw new Error('month must be less than 12')
   }
-  return new DateTime(`2026-${month}-01`)
+  return new DateTime(`${thisYear}-${month}-01`)
     .add(1, 'month')
     .subtract(1, 'second')
     .getRawDate()
@@ -152,9 +161,9 @@ export const genLineChartItems = (n: number) =>
       ] satisfies [string, number],
   )
 
-export const genLineChartItemsSummaryMonthlyGroupByHappenedAt = (n: number) =>
+export const genLineChartItemsSummaryMonthlyGroupByHappenedAt = (n: number, ifThisMonth = true) =>
   Array.from({ length: n }, (_, i) => ({
-    happened_at: genFakeRefDate(i + 1),
+    happened_at: genFakeRefDate(i + 1, ifThisMonth),
     amount: Number(customFaker.commerce.price({ min: 8_00, max: 800_00, dec: 0 })),
   })) satisfies ItemsSummaryByHappenedAt['groups']
 
@@ -164,12 +173,14 @@ export const genLineChartItemsSummaryAnnualGroupByHappenedAt = () =>
     amount: Number(customFaker.commerce.price({ min: 8_00, max: 800_00, dec: 0 })),
   })) satisfies ItemsSummaryByHappenedAt['groups']
 
-export const createItemsSummaryMonthlyGroupByHappenedAtMockResponse =
-  (): MockResponse<ItemsSummaryByHappenedAt> => ({
-    mock: true,
-    groups: genLineChartItemsSummaryMonthlyGroupByHappenedAt(31),
-    summary: Number(customFaker.commerce.price({ min: 1_000_00, max: 1_0000_00, dec: 0 })),
-  })
+export const createItemsSummaryMonthlyGroupByHappenedAtMockResponse = (
+  days = 31,
+  ifThisMonth = true,
+): MockResponse<ItemsSummaryByHappenedAt> => ({
+  mock: true,
+  groups: genLineChartItemsSummaryMonthlyGroupByHappenedAt(days, ifThisMonth),
+  summary: Number(customFaker.commerce.price({ min: 1_000_00, max: 1_0000_00, dec: 0 })),
+})
 
 export const createItemsSummaryAnnualGroupByHappenedAtMockResponse =
   (): MockResponse<ItemsSummaryByHappenedAt> => ({
