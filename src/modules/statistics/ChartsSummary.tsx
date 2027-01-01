@@ -5,18 +5,27 @@ import { AmountProportionChart } from '@/modules/statistics/AmountProportionChar
 import { TagAmountRank } from '@/modules/statistics/TagAmountRank.tsx'
 import { cn } from 'cn'
 import { requestApiV1 } from '@/shared/request/HttpClient.ts'
-import type { ItemsSummaryByHappenedAt, SummaryByGroupsHappenedAt } from '@/global'
+import type {
+  ItemsSummaryByHappenedAt,
+  ItemsSummaryByTagId,
+  SummaryByGroupsHappenedAt,
+  SummaryByGroupsTagId,
+} from '@/global'
 import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.ts'
 import { getDaysBetweenTwoDates } from '@/shared/dateTime.ts'
 import { genLineChartDataWithinOneMonth } from '@/modules/statistics/helpers/genLineChartDataWithinOneMonth.ts'
 import { genLineChartDataAnnual } from '@/modules/statistics/helpers/genLineChartDataAnnual.ts'
+import type {
+  LineChartsDataType,
+  PieChartsItemType,
+} from '@/modules/statistics/helpers/chartTypes.ts'
 
 /**
  * @Description: 统计图表
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 22:55:11
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-01 00:01:05
+ * @LastEditTime: 2027-01-01 13:49:56
  * @FilePath: src/modules/statistics/ChartsSummary.tsx
  */
 export const ChartsSummary = defineComponent({
@@ -32,7 +41,8 @@ export const ChartsSummary = defineComponent({
     ])
     const kindRef = ref('expenses')
     const lineChartRawData = ref<SummaryByGroupsHappenedAt>([])
-    const lineChartData = computed<[string, number][]>(() => {
+    const pieChartRawData = ref<SummaryByGroupsTagId>([])
+    const lineChartData = computed<LineChartsDataType>(() => {
       if (!_props.startDate || !_props.endDate) {
         return []
       }
@@ -52,7 +62,16 @@ export const ChartsSummary = defineComponent({
             lineChartRawData: lineChartRawData.value,
           })
     })
-
+    const pieChartData = computed<PieChartsItemType>(() => {
+      if (!_props.startDate || !_props.endDate) {
+        return []
+      }
+      return pieChartRawData.value.map((item) => ({
+        name: item.tag.name,
+        tag: item.tag,
+        value: item.amount,
+      }))
+    })
     onMounted(async () => {
       if (!_props.startDate || !_props.endDate) return
       const response = await requestApiV1.get<ItemsSummaryByHappenedAt>('/items/summary', {
@@ -63,6 +82,18 @@ export const ChartsSummary = defineComponent({
         ...genGetMockApiSearchParams({ /* _mock: 'itemSummary', */ mock: 'yes' }, true),
       })
       lineChartRawData.value = response.data.groups
+    })
+
+    onMounted(async () => {
+      if (!_props.startDate || !_props.endDate) return
+      const response = await requestApiV1.get<ItemsSummaryByTagId>('/items/summary', {
+        happened_after: _props.startDate,
+        happened_before: _props.endDate,
+        kind: kindRef.value,
+        group_by: 'tag_id',
+        ...genGetMockApiSearchParams({ /* _mock: 'itemSummary', */ mock: 'yes' }, true),
+      })
+      pieChartRawData.value = response.data.groups
     })
 
     return () => (
@@ -80,7 +111,7 @@ export const ChartsSummary = defineComponent({
           />
         </div>
         <DateAmountChart chartData={lineChartData.value} />
-        <AmountProportionChart />
+        <AmountProportionChart chartData={pieChartData.value} />
         <TagAmountRank />
       </div>
     )

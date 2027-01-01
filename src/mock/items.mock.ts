@@ -7,7 +7,9 @@ import type {
   ItemParams,
   ItemsBalanceResource,
   ItemsSummaryByHappenedAt,
+  ItemsSummaryByTagId,
   Resource,
+  TabKind,
 } from '@/global'
 import {
   createBalanceMockResponse,
@@ -17,6 +19,7 @@ import {
   createPostItemResponse,
   fakeItemKind,
   fakeItemKinder,
+  createItemsSummaryGroupByTagIdMockResponse,
 } from './fake/itemFaker'
 import type {
   MockResourceResponse,
@@ -95,22 +98,63 @@ export default defineMock([
     body({
       query,
       body,
-    }: MockRequestParams<GetItemsSummaryParams>): MockResponse<ItemsSummaryByHappenedAt> {
+    }: MockRequestParams<GetItemsSummaryParams>): MockResponse<
+      ItemsSummaryByHappenedAt | ItemsSummaryByTagId
+    > {
       const startDate = query?.happened_after
       const endDate = query?.happened_before
       const days = getDaysBetweenTwoDates(startDate!, endDate!)
+      const thisMonth = new Date().getMonth() + 1
+      const ifThisMonth = thisMonth === Number(startDate?.split('-')[1])
       // 判断是否超过一个月，如果超过一个月则，则返回为每月月末的数据
       const ifDayWithinOneMonthData = days <= 31
-      const balance = ifDayWithinOneMonthData
-        ? createItemsSummaryMonthlyGroupByHappenedAtMockResponse()
+      const responseData = ifDayWithinOneMonthData
+        ? createItemsSummaryMonthlyGroupByHappenedAtMockResponse(days, ifThisMonth)
         : createItemsSummaryAnnualGroupByHappenedAtMockResponse()
       console.log('defineMock GET /items/summary group_by happened_at_______________________')
+      console.log('%c 2 --> ifThisMonth: ', 'color:#0f0;', ifThisMonth)
       console.log('query', query)
       console.log('body', body)
       console.log('days', days)
-      console.log('balance', balance)
+      console.log('responseData', responseData)
       console.log('_______________________defineMock GET /items/summary group_by happened_at')
-      return balance
+      return responseData
+    },
+  },
+  // summary group_by tag_id
+  {
+    url: withApiPrefix('/items/summary'),
+    method: 'GET',
+    status: 200,
+    delay: 800,
+    validator: (request) => request.query.mock === 'yes' && request.query.group_by === 'tag_id',
+    body({
+      query,
+      body,
+    }: MockRequestParams<GetItemsSummaryParams>): MockResponse<
+      ItemsSummaryByHappenedAt | ItemsSummaryByTagId
+    > {
+      const kind = query?.kind as TabKind
+      const startDate = query?.happened_after
+      const endDate = query?.happened_before
+      const days = getDaysBetweenTwoDates(startDate!, endDate!)
+      const thisMonth = new Date().getMonth() + 1
+      const ifThisMonth = thisMonth === Number(startDate?.split('-')[1])
+      // 判断是否超过一个月，如果超过一个月则，则返回为每月月末的数据
+      const ifDayWithinOneMonthData = days <= 31
+      const responseData = createItemsSummaryGroupByTagIdMockResponse(
+        ifDayWithinOneMonthData ? 6 : 12,
+        kind,
+      )
+      console.log('defineMock GET /items/summary group_by tag_id_______________________')
+      console.log('%c 2 --> ifThisMonth: ', 'color:#0f0;', ifThisMonth)
+      console.log('query', query)
+      console.log('kind', kind)
+      console.log('body', body)
+      console.log('days', days)
+      console.log('responseData', responseData)
+      console.log('_______________________defineMock GET /items/summary group_by tag_id')
+      return responseData
     },
   },
 ])
