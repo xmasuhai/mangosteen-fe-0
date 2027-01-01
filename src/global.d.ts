@@ -101,8 +101,9 @@ export interface DateTab {
 }
 
 export type SummaryByGroups<T = Record<string, unknown>> = Array<T & { amount: number }>
+
 export type SummaryByGroupsHappenedAt = SummaryByGroups<{ happened_at: string }>
-export type SummaryByGroupsTagId = SummaryByGroups<{ tag_id: number; tag: Tag }>
+export type SummaryByGroupsTagId = SummaryByGroups<{ tag_id: number; tag: Tag; percent: number }>
 
 export type ItemsSummaryByGroups<T = Record<string, unknown>> = {
   groups: SummaryByGroups<T>
@@ -111,4 +112,8 @@ export type ItemsSummaryByGroups<T = Record<string, unknown>> = {
 
 export type ItemsSummaryByHappenedAt = ItemsSummaryByGroups<{ happened_at: string }>
 
-export type ItemsSummaryByTagId = ItemsSummaryByGroups<{ tag_id: number; tag: Tag }>
+export type ItemsSummaryByTagId = ItemsSummaryByGroups<{
+  tag_id: number
+  tag: Tag
+  percent: number
+}>

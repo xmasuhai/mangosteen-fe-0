@@ -1,4 +1,4 @@
-import { computed, defineComponent, onMounted, type PropType, ref } from 'vue'
+import { computed, defineComponent, onMounted, type PropType, ref, watch } from 'vue'
 import { FormItem } from '@/components/form/FormItem.tsx'
 import { DateAmountChart } from '@/modules/statistics/DateAmountChart.tsx'
 import { AmountProportionChart } from '@/modules/statistics/AmountProportionChart.tsx'
@@ -17,7 +17,8 @@ import { genLineChartDataWithinOneMonth } from '@/modules/statistics/helpers/gen
 import { genLineChartDataAnnual } from '@/modules/statistics/helpers/genLineChartDataAnnual.ts'
 import type {
   LineChartsDataType,
-  PieChartsItemType,
+  IPieChartsItemType,
+  IRankChartItem,
 } from '@/modules/statistics/helpers/chartTypes.ts'
 
 /**
@@ -25,7 +26,7 @@ import type {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 22:55:11
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-01 13:49:56
+ * @LastEditTime: 2027-01-01 18:42:33
  * @FilePath: src/modules/statistics/ChartsSummary.tsx
  */
 export const ChartsSummary = defineComponent({
@@ -42,7 +43,8 @@ export const ChartsSummary = defineComponent({
     const kindRef = ref('expenses')
     const lineChartRawData = ref<SummaryByGroupsHappenedAt>([])
     const pieChartRawData = ref<SummaryByGroupsTagId>([])
-    const lineChartData = computed<LineChartsDataType>(() => {
+    const tagAmountRankRawData = ref<SummaryByGroupsTagId>([])
+    const lineChartData = computed<LineChartsDataType[]>(() => {
       if (!_props.startDate || !_props.endDate) {
         return []
       }
@@ -62,7 +64,7 @@ export const ChartsSummary = defineComponent({
             lineChartRawData: lineChartRawData.value,
           })
     })
-    const pieChartData = computed<PieChartsItemType>(() => {
+    const pieChartData = computed<IPieChartsItemType[]>(() => {
       if (!_props.startDate || !_props.endDate) {
         return []
       }
@@ -72,29 +74,53 @@ export const ChartsSummary = defineComponent({
         value: item.amount,
       }))
     })
-    onMounted(async () => {
-      if (!_props.startDate || !_props.endDate) return
+
+    const tagAmountRankData = computed<IRankChartItem[]>(() =>
+      tagAmountRankRawData.value.map((item) => ({
+        id: item.tag_id,
+        tag: item.tag,
+        amount: item.amount,
+        percent: item.percent,
+      })),
+    )
+
+    const requestLineChartData = async () => {
+      // lineChartRawData.value = []
       const response = await requestApiV1.get<ItemsSummaryByHappenedAt>('/items/summary', {
-        happened_after: _props.startDate,
-        happened_before: _props.endDate,
+        happened_after: _props.startDate!,
+        happened_before: _props.endDate!,
         kind: kindRef.value,
         group_by: 'happened_at',
         ...genGetMockApiSearchParams({ /* _mock: 'itemSummary', */ mock: 'yes' }, true),
       })
       lineChartRawData.value = response.data.groups
-    })
+    }
 
-    onMounted(async () => {
-      if (!_props.startDate || !_props.endDate) return
+    const requestPieChartAndProgressBar = async () => {
+      // pieChartRawData.value = []
+      // tagAmountRankRawData.value = []
       const response = await requestApiV1.get<ItemsSummaryByTagId>('/items/summary', {
-        happened_after: _props.startDate,
-        happened_before: _props.endDate,
+        happened_after: _props.startDate!,
+        happened_before: _props.endDate!,
         kind: kindRef.value,
         group_by: 'tag_id',
         ...genGetMockApiSearchParams({ /* _mock: 'itemSummary', */ mock: 'yes' }, true),
       })
       pieChartRawData.value = response.data.groups
+      tagAmountRankRawData.value = response.data.groups
+    }
+
+    onMounted(() => {
+      if (!_props.startDate || !_props.endDate) return
+      void Promise.all([requestLineChartData(), requestPieChartAndProgressBar()])
     })
+
+    watch(
+      () => kindRef.value,
+      () => {
+        void Promise.all([requestLineChartData(), requestPieChartAndProgressBar()])
+      },
+    )
 
     return () => (
       <div class="overflow-y-auto">
@@ -112,7 +138,7 @@ export const ChartsSummary = defineComponent({
         </div>
         <DateAmountChart chartData={lineChartData.value} />
         <AmountProportionChart chartData={pieChartData.value} />
-        <TagAmountRank />
+        <TagAmountRank chartData={tagAmountRankData.value} />
       </div>
     )
   },

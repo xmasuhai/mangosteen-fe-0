@@ -58,13 +58,13 @@ const genEchartsOption = (dataLength: number = 31): EChartsOption => ({
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-26 13:52:08
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-01 13:42:52
+ * @LastEditTime: 2027-01-01 15:13:44
  * @FilePath: src/modules/statistics/DateAmountChart.tsx
  */
 export const DateAmountChart = defineComponent({
   name: 'DateAmountChart',
   props: {
-    chartData: { type: Array as PropType<LineChartsDataType>, default: () => [] },
+    chartData: { type: Array as PropType<LineChartsDataType[]>, default: () => [] },
   },
   setup(_props, _ctx) {
     const lineChartDomRef = useTemplateRef<HTMLDivElement>('lineChartRef')
