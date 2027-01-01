@@ -17,7 +17,8 @@ import { genLineChartDataWithinOneMonth } from '@/modules/statistics/helpers/gen
 import { genLineChartDataAnnual } from '@/modules/statistics/helpers/genLineChartDataAnnual.ts'
 import type {
   LineChartsDataType,
-  PieChartsItemType,
+  IPieChartsItemType,
+  IRankChartItem,
 } from '@/modules/statistics/helpers/chartTypes.ts'
 
 /**
@@ -25,7 +26,7 @@ import type {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 22:55:11
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-01 13:49:56
+ * @LastEditTime: 2027-01-01 15:27:04
  * @FilePath: src/modules/statistics/ChartsSummary.tsx
  */
 export const ChartsSummary = defineComponent({
@@ -42,7 +43,8 @@ export const ChartsSummary = defineComponent({
     const kindRef = ref('expenses')
     const lineChartRawData = ref<SummaryByGroupsHappenedAt>([])
     const pieChartRawData = ref<SummaryByGroupsTagId>([])
-    const lineChartData = computed<LineChartsDataType>(() => {
+    const tagAmountRankRawData = ref<SummaryByGroupsTagId>([])
+    const lineChartData = computed<LineChartsDataType[]>(() => {
       if (!_props.startDate || !_props.endDate) {
         return []
       }
@@ -62,7 +64,7 @@ export const ChartsSummary = defineComponent({
             lineChartRawData: lineChartRawData.value,
           })
     })
-    const pieChartData = computed<PieChartsItemType>(() => {
+    const pieChartData = computed<IPieChartsItemType[]>(() => {
       if (!_props.startDate || !_props.endDate) {
         return []
       }
@@ -72,6 +74,16 @@ export const ChartsSummary = defineComponent({
         value: item.amount,
       }))
     })
+
+    const tagAmountRankData = computed<IRankChartItem[]>(() =>
+      tagAmountRankRawData.value.map((item) => ({
+        id: item.tag_id,
+        tag: item.tag,
+        amount: item.amount,
+        percent: item.percent,
+      })),
+    )
+
     onMounted(async () => {
       if (!_props.startDate || !_props.endDate) return
       const response = await requestApiV1.get<ItemsSummaryByHappenedAt>('/items/summary', {
@@ -94,6 +106,7 @@ export const ChartsSummary = defineComponent({
         ...genGetMockApiSearchParams({ /* _mock: 'itemSummary', */ mock: 'yes' }, true),
       })
       pieChartRawData.value = response.data.groups
+      tagAmountRankRawData.value = response.data.groups
     })
 
     return () => (
@@ -112,7 +125,7 @@ export const ChartsSummary = defineComponent({
         </div>
         <DateAmountChart chartData={lineChartData.value} />
         <AmountProportionChart chartData={pieChartData.value} />
-        <TagAmountRank />
+        <TagAmountRank chartData={tagAmountRankData.value} />
       </div>
     )
   },

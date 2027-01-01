@@ -10,7 +10,7 @@ import {
 import * as echarts from 'echarts'
 import type { ECharts, EChartsOption } from 'echarts'
 import { padZero } from '@/shared/format/padZero.ts'
-import type { PieChartsItemType } from '@/modules/statistics/helpers/chartTypes.ts'
+import type { IPieChartsItemType } from '@/modules/statistics/helpers/chartTypes.ts'
 import type { CallbackDataParams, TopLevelFormatterParams } from 'echarts/types/dist/shared'
 
 const defaultOption: EChartsOption = {
@@ -25,10 +25,11 @@ const defaultOption: EChartsOption = {
       if (Array.isArray(params)) {
         params = params[0] as CallbackDataParams
       }
+      const sign = (params?.data as IPieChartsItemType)?.tag?.sign ?? ''
       const value = padZero(((params.value as number) ?? 0) / 100)
       const percent = (params.percent as number) ?? 0
       const marker = (params.marker as string)?.toString() ?? ''
-      return `<span>${marker}${params.name}： <br/> &yen; ${value} 元 <br/> 占比 ${percent} % </span>`
+      return `<span>${marker} ${sign} <br/> ${params.name}：${value} 元 <br/> 占比 ${percent} % </span>`
     },
   },
 }
@@ -38,13 +39,13 @@ const defaultOption: EChartsOption = {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-26 13:54:13
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-01 13:40:52
+ * @LastEditTime: 2027-01-01 15:15:05
  * @FilePath: src/modules/statistics/AmountProportionChart.tsx
  */
 export const AmountProportionChart = defineComponent({
   name: 'AmountProportionChart',
   props: {
-    chartData: { type: Array as PropType<PieChartsItemType>, default: () => [] },
+    chartData: { type: Array as PropType<IPieChartsItemType[]>, default: () => [] },
   },
   setup(_props, _ctx) {
     const pieChartDomRef = useTemplateRef<HTMLDivElement>('pieChartDomRef')
