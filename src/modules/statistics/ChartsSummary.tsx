@@ -25,7 +25,7 @@ import type {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 22:55:11
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-01 12:48:19
+ * @LastEditTime: 2027-01-01 13:49:56
  * @FilePath: src/modules/statistics/ChartsSummary.tsx
  */
 export const ChartsSummary = defineComponent({
@@ -91,7 +91,7 @@ export const ChartsSummary = defineComponent({
         happened_before: _props.endDate,
         kind: kindRef.value,
         group_by: 'tag_id',
-        ...genGetMockApiSearchParams({ _mock: 'itemSummary', mock: 'yes' }, true),
+        ...genGetMockApiSearchParams({ /* _mock: 'itemSummary', */ mock: 'yes' }, true),
       })
       pieChartRawData.value = response.data.groups
     })
