@@ -12,7 +12,7 @@ import { useEmojiUnicodeList } from '@/modules/tags/emoji/useEmojiUnicodeList.ts
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-18 19:54:04
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 17:57:31
+ * @LastEditTime: 2027-01-01 22:37:48
  * @FilePath: src/modules/tags/emoji/EmojiUnicodeList.tsx
  */
 export const EmojiUnicodeList = defineComponent({
@@ -57,7 +57,10 @@ export const EmojiUnicodeList = defineComponent({
         const emojiIndex = selectedMainTopicEmojiUnicodeList.value.findIndex(
           (item) => item === newV,
         )
-        ;(itemRefs.value?.[emojiIndex] as HTMLLIElement)?.scrollIntoView()
+        ;(itemRefs.value?.[emojiIndex] as HTMLLIElement)?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        })
       },
     )
 

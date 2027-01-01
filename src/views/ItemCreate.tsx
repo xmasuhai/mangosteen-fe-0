@@ -1,4 +1,4 @@
-import { computed, defineComponent, toRaw, type ComputedRef } from 'vue'
+import { computed, defineComponent, toRaw, type ComputedRef, onMounted } from 'vue'
 import { MainLayout } from '@/components/layout/MainLayout.tsx'
 import { SwitchTabs } from '@/components/tab/SwitchTabs.tsx'
 import { ItemTab } from '@/components/tab/ItemTab.tsx'
@@ -19,6 +19,7 @@ import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams'
 import { responseErrorHandler } from '@/shared/request/responseErrorHandler'
 import { useItemCreateStore } from '@/stores/useItemCreateStore.ts'
 import { GoBack } from '@/components/nav/GoBack.tsx'
+import { showToast } from 'vant'
 
 /**
  * @Description: 记一笔
@@ -26,7 +27,7 @@ import { GoBack } from '@/components/nav/GoBack.tsx'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-14 16:00:26
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-24 00:21:58
+ * @LastEditTime: 2027-01-01 23:07:27
  * @FilePath: src/views/ItemCreate.tsx
  */
 export const ItemCreate = defineComponent({
@@ -39,7 +40,7 @@ export const ItemCreate = defineComponent({
     )
     useEventWithCompLifeCycle('form-error-hint', errorResponseListener)
 
-    const { formData, errorHash: errors, setError, revalidateFormItems } = useItemCreateStore()
+    const { formData, errorHash: errors, revalidateFormItems, initData } = useItemCreateStore()
 
     const formRules = [
       { key: 'amount', type: 'range', min: 0, minInclude: false, message: '金额不能小于0' },
@@ -57,7 +58,6 @@ export const ItemCreate = defineComponent({
         }
         void responseErrorHandler({
           error,
-          setError,
           errorHandler,
         })
       }
@@ -72,12 +72,13 @@ export const ItemCreate = defineComponent({
       await requestApiV1
         .post<Resource<Item>>('/items', toRaw(formData), {
           params: genGetMockApiSearchParams(
-            {/* mock: 'yes', _mock: 'itemCreate', error: 422 */},
-            false,
+            { mock: 'yes' /* _mock: 'itemCreate', error: 422 */ },
+            true,
           ),
         })
         .catch(onError)
       emitSuccess({ type: 'success', message: '记账成功' })
+      initData()
       void router.push('/items')
     }
 
@@ -96,6 +97,10 @@ export const ItemCreate = defineComponent({
           },
         ] satisfies PickedItemTabTag[],
     )
+
+    onMounted(() => {
+      showToast({ message: '记账时长按即可进行编辑', icon: 'good-job-o' })
+    })
 
     return () => (
       <MainLayout>

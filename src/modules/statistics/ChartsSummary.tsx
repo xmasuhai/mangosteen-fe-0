@@ -26,7 +26,7 @@ import type {
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 22:55:11
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-01 18:42:33
+ * @LastEditTime: 2027-01-01 19:32:36
  * @FilePath: src/modules/statistics/ChartsSummary.tsx
  */
 export const ChartsSummary = defineComponent({
@@ -74,7 +74,6 @@ export const ChartsSummary = defineComponent({
         value: item.amount,
       }))
     })
-
     const tagAmountRankData = computed<IRankChartItem[]>(() =>
       tagAmountRankRawData.value.map((item) => ({
         id: item.tag_id,
@@ -85,7 +84,6 @@ export const ChartsSummary = defineComponent({
     )
 
     const requestLineChartData = async () => {
-      // lineChartRawData.value = []
       const response = await requestApiV1.get<ItemsSummaryByHappenedAt>('/items/summary', {
         happened_after: _props.startDate!,
         happened_before: _props.endDate!,
@@ -97,8 +95,6 @@ export const ChartsSummary = defineComponent({
     }
 
     const requestPieChartAndProgressBar = async () => {
-      // pieChartRawData.value = []
-      // tagAmountRankRawData.value = []
       const response = await requestApiV1.get<ItemsSummaryByTagId>('/items/summary', {
         happened_after: _props.startDate!,
         happened_before: _props.endDate!,
@@ -109,12 +105,10 @@ export const ChartsSummary = defineComponent({
       pieChartRawData.value = response.data.groups
       tagAmountRankRawData.value = response.data.groups
     }
-
     onMounted(() => {
       if (!_props.startDate || !_props.endDate) return
       void Promise.all([requestLineChartData(), requestPieChartAndProgressBar()])
     })
-
     watch(
       () => kindRef.value,
       () => {

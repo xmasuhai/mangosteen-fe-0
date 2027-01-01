@@ -8,7 +8,7 @@ import { useItemRefs } from '@/hooks/useItemRefs.ts'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-18 19:53:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-26 18:16:34
+ * @LastEditTime: 2027-01-01 22:41:03
  * @FilePath: src/modules/tags/emoji/EmojiMainTopicNav.tsx
  */
 export const EmojiMainTopicNav = defineComponent({
@@ -37,7 +37,11 @@ export const EmojiMainTopicNav = defineComponent({
         selectedMainTopic.value = newV
         selectMainTopic(newV)
         const topicIndex = navList.value.findIndex((item) => item === newV)
-        ;(itemRefs.value?.[topicIndex] as HTMLLIElement)?.scrollIntoView()
+        ;(itemRefs.value?.[topicIndex] as HTMLLIElement)?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+          inline: 'center',
+        })
       },
     )
 
