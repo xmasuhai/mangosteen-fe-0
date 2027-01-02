@@ -82,7 +82,7 @@ export const InputValidateCodeSend = defineComponent<FormItemProps>({
       }
 
       /* const response = */ await requestApiV1
-        .post('validation_codes', { email: _props.email })
+        .post('validation_codes', { email: _props.email }, { _autoLoading: true })
         .catch(onError)
         .finally(() => {
           enableBtn()
