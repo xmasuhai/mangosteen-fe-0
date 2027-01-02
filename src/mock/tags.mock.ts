@@ -11,7 +11,7 @@ import { createFakeTag, createTagsMockResponse } from '@/mock/fake/tagFaker.ts'
  * @Author: xmasuhai
  * @Date: 2026-12-20 15:00:59
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-31 12:37:36
+ * @LastEditTime: 2027-01-02 16:52:15
  * @FilePath: src/mock/tags.mock.ts
  */
 export default defineMock([
@@ -30,6 +30,20 @@ export default defineMock([
         },
         query?.kind as TabKind,
       )
+    },
+  },
+  {
+    url: withApiPrefix('/tags'),
+    method: 'GET',
+    status: 401,
+    delay: 800,
+    validator: (request) => request.query.unauthorized === 'yes',
+    body({ query: _query, body: _body }: MockRequestParams) {
+      console.log('_______________________')
+      console.log('%c 2 --> _query: ', 'color:#0f0;', _query)
+      console.log('%c 2 --> _body: ', 'color:#0f0;', _body)
+      console.log('_______________________')
+      return { reason: '未授权' }
     },
   },
   {

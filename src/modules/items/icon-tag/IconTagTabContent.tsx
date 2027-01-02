@@ -12,7 +12,7 @@ import { genGetMockApiSearchParams } from '@/mock/commonGetMockApiSearchParams.t
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-12-20 22:50:25
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-21 12:09:30
+ * @LastEditTime: 2027-01-02 16:45:27
  * @FilePath: src/modules/items/icon-tag/IconTagTabContent.tsx
  */
 export const IconTagTabContent = defineComponent({
@@ -31,7 +31,7 @@ export const IconTagTabContent = defineComponent({
       requestApiV1.get<Resources<TagParams>>('/tags', {
         kind: _props.kind,
         page: page + 1,
-        ...genGetMockApiSearchParams({ _mock: 'tagIndex' }, false),
+        ...genGetMockApiSearchParams({ /* _mock: 'tagIndex', */ mock: 'yes' }, true),
       }),
     )
 

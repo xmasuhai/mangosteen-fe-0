@@ -1,16 +1,17 @@
 import type { JSONValue } from '@/global'
 import type { AxiosError, AxiosInstance, AxiosRequestConfig } from 'axios'
 import axios from 'axios'
-import { useGlobalHintsBus } from '@/shared/events/useGlobalHintsBus.ts'
-import { responseErrorHandler } from '@/shared/request/responseErrorHandler.ts'
-import { mock } from '@/mock/mock.ts'
+import { requestWithJWT } from '@/shared/request/interceptors/requestWithJWT.ts'
+import { responseMockError } from '@/shared/request/interceptors/responseMockError.ts'
+import { responseMock } from '@/shared/request/interceptors/responseMock.ts'
+import { responseUnifiedErrorsHandler } from '@/shared/request/interceptors/responseUnifiedErrorsHandler.ts'
+import { requestShowLoading } from '@/shared/request/interceptors/requestShowLoading.ts'
+import { responseCloseLoading } from '@/shared/request/interceptors/responseCloseLoading.ts'
 
 type GetConfig = Omit<AxiosRequestConfig, 'url' | 'method' | 'params'>
 type PostConfig = Omit<AxiosRequestConfig, 'url' | 'method' | 'data'>
 type PatchConfig = Omit<AxiosRequestConfig, 'url' | 'method' | 'data'>
 type DeleteConfig = Omit<AxiosRequestConfig, 'url' | 'method' | 'params'>
-
-const { emit } = useGlobalHintsBus('request-error-hint')
 
 export class HttpClient {
   readonly #baseURL: string
@@ -66,60 +67,29 @@ export const createHttpClient = (baseURL: string) => new HttpClient(baseURL)
 export const defaultHttpClient = createHttpClient(import.meta.env.VITE_API_BASE_URL ?? '/api/v1')
 export const requestApiV1 = defaultHttpClient
 
-// 添加鉴权头部信息
+/* 拦截器需要按照一定顺序先后添加，否则会导致逻辑错误 */
 defaultHttpClient.instance.interceptors.request.use(
   (config) => {
-    const jwt = window.localStorage.getItem('jwt') ?? ''
-    config.headers = config.headers ?? {}
-    if (jwt) {
-      config.headers.Authorization = `Bearer ${jwt}`
-    }
+    requestWithJWT(config)
+    requestShowLoading(config)
     return config
   },
-  // throw err
-  (err: AxiosError) => Promise.reject(err),
+  (error: AxiosError) => Promise.reject(error),
 )
 
-// mock
+// mock response
+defaultHttpClient.instance.interceptors.response.use(
+  (response) => responseMock(response),
+  (error) => responseMockError(error),
+)
+
 defaultHttpClient.instance.interceptors.response.use(
   (response) => {
-    mock(response)
-
-    console.log('interceptors.response mock_______________________')
-    console.log(response)
-    console.log('response.status', response.status)
-    console.log('_______________________interceptors.response mock')
-
-    if (response.status >= 400) {
-      throw { response }
-    }
+    responseCloseLoading(response)
     return response
   },
-  (error) => {
-    mock(error.response)
-    // 拦截错误
-    if (error.response.status >= 400) {
-      throw error
-    } else {
-      // 成功返回
-      return error.response
-    }
-  },
-)
-
-// 错误处理
-defaultHttpClient.instance.interceptors.response.use(
-  (response) => response,
   async (error) => {
-    const axiosError = error as AxiosError<{ reason: string }>
-    const errorHandler = () =>
-      emit({
-        type: 'danger',
-        position: 'top',
-        message: axiosError.response?.statusText ?? axiosError.response?.data?.reason ?? '请求失败',
-      })
-    await responseErrorHandler({ error, errorHandler })
-    // throw error
-    return Promise.reject(error)
+    if (error?.response) responseCloseLoading(error.response)
+    return responseUnifiedErrorsHandler(error)
   },
 )
