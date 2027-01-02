@@ -34,16 +34,14 @@ const formRules = [
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-22 22:17:33
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-29 16:30:42
+ * @LastEditTime: 2027-01-02 16:29:32
  * @FilePath: src/views/SignInView.tsx
  */
 export const SignInView = defineComponent({
   name: 'SignInView',
   setup(/* _props, _ctx */) {
     const { formData, errorHash: errors, revalidateFormItems } = useSignInStore()
-
     const { emit } = useEventWithCompLifeCycle('validate', validationCodeListener)
-    useEventWithCompLifeCycle('request-error-hint', validationCodeListener)
 
     const validateEmail = () => {
       const rules = formRules.filter(
@@ -100,7 +98,6 @@ export const SignInView = defineComponent({
       )
       */
       // router.push(`sign_in?return_to=${encodeURIComponent(route.fullPath)}`)
-
       // 使用 sessionStorage 实现可跳转回之前页面
       // const returnTo = window.sessionStorage.getItem('returnTo') ?? '/'
       // await router.replace(returnTo)
