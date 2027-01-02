@@ -5,6 +5,8 @@ import { requestWithJWT } from '@/shared/request/interceptors/requestWithJWT.ts'
 import { responseMockError } from '@/shared/request/interceptors/responseMockError.ts'
 import { responseMock } from '@/shared/request/interceptors/responseMock.ts'
 import { responseUnifiedErrorsHandler } from '@/shared/request/interceptors/responseUnifiedErrorsHandler.ts'
+import { requestShowLoading } from '@/shared/request/interceptors/requestShowLoading.ts'
+import { responseCloseLoading } from '@/shared/request/interceptors/responseCloseLoading.ts'
 
 type GetConfig = Omit<AxiosRequestConfig, 'url' | 'method' | 'params'>
 type PostConfig = Omit<AxiosRequestConfig, 'url' | 'method' | 'data'>
@@ -66,14 +68,13 @@ export const defaultHttpClient = createHttpClient(import.meta.env.VITE_API_BASE_
 export const requestApiV1 = defaultHttpClient
 
 /* 拦截器需要按照一定顺序先后添加，否则会导致逻辑错误 */
-// 添加鉴权头部信息
 defaultHttpClient.instance.interceptors.request.use(
   (config) => {
     requestWithJWT(config)
+    requestShowLoading(config)
     return config
   },
-  // throw err
-  (err: AxiosError) => Promise.reject(err),
+  (error: AxiosError) => Promise.reject(error),
 )
 
 // mock response
@@ -82,8 +83,13 @@ defaultHttpClient.instance.interceptors.response.use(
   (error) => responseMockError(error),
 )
 
-// 错误处理
 defaultHttpClient.instance.interceptors.response.use(
-  (response) => response,
-  async (error) => responseUnifiedErrorsHandler(error),
+  (response) => {
+    responseCloseLoading(response)
+    return response
+  },
+  async (error) => {
+    if (error?.response) responseCloseLoading(error.response)
+    return responseUnifiedErrorsHandler(error)
+  },
 )
