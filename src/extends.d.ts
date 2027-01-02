@@ -5,13 +5,15 @@ import { AxiosRequestConfig } from 'axios'
  * @Author: xmasuhai
  * @Date: 2027-01-02 18:07:58
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-02 18:23:20
+ * @LastEditTime: 2027-01-02 18:34:56
  * @FilePath: src/extends.d.ts
  */
 
 declare module 'axios' {
   export interface AxiosRequestConfig {
+    // 在拦截器中使用该属性来判断是否显示loading
     _autoLoading?: boolean | string
+    // 在拦截器中使用该属性来判断是否使用mock数据
     _mock?: boolean | string
   }
 }
