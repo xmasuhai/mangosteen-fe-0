@@ -4,23 +4,23 @@ import { cn } from 'cn'
 import { SvgIcon } from '@/components/icons/SvgIcon.tsx'
 import { numberLimitListener } from '@/modules/items/itemEvents.ts'
 import { useNumpadButtons } from '@/modules/items/useNumpadButtons.tsx'
-import { useNumpadAmountStore } from '@/stores/useNumpadAmountStore';
-import { storeToRefs } from 'pinia';
-import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle';
+import { useNumpadAmountStore } from '@/stores/useNumpadAmountStore'
+import { storeToRefs } from 'pinia'
+import { useEventWithCompLifeCycle } from '@/hooks/useEventWithCompLifeCycle'
 
 /**
  * @Description: 数字键盘
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-15 17:25:40
  * @LastEditors: xmasuhai
- * @LastEditTime: 2026-12-09 17:54:04
+ * @LastEditTime: 2027-01-02 00:00:36
  * @FilePath: src/modules/items/Numpad.tsx
  */
 export const Numpad = defineComponent({
   name: 'Numpad',
   props: {
-    amount: { type: Number as PropType<number>, default: 0, },
-    onSubmit: { type: Function as PropType<() => void>, default: () => void 0, },
+    amount: { type: Number as PropType<number>, default: 0 },
+    onSubmit: { type: Function as PropType<() => void>, default: () => void 0 },
   },
   emits: ['update:amount', 'submit'],
   setup(_props, _ctx) {
@@ -31,9 +31,9 @@ export const Numpad = defineComponent({
       (val) => {
         useNumpadAmountStore().$patch((state) => {
           state.amountRef = val ? (val / 100).toString() : '0.00'
-        },)
+        })
       },
-      { immediate: true }
+      { immediate: true },
     )
 
     const { amountRef } = storeToRefs(useNumpadAmountStore())

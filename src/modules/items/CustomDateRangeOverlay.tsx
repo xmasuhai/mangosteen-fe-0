@@ -12,7 +12,7 @@ import { cn } from 'cn'
  * @Author: xmasuhai <xmasuhai@163.com>
  * @Date: 2026-10-23 18:16:07
  * @LastEditors: xmasuhai
- * @LastEditTime: 2027-01-01 23:28:01
+ * @LastEditTime: 2027-01-01 23:29:55
  * @FilePath: src/modules/items/CustomDateRangeOverlay.tsx
  */
 export const CustomDateRangeOverlay = defineComponent({
@@ -35,7 +35,6 @@ export const CustomDateRangeOverlay = defineComponent({
       start: new DateTime().format(),
       end: new DateTime().format(),
     })
-
     const onSubmitCustomDateRange = (e: SubmitEvent) => {
       e.preventDefault()
       visibleValue.value = false
@@ -44,13 +43,11 @@ export const CustomDateRangeOverlay = defineComponent({
       customStartDate.value = lastStarDate.value
       customEndDate.value = lastEndDate.value
     }
-
     const onCancelCustomDateRange = () => {
       visibleValue.value = false
       customStartDate.value = lastStarDate.value
       customEndDate.value = lastEndDate.value
     }
-
     const startDateVisibleRef = ref(false)
     const endDateVisibleRef = ref(false)
     return () => (
