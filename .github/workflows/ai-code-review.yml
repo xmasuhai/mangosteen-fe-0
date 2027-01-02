@@ -1,0 +1,22 @@
+name: AI Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize] # 每次新建 PR 或推送新 commit 时触发
+
+permissions:
+  contents: read
+  pull-requests: write # 必须赋予写权限，AI 才能发表评论
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: AI PR Reviewer
+        uses: anc95/ChatGPT-CodeReview@main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENAI_API_ENDPOINT: https://openrouter.ai
+          MODEL: openrouter/free # 可随时替换为 deepseek/deepseek-r1 等
+          LANGUAGE: Chinese # 指定用中文输出审核意见
